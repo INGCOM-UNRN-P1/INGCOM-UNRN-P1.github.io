@@ -254,85 +254,338 @@ gaff doctor
 | `❌ gdb no responde` | GDB sin interfaz MI/Python | Reinstalá `gdb` completo desde el repositorio oficial. |
 
 (manual-gaff-comandos)=
-## 3. Referencia Completa de Comandos CLI
+## 3. Referencia Detallada de Uso y Sintaxis CLI
 
-A continuación se detallan los subcomandos principales disponibles en `gaff`:
+`gaff` es el linter pedagógico de convenciones arquitectónicas y estilo de código C de la cátedra. A diferencia de un formateador convencional, audita decisiones de diseño estructurado (como el principio de un único punto de salida por función, prohibición de variables globales y comprobaciones obligatorias de memoria) y provee autofix asistido para vicios frecuentes de tipeo.
 
-| Sintaxis del Comando | Descripción y Efecto |
+### 3.1 Directivas Institucionales de Estilo y Filosofía de Exclusión
+
+El estilo canónico exigido por la materia se sustenta en los siguientes pilares de legibilidad y robustez:
+
+- **Llaves Estilo Allman**: Cada llave de apertura `{` y cierre `}` debe ubicarse en su propia línea independiente, alineada verticalmente con la sentencia de control o firma de función correspondiente.
+- **Indentación Estricta de 4 Espacios**: Queda terminantemente prohibido el uso de caracteres de tabulación (`\t`). Cada nivel de anidamiento debe avanzar exactamente 4 espacios.
+- **Nomenclatura `snake_case`**: Funciones, variables y parámetros deben escribirse en minúsculas separadas por guiones bajos (ej. `calcular_promedio`). Queda prohibido `camelCase` o notación húngara.
+- **Límite de Retorno Único (`0x200Dh`)**: Cada función debe tener un único punto de salida `return` al final de su cuerpo. Se prohíben retornos tempranos dispersos dentro de condicionales o bucles, promoviendo el uso de variables de estado o banderas lógicas.
+- **Ausencia de Variables Globales**: El estado debe encapsularse y viajar explícitamente a través de punteros o parámetros por valor.
+- **Guardas Canónicas `#ifndef`**: Todo archivo de cabecera `.h` debe incluir guardas estándar basadas en su identificador (`#ifndef MODULO_H`, `#define MODULO_H`, `#endif`).
+- **Filosofía de Exclusión**: En `gaff` todas las reglas del catálogo aplican **por defecto**. Solo se desactivan aquellas que la cátedra o el trabajo práctico indiquen explícitamente mediante archivos de configuración o la bandera `--exclude`.
+
+---
+
+### 3.2 Archivos de Configuración y Jerarquía de Descubrimiento
+
+Podés configurar exclusiones de reglas y parámetros cuantitativos en el proyecto mediante los siguientes archivos en la raíz del repositorio o del trabajo práctico:
+
+1. `.gaffrc.yaml` (o `.gaffrc.yml`)
+2. `.gaffrc.json` (o `.gaffrc`)
+3. `gaff.toml` (o `.gaff.toml`)
+4. `pyproject.toml` (bajo la sección `[tool.gaff]`)
+5. `ripley.toml` (bajo la sección `[reglas] ignorar = [...]` o `.ripleyignore`)
+
+#### Jerarquía de Descubrimiento Ascendente:
+Al ejecutar `gaff`, la herramienta inspecciona el directorio actual y asciende jerárquicamente a través de los directorios padres hasta encontrar el archivo de configuración más cercano o alcanzar la raíz del repositorio Git (`.git`). Esto permite que configuraciones a nivel de TP tengan precedencia sobre la raíz del repositorio.
+
+#### Ejemplo de Archivo `.gaffrc.yaml`:
+
+```{code-block} yaml
+# Configuración institucional de estilo GAFF
+max_line_length: 80
+max_file_lines: 500
+max_function_lines: 40
+max_nesting_depth: 3
+disallow_tabs: true
+enforce_allman: true
+
+# Reglas desactivadas explícitamente para este trabajo práctico
+excluded_rules:
+  - "0x0013h"  # Macros en mayúsculas
+```
+
+---
+
+### 3.3 Códigos de Salida (Exit Codes)
+
+`gaff` implementa los códigos de retorno estándar para garantizar interoperabilidad con Makefiles y scripts de integración continua:
+
+| Código | Estado | Significado Técnico |
+| :---: | :--- | :--- |
+| `0` | **Éxito (OK)** | Todos los archivos cumplen las directivas de estilo; o las correcciones automáticas se aplicaron con éxito; o `doctor` pasó sin errores. |
+| `1` | **Violaciones Detectadas** | Se encontraron violaciones de estilo pendientes que requieren intervención manual del estudiante; o falló el chequeo de `doctor`. |
+| `2` | **Error de Argumentos / CLI** | Parámetros inválidos, rutas no encontradas, combinación indebida de opciones (ej. `--stdin` junto a rutas), o consulta de una regla inexistente en `explain`. |
+
+---
+
+### 3.4 Catálogo Exhaustivo de Subcomandos
+
+| Subcomando | Propósito y Efecto Primario |
 | :--- | :--- |
-| `gaff check src/ include/ [-r / --recursive]` | Audita todas las reglas de estilo de cátedra. |
-| `gaff fix src/ include/ [-r / --recursive]` | Aplica correcciones automáticas sobre reglas autofixables. |
-| `gaff fix --interactive src/` | Previsualiza los cambios en un diff coloreado antes de aplicar. |
-| `gaff rules` | Lista el catálogo oficial de reglas GAFF con sus alias 0xXXXXh. |
-| `gaff export-rules -o manual_estilo.md` | Exporta la guía completa de convenciones en Markdown. |
-| `gaff init-config` | Genera el archivo canónico `.clang-format` institucional. |
+| `gaff check` | Audita archivos C comprobando el catálogo de reglas de estilo de cátedra. |
+| `gaff fix` | Aplica correcciones automáticas sobre reglas autofixables con opción interactiva. |
+| `gaff format` | Formatea archivos aplicando el perfil canónico `.clang-format` institucional. |
+| `gaff diff` | Audita exclusivamente las líneas agregadas o modificadas según `git diff`. |
+| `gaff rules` | Lista el catálogo oficial de reglas de cátedra (`0x0001h` a `0x80XXh`). |
+| `gaff explain` | Explica una regla en profundidad con ejemplos de código correctos e incorrectos. |
+| `gaff explain-syntax` | Muestra cada sentencia de C sin azúcar sintáctico (`a[i] ≡ *(a + i)`, `p->x ≡ (*p).x`). |
+| `gaff init-config` | Exporta la plantilla de configuración `.clang-format` o `.gaffrc.json`. |
+| `gaff install-hook` | Instala un hook `pre-commit` de Git para bloquear commits con errores de estilo. |
+| `gaff doctor` | Verifica dependencias del entorno (`clang-format`, `git`, `gcc`). |
+| `gaff export-rules` | Exporta el catálogo completo de reglas de estilo en formato Markdown. |
+| `gaff badge` | Genera un badge SVG con el puntaje de cumplimiento de estilo (Shields.io). |
+| `gaff report` | Emite la sección de reporte Markdown estructurada para Dredd. |
+| `gaff lsp-quickfix` | Emite acciones rápidas LSP (CodeActions) para editores e IDEs. |
 
-::::{tip}
+---
 
-Podés agregar el flag `--json` a la mayoría de los comandos para exportar
-resultados en formato estructurado o `--md` para generar reportes Markdown para
-el informe de entrega.
+(subcmd-gaff-check)=
+### 3.5 `gaff check`
 
-::::
-<!-- {tip} -->
+Audita archivos de código fuente C comprobando el cumplimiento de las directivas institucionales.
+
+```bash
+gaff check [RUTAS...] [OPCIONES]
+```
+
+- **`rutas`** (`Optional[List[Path]]`): Archivos o directorios a analizar (ej. `src/ include/`).
+- **`-r, --recursive`** (`bool`, default: `False`): Analiza recursivamente todos los subdirectorios.
+- **`-f, --fix`** (`bool`, default: `False`): Aplica correcciones automáticas sobre las reglas que soportan autofix durante la misma pasada.
+- **`-e, --exclude, -i, --ignore LISTA`** (`str`): Códigos de regla a ignorar separados por coma (ej. `-e "0x0001h,0x0037h"`).
+- **`--rules, -R LISTA`** (`str`): Evalúa exclusivamente las reglas especificadas.
+- **`--activar, --enable LISTA`** (`str`): Activa reglas opcionales (ej. `0x3020h`).
+- **`--stdin`** (`bool`, default: `False`): Lee código directamente desde la entrada estándar (útil para plugins de editores sin guardar a disco).
+- **`--stdin-filename RUTA`** (`Path`): Nombre de fantasía y ruta de referencia para resolución de configuración al usar `--stdin`.
+- **`--linea NUMERO`** (`int`): Línea que se está editando en vivo (omite avisos en ella mientras se escribe).
+- **`--json`** (`bool`, default: `False`): Emite el reporte de violaciones en formato JSON.
+- **`-o, --md, --output-md RUTA`** (`Path`): Genera la sección Markdown estructurada para actas docentes.
+- **`-b, --badge RUTA`** (`Path`): Guarda un badge SVG reflejando el estado de estilo.
+- **`-q, --quiet`** (`bool`, default: `False`): Oculta advertencias y solo muestra errores críticos.
+- **`--convert-guards`** (`bool`, default: `False`): Transforma directivas `#pragma once` a guardas canónicas `#ifndef ... #define ... #endif`.
+- **`--idkfa`** (`bool`, default: `False`): Preserva intactos todos los comentarios existentes sin alterarlos durante formateos.
+
+---
+
+(subcmd-gaff-fix)=
+### 3.6 `gaff fix`
+
+Aplica correcciones automáticas sobre todas las reglas marcadas con autofix (llaves Allman, espaciado intra-línea, operadores, formato de punteros).
+
+```bash
+gaff fix [RUTAS...] [OPCIONES]
+```
+
+- **`-r, --recursive`** (`bool`): Recorre recursivamente subdirectorios.
+- **`-i, --interactive`** (`bool`, default: `False`): Modo interactivo con previsualización de diferencias (`diff` coloreado) y solicitud de confirmación por cada cambio.
+- **`-e, --exclude LISTA`** (`str`): Reglas a excluir del proceso de corrección.
+- **`--idkfa`** (`bool`): Protege los comentarios para que no sean modificados.
+
+---
+
+(subcmd-gaff-format)=
+### 3.7 `gaff format`
+
+Formatea archivos de código aplicando directamente el motor `clang-format` configurado con las reglas institucionales de la cátedra:
+
+```bash
+gaff format -r src/ include/
+```
+
+Si `clang-format` no está instalado en el sistema, `gaff` efectúa un respaldo automático aplicando su motor interno de autofix sobre los archivos indicados.
+
+---
+
+(subcmd-gaff-diff)=
+### 3.8 `gaff diff`
+
+Audita únicamente las líneas agregadas o modificadas en tu repositorio Git según `git diff`, permitiendo verificar que los cambios recientes respeten el estilo antes de armar un commit:
+
+```bash
+# Auditar modificaciones respecto a HEAD:
+gaff diff
+
+# Auditar y corregir automáticamente violaciones en el diff:
+gaff diff --fix
+
+# Comparar contra la rama principal:
+gaff diff --base main
+```
+
+---
+
+(subcmd-gaff-explain)=
+### 3.9 `gaff explain`
+
+Consulta la documentación técnica institucional de una regla específica del catálogo, exhibiendo su justificación pedagógica junto a ejemplos de código correctos e incorrectos:
+
+```bash
+gaff explain 0x000Bh
+gaff explain 0x200Dh
+```
+
+---
+
+(subcmd-gaff-explain-syntax)=
+### 3.10 `gaff explain-syntax`
+
+Desazucara fragmentos o archivos de código en C. Muestra cómo traduce el estándar y el compilador las construcciones sintácticas cotidianas a su forma fundamental en memoria:
+
+```bash
+# Explicar un archivo completo:
+gaff explain-syntax src/main.c
+
+# Explicar una línea específica de un archivo:
+gaff explain-syntax src/main.c --line 15
+
+# Explicar un fragmento directo pasado por CLI:
+gaff explain-syntax --code "p->total = vec[i++];"
+```
+
+#### Salida del Desazucarado:
+```text
+    1 │ p->total = vec[i++];
+      ≡ (*p).total = *(vec + i); i = i + 1;
+        · p->total ≡ (*p).total
+        · vec[i] ≡ *(vec + i)
+        · i++ ≡ i = i + 1 (evaluado tras el uso)
+```
+
+---
+
+(subcmd-gaff-init-config)=
+### 3.11 `gaff init-config`
+
+Genera los archivos de configuración canónicos del curso en el directorio seleccionado:
+
+```bash
+# Generar el archivo canónico .clang-format:
+gaff init-config
+
+# Generar la plantilla institucional .gaffrc.json:
+gaff init-config --gaffrc --tp "TP2 - Lista Enlazada"
+```
+
+---
+
+(subcmd-gaff-install-hook)=
+### 3.12 `gaff install-hook`
+
+Instala un script de hook `pre-commit` en el directorio `.git/hooks/` de tu repositorio local. Cada vez que intentes realizar un `git commit`, el hook ejecutará automáticamente `gaff check .` y cancelará el commit si detecta violaciones de estilo pendientes.
+
+```bash
+gaff install-hook
+```
 
 ---
 
 (manual-gaff-tutorial)=
-## 4. Tutorial Paso a Paso con Ejemplos Reales
+## 4. Flujos de Uso Cotidiano Paso a Paso
 
-### Caso de Estudio
+### 4.1 Auditoría Inicial de un Trabajo Práctico
 
-Considerá el siguiente fragmento de código representativo:
+Supongamos que tenés el siguiente archivo con violaciones de espaciado, nomenclatura y formato (`src/prueba.c`):
 
-````{code-block} c
+```{code-block} c
 :linenos:
-// Código con violaciones de estilo detectadas por GAFF
-void FuncionPrueba(int a){ // 0x000Eh (camelCase), 0x000Bh (llave K&R)
-    if(a>0){               // 0x0004h (falta espacio en if), 0x000Bh
-        int* ptr=&a;       // 0x0006h (asterisco pegado a tipo)
+#include <stdio.h>
+
+void FuncionPrueba(int a){
+    if(a>0){
+        int* ptr=&a;
+        printf("Valor: %d\n",*ptr);
     }
 }
+```
 
-````
-<!-- {code-block} c -->
+Ejecutá la auditoría desde la terminal:
 
-### Ejecución de la Herramienta
+```{code-block} bash
+gaff check src/prueba.c
+```
 
-Ejecutá el análisis desde tu terminal:
+#### Salida Emitida en Consola:
 
-````{code-block} bash
-gaff check src/ include/ [-r / --recursive]
+```{code-block} text
+⚠️ Se encontraron 5 violaciones de estilo:
 
-````
-<!-- {code-block} bash -->
+┌──────────────────┬─────────┬───────────────────────────────────────┬────────┐
+│ Ubicación        │ Regla   │ Mensaje                               │ Fix    │
+├──────────────────┼─────────┼───────────────────────────────────────┼────────┤
+│ prueba.c:3:6     │ 0x000Eh │ Función 'FuncionPrueba' no snake_case │ manual │
+│ prueba.c:3:26    │ 0x000Bh │ Llave '{' K&R en vez de Allman        │ ✓ auto │
+│ prueba.c:4:5     │ 0x0004h │ Falta espacio tras 'if' y operadores  │ ✓ auto │
+│ prueba.c:5:9     │ 0x0006h │ Formato puntero 'int* ptr'            │ ✓ auto │
+│ prueba.c:6:30    │ 0x0004h │ Falta espacio tras coma               │ ✓ auto │
+└──────────────────┴─────────┴───────────────────────────────────────┴────────┘
 
-### Salida Obtenida en Consola
+💡 Ejecutá 'gaff fix src/prueba.c' para corregir automáticamente los problemas marcados con '✓ auto'.
+```
 
-````{code-block} text
+---
+
+### 4.2 Auto-corrección Automática Inmediata
+
+Para subsanar instantáneamente todas las faltas de espaciado, llaves y punteros sin alterar tu lógica, invocá:
+
+```{code-block} bash
+gaff fix src/prueba.c
+```
+
+La herramienta aplicará las transformaciones y reportará:
+`✓ Proceso completado: 4 correcciones automáticas aplicadas en 1 archivo(s).`
+
+El archivo resultante adoptará el estilo Allman canónico:
+
+```{code-block} c
 :linenos:
-⚠️ Se encontraron 4 violaciones de estilo en src/prueba.c:
-┌────────────────────┬─────────┬───────────────────────────────────────┬────────┐
-│ Ubicación          │ Regla   │ Mensaje                               │ Fix    │
-├────────────────────┼─────────┼───────────────────────────────────────┼────────┤
-│ prueba.c:1:6       │ 0x000Eh │ Función 'FuncionPrueba' no snake_case │ manual │
-│ prueba.c:1:26      │ 0x000Bh │ Llave '{' K&R en vez de Allman        │ ✓ auto │
-│ prueba.c:2:5       │ 0x0004h │ Falta espacio tras 'if'               │ ✓ auto │
-│ prueba.c:3:9       │ 0x0006h │ Formato puntero 'int* ptr'            │ ✓ auto │
-└────────────────────┴─────────┴───────────────────────────────────────┴────────┘
-💡 Ejecutá 'gaff fix src/' para corregir automáticamente los problemas marcados con '✓ auto'.
+#include <stdio.h>
 
-````
-<!-- {code-block} text -->
+void FuncionPrueba(int a)
+{
+    if (a > 0)
+    {
+        int *ptr = &a;
+        printf("Valor: %d\n", *ptr);
+    }
+}
+```
 
-::::{note}
+*Nota:* La violación `0x000Eh` (`FuncionPrueba` no snake_case) requiere edición manual del alumno para renombrar la función a `funcion_prueba` y evitar desajustes en invocaciones externas.
 
-Prestá atención a la explicación pedagógica generada: la herramienta no solo
-señala la línea del problema, sino que explica la causa raíz y el impacto en
-memoria o arquitectura.
+---
 
-::::
-<!-- {note} -->
+### 4.3 Auto-corrección Interactiva con Previsualización de Diffs
+
+Si querés revisar meticulosamente cada transformación antes de que sea escrita en disco, usá el modo interactivo:
+
+```{code-block} bash
+gaff fix --interactive src/
+```
+
+La consola mostrará el diff coloreado estilo Git:
+
+```{code-block} text
+--- src/prueba.c (original)
++++ src/prueba.c (modificado)
+@@ -3,3 +3,4 @@
+-void funcion(int a){
+-    if(a>0){
++void funcion(int a)
++{
++    if (a > 0)
++    {
+¿Aplicar este cambio en src/prueba.c? [s/N]: s
+```
+
+---
+
+### 4.4 Verificación de Cambios Previos al Commit (`gaff diff`)
+
+Antes de registrar un commit, verificá que tus modificaciones no introduzcan regresiones de estilo:
+
+```{code-block} bash
+gaff diff
+```
+
+Si todo tu trabajo reciente cumple las directivas, obtendrás:
+`✓ Las modificaciones en 2 archivo(s) cumplen las reglas de estilo de la cátedra.`
 
 ---
 
@@ -343,101 +596,150 @@ Practicá el uso avanzado de **`gaff`** resolviendo los siguientes ejercicios:
 
 ::::{exercise} Desafío 1: Auditoría Recursiva de Proyecto
 :label: gaff-desafio-1
-Auditar todo el árbol de carpetas con el nuevo flag `-r`.
+Auditar todo el árbol de carpetas del proyecto asegurando procesar subdirectorios.
 
 **Instrucción de ejecución:**
-``` bash
+```bash
 gaff check src/ include/ -r
 ```
-<!-- bash -->
-
 ::::
-<!-- {exercise} Desafío 1: Auditoría Recursiva de Proyecto -->
 
 ::::{solution} gaff-desafio-1
-
-``` bash
+```bash
 gaff check src/ include/ -r
 # Verificá que la operación concluya exitosamente con código de salida 0.
 ```
-<!-- bash -->
-
 ::::
-<!-- {solution} gaff-desafio-1 -->
 
-::::{exercise} Desafío 2: Auto-Corrección Interactiva
+::::{exercise} Desafío 2: Auto-Corrección Interactiva de Estilo
 :label: gaff-desafio-2
-Corregir espaciados y llaves Allman previsualizando el diff.
+Corregir espaciados y llaves Allman previsualizando el diff línea por línea.
 
 **Instrucción de ejecución:**
-``` bash
+```bash
 gaff fix --interactive src/
 ```
-<!-- bash -->
-
 ::::
-<!-- {exercise} Desafío 2: Auto-Corrección Interactiva -->
 
 ::::{solution} gaff-desafio-2
-
-``` bash
+```bash
 gaff fix --interactive src/
-# Revisá el archivo generado o el informe en terminal para confirmar la resolución del problema.
+# Confirmá los cambios propuestos y comprobá que 'gaff check src/' apruebe sin advertencias.
 ```
-<!-- bash -->
-
 ::::
-<!-- {solution} gaff-desafio-2 -->
 
-::::{exercise} Desafío 3: Exportación de Catálogo de Reglas
+::::{exercise} Desafío 3: Consulta Didáctica de Reglas
 :label: gaff-desafio-3
-Generar el manual Markdown de reglas de estilo para consulta del equipo.
+Consultar la prescripción pedagógica de la regla de único return (`0x200Dh`).
 
 **Instrucción de ejecución:**
-``` bash
-gaff export-rules -o REGLAS_ESTILO.md
+```bash
+gaff explain 0x200Dh
 ```
-<!-- bash -->
-
 ::::
-<!-- {exercise} Desafío 3: Exportación de Catálogo de Reglas -->
 
 ::::{solution} gaff-desafio-3
-
-``` bash
-gaff export-rules -o REGLAS_ESTILO.md
-# Comprobá que la salida confirme la ausencia de advertencias o errores pendientes.
+```bash
+gaff explain 0x200Dh
+# Revisá la explicación de por qué los retornos múltiples dificultan el rastreo de recursos de memoria.
 ```
-<!-- bash -->
-
 ::::
-<!-- {solution} gaff-desafio-3 -->
 
 ---
 
 (manual-gaff-makefile)=
 ## 6. Integración en el Flujo de Trabajo y Makefile
 
-Para incorporar `gaff` de forma automática a tu flujo de desarrollo, agregá la
-siguiente regla en el `Makefile` de tu proyecto:
+Incorporá las siguientes reglas en el `Makefile` de tu proyecto para integrar `gaff` de forma nativa a tu ciclo de desarrollo:
 
-````{code-block} makefile
-check-gaff:
-	@echo "=== Ejecutando verificación con gaff ==="
-	gaff check src/ include/
+```{code-block} makefile
+:linenos:
+SRC_DIRS = src include
 
-.PHONY: check-gaff
+.PHONY: style-check style-fix style-diff style-hook format
 
-````
-<!-- {code-block} makefile -->
+# Auditar estilo en todo el proyecto
+style-check:
+	@echo "=== Verificando estilo con GAFF ==="
+	gaff check -r $(SRC_DIRS)
 
-Ejecutá `make check-gaff` antes de cada commit para mantener que tu código
-conserve el estado de aprobación.
+# Corregir automáticamente violaciones de espaciado y formato
+style-fix:
+	@echo "=== Aplicando correcciones automáticas GAFF ==="
+	gaff fix -r $(SRC_DIRS)
+
+# Auditar únicamente las líneas modificadas en git
+style-diff:
+	gaff diff
+
+# Formatear el código con clang-format según directivas de cátedra
+format:
+	gaff format -r $(SRC_DIRS)
+
+# Instalar hook pre-commit de git
+style-hook:
+	gaff install-hook
+```
+
+Ejecutá `make style-check` antes de cada entrega o commit para validar el cumplimiento de las convenciones.
+
+---
+
+(manual-gaff-errores-comunes)=
+## 7. Diagnósticos Comunes y Guía de Resolución
+
+A continuación se resumen las violaciones más frecuentes reportadas por `gaff`, su causa y la forma canónica de resolverlas:
+
+| Código | Título de la Regla | Causa Raíz en el Código | Solución Prescriptiva | Autofix |
+| :---: | :--- | :--- | :--- | :---: |
+| **`0x000Bh`** | Llaves Allman Obligatorias | Se abrió la llave `{` al final de la sentencia (`if (...) {` estilo K&R). | Ubicá la llave en su propia línea alineada verticalmente. | ✓ Sí |
+| **`0x000Eh`** | Nomenclatura snake_case | Nombre de función o variable con mayúsculas (`calcularTotal`). | Renombrá utilizando minúsculas y guiones bajos (`calcular_total`). | Manual |
+| **`0x0004h`** | Espacio en Palabras Clave y Operadores | Falta espacio antes o después de operadores binarios o palabras clave (`if(a+b>0)`). | Agregá espacios: `if (a + b > 0)`. | ✓ Sí |
+| **`0x200Dh`** | Máximo un Único Return por Función | La función contiene múltiples sentencias `return` en ramas intermedias. | Creá una variable de estado local (ej. `int estado`), asignale el resultado y retornala al final. | Manual |
+| **`0x5001h`** | Guardas de Cabecera `#ifndef` | El archivo `.h` no posee guardas o usa `#pragma once` no portable. | Envolvé el archivo en `#ifndef ARCHIVO_H`, `#define ARCHIVO_H` y `#endif`. | ✓ Sí |
+| **`0x3001h`** | Validación Inmediata de `malloc` | Se reservó memoria dinámica sin comprobar inmediatamente si el puntero es `NULL`. | Agregá la verificación: `if (ptr == NULL) { return ERROR; }`. | Manual |
+| **`0x0001h`** | Prohibición de Tabuladores | El archivo contiene caracteres `\t` en lugar de espacios. | Reemplazá cada tabulador por 4 espacios de indentación. | ✓ Sí |
+
+#### Refactorización de Retornos Múltiples (`0x200Dh`):
+En Programación 1 se enseña a evitar los retornos anticipados porque provocan fugas de memoria accidentales si se omite un `free()` previo.
+
+```{code-block} c
+// ✗ INCORRECTO: Múltiples puntos de salida (Regla 0x200Dh)
+int buscar_elemento(int *arr, size_t n, int buscado)
+{
+    for (size_t i = 0; i < n; i++)
+    {
+        if (arr[i] == buscado)
+        {
+            return (int)i; // Retorno anticipado
+        }
+    }
+    return -1;
+}
+
+// ✓ CORRECTO: Salida estructurada única con variable de estado
+int buscar_elemento(int *arr, size_t n, int buscado)
+{
+    int posicion = -1;
+    size_t i = 0;
+
+    while (i < n && posicion == -1)
+    {
+        if (arr[i] == buscado)
+        {
+            posicion = (int)i;
+        }
+        i++;
+    }
+
+    return posicion; // Único punto de salida
+}
+```
 
 ---
 
 (manual-gaff-arquitectura)=
-## 7. Arquitectura Interna y Mecanismo Técnico
+## 8. Arquitectura Interna y Mecanismo Técnico
 
 La herramienta **`gaff`** implementa un motor de alta precisión basado en:
 
@@ -453,7 +755,7 @@ La herramienta **`gaff`** implementa un motor de alta precisión basado en:
 ---
 
 (manual-gaff-ecosistema)=
-## 8. Integración y Conexión con el Ecosistema
+## 9. Integración y Conexión con el Ecosistema
 
 ::::{note}
 
@@ -491,17 +793,17 @@ graph TD
 Podés encadenar `gaff` con otras herramientas del ecosistema en una única línea
 de comando:
 
-````{code-block} bash
+```{code-block} bash
 # Pipeline de integración típico
 gaff fix -r src/ include/ && ripley check src/
 
-````
+```
 <!-- {code-block} bash -->
 
 ---
 
 (manual-gaff-seccion-plugins)=
-## 9. Extensión, Desarrollo de Plugins y API Python
+## 10. Extensión, Desarrollo de Plugins y API Python
 
 Para crear tus propias reglas, conectores de evaluación o integrar `gaff`
 programáticamente en pipelines de CI/CD:
