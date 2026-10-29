@@ -87,8 +87,6 @@ optimizar el flujo diario de trabajo.
 Material de análisis sobre el rol y el impacto de los asistentes de inteligencia
 artificial en la formación académica.
 
-*   **[Crítica IA](critica_ia.md)**: Ensayo y lineamientos éticos sobre los
-    límites de los modelos de lenguaje en el diseño de algoritmos.
 *   **[IA aprendizaje](ia_aprendizaje.md)**: Buenas prácticas para el uso
     responsable de asistentes cognitivos como herramientas de andamiaje
     pedagógico, evitando la delegación ciega de código.
