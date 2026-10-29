@@ -436,6 +436,7 @@ project:
             - file: ejercicios/bloque_4_avanzados/5_ordenamiento_y_busqueda.md
             - file: ejercicios/bloque_4_avanzados/6_analisis_de_codigo.md
             - file: ejercicios/bloque_4_avanzados/7_diseno_api.md
+            - file: ejercicios/bloque_4_avanzados/8_firmware_emulado.md
     - title: Referencia
       children:
         - file: referencia/indice.md

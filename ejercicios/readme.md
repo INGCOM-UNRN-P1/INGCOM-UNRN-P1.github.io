@@ -282,6 +282,8 @@ diseño de APIs.
 *   [**7. Diseño Profesional de APIs**](./bloque_4_avanzados/7_diseno_api.md):
     Principios arquitectónicos de claridad, minimalismo, ocultamiento,
     versionado e ingeniería de APIs en C.
+*   [**8. Firmware Bare-Metal Emulado**](./bloque_4_avanzados/8_firmware_emulado.md):
+    Firmware RV32I sobre la placa emulada, evaluado con `hardboiled test` en CI.
 
 ---
 

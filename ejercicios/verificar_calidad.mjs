@@ -41,7 +41,8 @@ const CANONICAL_FILES = [
   'bloque_4_avanzados/4_recursividad_avanzada.md',
   'bloque_4_avanzados/5_ordenamiento_y_busqueda.md',
   'bloque_4_avanzados/6_analisis_de_codigo.md',
-  'bloque_4_avanzados/7_diseno_api.md'
+  'bloque_4_avanzados/7_diseno_api.md',
+  'bloque_4_avanzados/8_firmware_emulado.md'
 ];
 
 function findMarkdownFiles(dir) {
