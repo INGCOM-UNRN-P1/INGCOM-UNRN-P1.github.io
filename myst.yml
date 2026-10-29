@@ -329,67 +329,26 @@ project:
                 - file: reglas/80_verificacion/0x8003h.md
                 - file: reglas/80_verificacion/0x8004h.md
 
-    - title: Manual del Ecosistema de Herramientas
+    - title: Herramientas del Estudiante
       children:
         - file: manual/index.md
-        - title: "1. Autoría y Curaduría Pedagógica"
-          children:
-            - file: manual/1_autoria/index.md
-            - file: manual/1_autoria/alucard.md
-            - file: manual/1_autoria/corbel.md
-            - file: manual/1_autoria/deckard.md
-            - file: manual/1_autoria/idkfa.md
-            - file: manual/1_autoria/keymaker.md
-            - file: manual/1_autoria/moodle_toolbox.md
-            - file: manual/1_autoria/myst_tools.md
-            - file: manual/1_autoria/scorm_tools.md
-            - file: manual/1_autoria/tyrell.md
-        - title: "2. Desarrollo y Verificación"
+        - title: "1. Desarrollo y Verificación"
           children:
             - file: manual/2_desarrollo/index.md
-            - file: manual/2_desarrollo/bishop.md
             - file: manual/2_desarrollo/daedalus.md
-            - file: manual/2_desarrollo/entorno.md
             - file: manual/2_desarrollo/gaff.md
+            - file: manual/2_desarrollo/spunkmeyer.md
+            - file: manual/2_desarrollo/bishop.md
             - file: manual/2_desarrollo/kaneda.md
-            - file: manual/2_desarrollo/librerias_c.md
             - file: manual/2_desarrollo/nostromo.md
             - file: manual/2_desarrollo/ripley.md
-            - file: manual/2_desarrollo/spunkmeyer.md
-        - title: "3. Diagnóstico Forense y Runtime"
+            - file: manual/2_desarrollo/entorno.md
+            - file: manual/2_desarrollo/librerias_c.md
+        - title: "2. Diagnóstico y Depuración"
           children:
             - file: manual/3_diagnostico/index.md
-            - file: manual/3_diagnostico/callahan.md
-            - file: manual/3_diagnostico/dietrich.md
             - file: manual/3_diagnostico/hal.md
             - file: manual/3_diagnostico/tetsuo.md
-            - file: manual/3_diagnostico/vasquez.md
-            - file: manual/3_diagnostico/vassili.md
-        - title: "4. Análisis Estático Especializado"
-          children:
-            - file: manual/4_analisis/index.md
-            - file: manual/4_analisis/brett.md
-            - file: manual/4_analisis/crowe.md
-            - file: manual/4_analisis/drake.md
-            - file: manual/4_analisis/ferro.md
-            - file: manual/4_analisis/giger.md
-            - file: manual/4_analisis/kane.md
-            - file: manual/4_analisis/motoko.md
-            - file: manual/4_analisis/parker.md
-            - file: manual/4_analisis/rachel.md
-            - file: manual/4_analisis/sebastian.md
-            - file: manual/4_analisis/wierzbowski.md
-            - file: manual/4_analisis/zhora.md
-        - title: "5. Evaluación y Gestión Docente"
-          children:
-            - file: manual/5_evaluacion/index.md
-            - file: manual/5_evaluacion/cyberdeck.md
-            - file: manual/5_evaluacion/dredd.md
-            - file: manual/5_evaluacion/gestion.md
-            - file: manual/5_evaluacion/meet_tools.md
-            - file: manual/5_evaluacion/p1_tools.md
-            - file: manual/5_evaluacion/slide_tools.md
-            - file: manual/5_evaluacion/weyl.md
 
     - title: Referencia
       children:

@@ -6,7 +6,14 @@ subtitle: "Herramientas de cabecera para el estudiante y el desarrollador C. Com
 
 # Desarrollo y Verificación
 
-Herramientas de cabecera para el estudiante y el desarrollador C. Compilación
-pedagógica, linters de estilo, análisis de antipatrones, seguridad estática y
-ejecución contenida.
+Herramientas de cabecera para el estudiante en su flujo cotidiano de programación en C:
 
+* **[Daedalus](daedalus.md)**: Compilación con banderas pedagógicas y traducción didáctica de diagnósticos de GCC/Clang.
+* **[Gaff](gaff.md)**: Verificación de estilo, formato y buenas prácticas según las reglas de cátedra.
+* **[Spunkmeyer](spunkmeyer.md)**: Detección temprana de antipatrones de codificación.
+* **[Bishop](bishop.md)**: Inspección visual de la memoria (Stack y Heap) paso a paso.
+* **[Kaneda](kaneda.md)**: Auditoría de seguridad estática y descarte de funciones inseguras.
+* **[Nostromo](nostromo.md)**: Aislamiento seguro de ejecución en entorno sandbox con Bubblewrap.
+* **[Ripley](ripley.md)**: Verificación integral previa a la entrega de trabajos prácticos.
+* **[Entorno](entorno.md)**: Configuración de terminal, compilador y entorno de desarrollo.
+* **[Librerías C](librerias_c.md)**: Catálogo de bibliotecas canónicas de la cátedra.
