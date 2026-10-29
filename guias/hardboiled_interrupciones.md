@@ -128,7 +128,7 @@ expect_exit = 8
 ```
 
 :::{warning}
-Este lazo tiene una carrera: si la IRQ llega después de evaluar `ticks < TICKS` y antes de ejecutar `wfi`, la ISR corre antes de dormir y `main()` espera hasta el tick siguiente. Aquí es inofensivo porque el timer es periódico. Con eventos únicos, como un botón, conviene que el estado se vuelva a revisar después de cada despertar, como en la sección 3.
+Este lazo tiene una carrera: si la IRQ llega después de evaluar `ticks < TICKS` y antes de ejecutar `wfi` (la instrucción que `wait_for_interrupt()` emite para dormir la CPU), la ISR corre antes de dormir y `main()` espera hasta el tick siguiente. Aquí es inofensivo porque el timer es periódico. Con eventos únicos, como un botón, conviene que el estado se vuelva a revisar después de cada despertar, como en la sección 3.
 :::
 
 ## 3. Botones con IRQ (lección 6)

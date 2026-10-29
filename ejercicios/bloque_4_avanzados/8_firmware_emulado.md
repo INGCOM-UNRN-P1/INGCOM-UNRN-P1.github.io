@@ -233,7 +233,7 @@ int main(void)
 ```
 
 **Justificación técnica:**
-La ISR hace lo mínimo: lee los flancos, los limpia y actualiza el contador y los LEDs. El texto de la UART se transmite en `main()` para que la ISR sea corta y de duración acotada. Como la ISR comparte `cuenta` y `reinicios` con `main()`, ambas son `volatile`, y las lecturas y escrituras de 32 bits son atómicas en RV32I. La máscara `0xFF` implementa el módulo 256 sin división. La rama `else if` hace que el botón 1 prevalezca cuando llegan ambos flancos juntos. Cada evento cuesta un número constante de instrucciones, $O(1)$, y el programa no usa memoria dinámica.
+La ISR hace lo mínimo: lee los flancos, los limpia y actualiza el contador y los LEDs. El texto de la UART se transmite en `main()` para que la ISR sea corta y de duración acotada. Como la ISR comparte `cuenta` y `reinicios` con `main()`, ambas son `volatile`, y las lecturas y escrituras alineadas de 32 bits son atómicas en RV32I (`volatile` no da atomicidad: la da el ancho del acceso). La máscara `0xFF` implementa el módulo 256 sin división. La rama `else if` hace que el botón 1 prevalezca cuando llegan ambos flancos juntos. Cada evento cuesta un número constante de instrucciones, $O(1)$, y el programa no usa memoria dinámica.
 
 ::::
 
@@ -454,6 +454,6 @@ int main(void)
 ```
 
 **Justificación técnica:**
-Las validaciones de `nivel` y de `periodo_ciclos` van antes de tocar cualquier registro, de modo que un error no deja la placa a medias. El desplazamiento `1u << nivel` es seguro porque `nivel <= 8` y el tipo `unsigned int` tiene 32 bits, lo que evita comportamiento indefinido en C11. El driver no usa `exit()` ni `abort()`: comunica los errores con el valor de retorno. `HB_ESPERAR` fija una cota de ciclos, así que un timer mal configurado produce una falla y no un bucle infinito. Todo cuesta $O(1)$ instrucciones, salvo la espera de la prueba, que es proporcional a `ticks` multiplicado por el período.
+Las validaciones de `nivel` y de `periodo_ciclos` van antes de tocar cualquier registro, de modo que un error no deja la placa a medias. El desplazamiento `1u << nivel` es seguro porque `nivel <= 8` y el tipo `unsigned int` tiene 32 bits, lo que evita comportamiento indefinido en C11. El driver no usa `exit()` ni `abort()`: comunica los errores con el valor de retorno. `HB_ESPERAR` fija una cota de ciclos, así que un timer mal configurado produce una falla y no un lazo infinito. Todo cuesta $O(1)$ instrucciones, salvo la espera de la prueba, que es proporcional a `ticks` multiplicado por el período.
 
 ::::

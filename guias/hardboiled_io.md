@@ -17,7 +17,7 @@ hardboiled build programa.c
 hardboiled run leccion-01-leds/main.c
 ```
 
-`hardboiled tutorial check N` compila el `main.c` de esa lección y ejecuta sus casos de prueba. Al terminar cada programa, compruébalo con el número correspondiente:
+`hardboiled tutorial check N` compila el `main.c` de esa lección y ejecuta sus casos de prueba. Al terminar cada programa, comprobalo con el número correspondiente:
 
 ```bash
 hardboiled tutorial check 1
@@ -29,7 +29,7 @@ En la TUI, `F5` o `c` continúa; `F6` o `p` pausa; `F9` o `b` alterna un breakpo
 
 ## MMIO: periféricos como registros
 
-Con entrada/salida mapeada en memoria (MMIO), ciertos accesos a direcciones de memoria se dirigen a periféricos, no a la RAM. El programa lee o escribe registros como si fueran ubicaciones de memoria; en C, el SDK los declara `volatile` para que esos accesos no se eliminen ni se almacenen como lecturas ordinarias. `HB_MMIO_BASE` es `0x40000000`, y cada registro se identifica por un desplazamiento desde esa base.
+Con entrada/salida mapeada en memoria (MMIO), ciertos accesos a direcciones de memoria se dirigen a periféricos, no a la RAM. El programa lee o escribe registros como si fueran ubicaciones de memoria; en C, el SDK los declara `volatile` para que el compilador no elimine, reordene ni reemplace por un valor guardado en un registro de la CPU cada lectura o escritura, porque cada acceso tiene un efecto sobre el periférico. `HB_MMIO_BASE` es `0x40000000`, y cada registro se identifica por un desplazamiento desde esa base.
 
 | Registro | Desplazamiento | Dirección | Acceso y función |
 |---|---:|---:|---|
@@ -40,7 +40,7 @@ Con entrada/salida mapeada en memoria (MMIO), ciertos accesos a direcciones de m
 | `UART_RX` | `+0x018` | `0x40000018` | Lectura; siguiente byte recibido. |
 | `UART_CTRL` | `+0x01C` | `0x4000001C` | Escritura; bit 0 habilita la solicitud de IRQ mientras haya datos RX. |
 
-El encabezado `hardboiled.h` proporciona nombres y funciones inline para esos registros: por ejemplo, `led_set`, `led_on`, `led_off`, `switch_get`, `switch_read`, `uart_puts`, `uart_putc` y `uart_gets`. Usa esas macros y funciones en vez de escribir direcciones a mano. El encabezado se genera a partir de `board.toml`; con una placa personalizada, sus valores pueden variar y el encabezado generado refleja esa configuración.
+El encabezado `hardboiled.h` proporciona nombres y funciones inline para esos registros: por ejemplo, `led_set`, `led_on`, `led_off`, `switch_get`, `switch_read`, `uart_puts`, `uart_putc` y `uart_gets`. Usá esas macros y funciones en vez de escribir direcciones a mano. El encabezado se genera a partir de `board.toml`; con una placa personalizada, sus valores pueden variar y el encabezado generado refleja esa configuración.
 
 ## 1. Controlar los LEDs
 
@@ -85,7 +85,7 @@ int main(void)
 }
 ```
 
-En la TUI, cambia los cuatro switches con `0`–`3`. La opción `--switches` permite fijar su estado al ejecutar; por ejemplo, `--switches 0b1010`. Comprueba la solución con:
+En la TUI, cambiá los cuatro switches con `0`–`3`. La opción `--switches` permite fijar su estado al ejecutar; por ejemplo, `--switches 0b1010`. Comprobá la solución con:
 
 ```bash
 hardboiled run leccion-02-switches/main.c --switches 0b1010
@@ -117,7 +117,7 @@ int main(void)
 }
 ```
 
-Escribe el nombre en la consola de la TUI. Para proporcionar una línea por entrada estándar en modo sin interfaz, usa:
+Escribí el nombre en la consola de la TUI. Para proporcionar una línea por entrada estándar en modo sin interfaz, usá:
 
 ```bash
 printf 'Ada\n' | hardboiled run leccion-03-uart/main.c --headless --uart-input -
