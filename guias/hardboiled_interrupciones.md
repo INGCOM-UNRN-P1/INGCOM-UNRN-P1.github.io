@@ -143,6 +143,20 @@ Pueden llegar varios flancos juntos, así que hay que mirar todos los bits y no 
 static volatile uint32_t pulsaciones[3];
 static volatile int terminar;
 
+static void uart_put_dec(uint32_t valor)
+{
+    char digitos[10];
+    int n = 0;
+
+    do {
+        digitos[n++] = (char)('0' + valor % 10u);
+        valor /= 10u;
+    } while (valor != 0u);
+    while (n > 0) {
+        uart_putc(digitos[--n]);
+    }
+}
+
 void on_boton(void)
 {
     uint32_t flancos = buttons_pending();
@@ -173,7 +187,7 @@ int main(void)
     uint32_t total = pulsaciones[0] + pulsaciones[1] + pulsaciones[2];
     for (unsigned int i = 0; i < 3; i++) {
         uart_puts(i == 0 ? "b0=" : i == 1 ? " b1=" : " b2=");
-        uart_putc((char)('0' + pulsaciones[i]));
+        uart_put_dec(pulsaciones[i]);
     }
     uart_putc('\n');
     return (int)total;
@@ -423,4 +437,4 @@ hardboiled test main.c --press 0@50ms --hasta 200ms
 2. En la sección 2, quitá `volatile` de `ticks`, compilá y ejecutá; observá el resultado y explicá qué ocurre.
 3. En la sección 2, quitá `interrupts_enable()` y ejecutá con `hardboiled run`; leé el diagnóstico con `hardboiled explain wfi-deadlock`.
 4. Reducí `VENTANA_CICLOS` por debajo de `bounce_cycles` y mirá qué casos de `casos.toml` fallan.
-5. Agregá un `[[case]]` con `until_ms` que pulse el botón 0 tres veces espaciadas y verifique con `uart_contains`.
+5. Agregá un `[[case]]` con `until_ms` que pulse el botón 0 tres veces espaciadas y verificá con `uart_contains`.

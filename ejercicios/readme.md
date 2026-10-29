@@ -304,7 +304,7 @@ El plan formativo de la cátedra articula las competencias según la Taxonomía 
 Toda solución debe validarse localmente antes de integrarse al repositorio mediante el arnés de verificación institucional:
 
 ### 1. Verificación Estructural y de Reglas de Calidad
-Comprueba que los bloques `{exercise}`, tablas de prueba obligatorias y soluciones `{solution}` cumplan con el estándar de documentación:
+Comprobá que los bloques `{exercise}`, tablas de prueba obligatorias y soluciones `{solution}` cumplan con el estándar de documentación:
 ```bash
 node ejercicios/verificar_calidad.mjs
 ```
