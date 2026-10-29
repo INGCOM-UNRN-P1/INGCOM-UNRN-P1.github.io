@@ -55,6 +55,8 @@ clave para optimizar y depurar programas en C.
     para la especificación formal. Explica conectivos lógicos, tablas de verdad,
     leyes de De Morgan y el condicional (implicación material) aplicados a
     aserciones y contratos.
+*   **[Hardboiled I/O](hardboiled_io.md)**: Práctica de MMIO con LEDs,
+    switches y UART en la placa RV32I emulada por Hardboiled.
 
 ---
 

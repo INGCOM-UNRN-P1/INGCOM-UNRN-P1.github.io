@@ -469,6 +469,7 @@ project:
         #        - file: guias/compilador.md # superado por la guia del entorno
         #        - file: guias/clang.md
         - file: guias/proposicional.md
+        - file: guias/hardboiled_io.md
         - file: guias/ia_aprendizaje.md
     - title: Bibliografia
       children:
