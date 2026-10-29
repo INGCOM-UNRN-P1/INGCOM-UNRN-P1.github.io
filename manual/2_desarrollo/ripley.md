@@ -256,24 +256,163 @@ ripley doctor
 (manual-ripley-comandos)=
 ## 3. Referencia Completa de Comandos CLI
 
-A continuación se detallan los subcomandos principales disponibles en `ripley`:
+`ripley` proporciona una interfaz unificada de línea de comandos para verificar código C, ejecutar diagnósticos, gestionar plugins y pre-validar entregas académicas.
 
-| Sintaxis del Comando | Descripción y Efecto |
-| :--- | :--- |
-| `ripley check src/ include/` | Ejecuta todas las reglas activas de cátedra sobre el proyecto. |
-| `ripley check --rule 0x1001h src/` | Audita una regla específica del catálogo. |
-| `ripley explain 0x0001h` | Explica en detalle el fundamento pedagógico de una regla. |
-| `ripley list-rules` | Muestra el catálogo completo clasificado por categorías. |
-| `ripley doctor` | Verifica dependencias y plugins registrados en el microkernel. |
+### 3.1 Subcomandos del CLI
 
-::::{tip}
+| Subcomando | Sintaxis Base | Propósito Operativo |
+| :--- | :--- | :--- |
+| `check` | `ripley check [OPCIONES] [target]` | Verificación estática y dinámica unificada (AST, reglas P1, compilación y ASan). |
+| `doctor` | `ripley doctor [--json]` | Diagnóstico de herramientas externas requeridas (`gcc`, `clang`, `valgrind`, `bwrap`). |
+| `run` | `ripley run <fuentes.c...> -p <paquete.ripkg>` | Verificación contra paquetes de práctica cerrados de cátedra. |
+| `diff-check` | `ripley diff-check [--base <git-ref>]` | Verificación incremental acotada a diferencias respecto a una rama o commit base. |
+| `watch` | `ripley watch [target]` | Modo Live TDD continuo: recompila y ejecuta checks al guardar archivos. |
+| `explain` | `ripley explain <regla>` | Explica el fundamento pedagógico y prescribe la solución de una regla 0xXXXXh. |
+| `gcc-explain` | `ripley gcc-explain "<stderr>"` | Traduce diagnósticos crípticos de compilador GCC/Clang a explicaciones didácticas. |
+| `checks` | `ripley checks list [--scope student\|teacher\|all]` | Lista el catálogo unificado de verificaciones y disponibilidad por herramientas. |
+| `plugins` | `ripley plugins <list\|dispatch\|git-hook>` | Gestión de plugins locales, ejecución manual de hooks y shims de git. |
 
-Podés agregar el flag `--json` a la mayoría de los comandos para exportar
-resultados en formato estructurado o `--md` para generar reportes Markdown para
-el informe de entrega.
+---
+
+### 3.2 Sintaxis Exhaustiva de `ripley check`
+
+El comando `ripley check` es el punto de entrada principal para el estudiante y los pipelines de integración continua.
+
+```{code-block} text
+ripley check [OPCIONES] [target]
+```
+
+- **`target`**: Ruta al archivo `.c` individual o al directorio raíz del proyecto (por defecto: `.`).
+
+#### Catálogo de Flags y Opciones
+
+| Flag / Opción | Tipo / Valores | Valor por Defecto | Efecto Operativo |
+| :--- | :--- | :--- | :--- |
+| `--strict` | Booleano | `false` | Retorna código de salida `1` ante cualquier advertencia (`WARN` o `ADVERTENCIA`), bloqueando la pre-entrega. |
+| `--profile`, `-p` | `strict` \| `relaxed` \| `exam` | `strict` | Perfil de rigurosidad evaluativa. `exam` trata toda advertencia como fallo bloqueante; `relaxed` tolera advertencias no críticas. |
+| `--json` | Booleano | `false` | Emite el reporte de auditoría en formato JSON estructurado hacia `stdout` (alias de `--format json`). |
+| `--format` | `rich` \| `json` \| `sarif` | `rich` | Selecciona el motor de visualización del reporte. |
+| `--sarif` | `<ruta.sarif>` | Ninguno | Exporta diagnósticos según el estándar OASIS SARIF v2.1.0 para GitHub Code Scanning. |
+| `--md`, `-o` | `<ruta.md>` | Ninguno | Genera un reporte Markdown con secciones `<details>` y marcador `dredd-section` para informes docentes y PRs. |
+| `--html` | `<ruta.html>` | Ninguno | Genera un informe web interactivo con badges de cátedra y visualización gráfica del puntaje. |
+| `--socratic`, `-s` | Booleano | `false` | Modo tutor socrático: muestra pistas conceptuales progresivas en lugar de la solución directa. |
+| `--pista` | Booleano | `false` | Oculta números de línea exactos de error en compilación y ejecución, forzando deducción por función y tipo. |
+| `--bench` | `O(1)` \| `O(n)` \| `O(n log n)` \| `O(n^2)` | Ninguno | Activa `complexity-bench`: mide la cota asintótica empírica del ejecutable generado. |
+| `--bench-pattern` | `<string>` | `"{n}\n"` | Patrón de datos inyectados por stdin para cada corrida de tamaño $N$. |
+| `--strict-ub` | Booleano | `false` | Activa `ub-sentinel`: pipeline exhaustivo de detección de comportamiento indefinido tras compilar. |
+| `--ub-level` | Entero (1 a 4) | `2` | Nivel de rigor de `ub-sentinel`: 1=Sanitizers, 2=+Clang-Analyzer, 3=+Frama-C, 4=+TSan. |
+| `--ub-timeout` | Segundos (entero) | `30` | Límite de tiempo máximo por testcase dentro del análisis de comportamiento indefinido. |
+| `--quiet`, `-q` | Booleano | `false` | Suprime toda salida por terminal (útil en git hooks desatendidos). |
+| `--exit-zero` | Booleano | `false` | Fuerza código de retorno `0` aunque existan violaciones graves o fallos de compilación. |
+
+:::{important}
+En la arquitectura de Ripley, los checks rápidos de AST (`ast.deprecated_api`, `ast.backward_goto`, `ast.loop_termination`, `ast.string_literal_write`, `ast.enum_bitmask`) se ejecutan de forma instantánea tanto en `ripley check` como en el despachador de pre-commit (`ripley plugins dispatch pre_commit_git`) y en el loop de `ripley watch`.
+:::
+<!-- {important} -->
+
+---
+
+### 3.3 Diagnóstico del Entorno con `ripley doctor`
+
+`ripley doctor` valida la disponibilidad operativa de binarios y dependencias del sistema:
+
+```{code-block} bash
+# Diagnóstico interactivo en consola
+ripley doctor
+
+# Diagnóstico estructurado JSON para orquestadores (schema_version 1.0.0)
+ripley doctor --json
+```
+
+Comprobaciones ejecutadas:
+- Compilador obligatorio: `gcc` (si falta, el comando finaliza inmediatamente con código de salida `1`).
+- Herramientas de instrumentación dinámica: `valgrind`, `bwrap` (Bubblewrap sandbox), `gdb`.
+- Herramientas de análisis y formateo: `clang-format`, `clang-analyzer`, `frama-c`.
+- Motores de documentación y reportes: `typst`, `graphviz`.
+
+---
+
+### 3.4 Sistema de Plugins y Entry-Points
+
+`ripley` implementa un microkernel desacoplado que descubre analizadores mediante el grupo de entry-points de Python `ripley.plugins`.
+
+::::{tab-set}
+
+:::{tab-item} Entry-Points Institucionales
+
+Los satélites oficiales del ecosistema exponen adaptadores híbridos (`SatellitePluginAdapter`) en el grupo `ripley.plugins`:
+
+```toml
+# En pyproject.toml del satélite colaborador (ej. daedalus, gaff, spunkmeyer)
+[project.entry-points."ripley.plugins"]
+compiler = "daedalus.ripley_plugin:DaedalusPlugin"
+style = "gaff.ripley_plugin:GaffPlugin"
+antipatterns = "spunkmeyer.ripley_plugin:SpunkmeyerPlugin"
+security = "kaneda.ripley_plugin:KanedaPlugin"
+headers_audit = "wierzbowski.ripley_plugin:WierzbowskiPlugin"
+macro_security = "zhora.ripley_plugin:ZhoraPlugin"
+sandbox = "nostromo.ripley_plugin:NostromoPlugin"
+```
+
+El microkernel ejecuta el plugin en memoria (vía llamadas nativas Python) si el paquete está instalado en el mismo entorno, o realiza *CLI fallback* ejecutando el subcomando binario si solo se encuentra en el `$PATH`.
+
+:::
+<!-- {tab-item} Entry-Points Institucionales -->
+
+:::{tab-item} Plugins de Proyecto y Git Hooks
+
+Podés definir hooks locales de proyecto en la carpeta `plugins/` de tu repositorio. Ripley despacha estos hooks durante el ciclo de vida:
+
+```bash
+# Listar plugins descubiertos en el directorio actual
+ripley plugins list --dir .
+
+# Despachar manualmente un hook sobre fuentes stageados de git
+ripley plugins dispatch pre_commit_git --git-staged --strict
+
+# Instalar el shim oficial en .git/hooks/pre-commit
+ripley plugins git-hook install pre-commit --strict
+
+# Consultar el estado del hook
+ripley plugins git-hook status pre-commit
+```
+
+Hooks de ciclo de vida disponibles: `session_start`, `pre_compile`, `post_compile`, `pre_test`, `post_test`, `pre_commit_git`.
+
+:::
+<!-- {tab-item} Plugins de Proyecto y Git Hooks -->
 
 ::::
-<!-- {tip} -->
+
+---
+
+### 3.5 Códigos de Salida (Exit Codes) y Determinismo
+
+Ripley se rige por códigos de terminación POSIX estrictos para integrarse en Makefiles, CI/CD y scripts de pre-entrega:
+
+| Código | Estado | Criterio de Activación |
+| :---: | :--- | :--- |
+| **`0`** | **Aprobado (Éxito)** | Compilación exitosa, pruebas aprobadas, y cero errores de AST. Si no se usa `--strict`, se admiten advertencias menores. |
+| **`1`** | **Rechazado (Bloqueo)** | • Error de compilación GCC/Clang.<br/>• Pruebas funcionales fallidas o memory leaks.<br/>• Violación de reglas AST con severidad `ERROR`.<br/>• Violación de reglas AST con severidad `ADVERTENCIA` si se activó `--strict` o perfil `exam`.<br/>• Fallo en cota asintótica de `--bench` o comportamiento indefinido en `--strict-ub`.<br/>• En `ripley doctor`: falta `gcc` en `$PATH`. |
+| **`2`** | **Error de Invocación** | Argumento CLI no reconocido, target inexistente o hook desconocido en `plugins dispatch`. |
+
+Si pasás el flag `--exit-zero`, el comando retorna código `0` aun cuando existan errores de código, reservado únicamente para recopiladores de métricas no bloqueantes.
+
+---
+
+### 3.6 Formatos de Reportes de Pre-entrega
+
+Ripley genera devoluciones técnicas con diagnósticos accionables en múltiples formatos:
+
+1. **Rich Console (Por defecto)**: Tablas ANSI en terminal, diagnósticos traducidos de GCC en español, punteros visuales al archivo y sugerencias pedagógicas con código corregido.
+2. **JSON Estructurado (`--json` / `--format json`)**:
+   Objeto con claves `schema_version`, `compilation`, `ast_findings` (lista de hallazgos con severidad, archivo, línea, regla y sugerencia), `tests` y `metrics` (`ast_findings_count`, `ast_errors_count`, `ast_warnings_count`).
+3. **SARIF 2.1.0 (`--sarif ruta.sarif`)**:
+   Estándar de análisis estático consumible por GitHub Code Scanning, GitLab CI y VS Code SARIF Viewer.
+4. **Markdown (`--md reporte.md`)**:
+   Documento con resumen ejecutivo de estado y bloques colapsables `<details>` listos para publicarse como comentario en Pull Requests de GitHub o informes integrados de `dredd`.
+5. **HTML Interactivo (`--html informe.html`)**:
+   Tablero autocontenido con desglose de puntaje sobre 10 puntos, resumen visual de reglas respetadas y badges pedagógicos de cátedra.
 
 ---
 
@@ -414,21 +553,64 @@ ripley check src/ --strict
 (manual-ripley-makefile)=
 ## 6. Integración en el Flujo de Trabajo y Makefile
 
-Para incorporar `ripley` de forma automática a tu flujo de desarrollo, agregá la
-siguiente regla en el `Makefile` de tu proyecto:
+Para garantizar entregas sin penalizaciones, incorporá `ripley` directamente en el `Makefile` de tu proyecto mediante el target estándar `check`. De esta manera podés auditar tu solución antes de realizar commits o generar el paquete final de entrega.
+
+### 6.1 Configuración Canónica de Targets
+
+Agregá los siguientes targets al `Makefile` de tu trabajo práctico:
 
 ````{code-block} makefile
-check-ripley:
-	@echo "=== Ejecutando verificación con ripley ==="
-	ripley check src/ include/
+:linenos:
+CC ?= gcc
+CFLAGS ?= -std=c11 -Wall -Wextra -Werror -pedantic -g
+RIPLEY ?= ripley
 
-.PHONY: check-ripley
+# Directorios de código fuente y encabezados
+SRC_DIR = src
+INC_DIR = include
+BUILD_DIR = build
+TARGET = $(BUILD_DIR)/tp
 
+.PHONY: all clean check check-strict check-json pre-entrega
+
+all: $(TARGET)
+
+$(TARGET): $(SRC_DIR)/main.c
+	@mkdir -p $(BUILD_DIR)
+	$(CC) $(CFLAGS) -I$(INC_DIR) $< -o $@
+
+# Verificación estándar de desarrollo (diagnósticos en terminal)
+check:
+	@echo "=== Verificando calidad y reglas de cátedra con Ripley ==="
+	$(RIPLEY) check .
+
+# Verificación estricta de pre-entrega (falla ante cualquier advertencia)
+check-strict:
+	@echo "=== Verificación estricta previa a entrega ==="
+	$(RIPLEY) check . --strict --profile strict
+
+# Generación de reporte JSON para CI / validación desatendida
+check-json:
+	@mkdir -p $(BUILD_DIR)
+	$(RIPLEY) check . --json > $(BUILD_DIR)/ripley_report.json
+
+# Pipeline completo de pre-entrega: compila, audita y valida contratos
+pre-entrega: all check-strict
+	@echo "✓ Proyecto listo para empaquetar y entregar."
+
+clean:
+	rm -rf $(BUILD_DIR)
 ````
 <!-- {code-block} makefile -->
 
-Ejecutá `make check-ripley` antes de cada commit para mantener que tu código
-conserve el estado de aprobación.
+### 6.2 Flujo de Trabajo en Terminal
+
+1. **Durante el desarrollo:** Ejecutá `make check` tras modificar funciones o estructuras. Obtenés diagnósticos pedagógicos inmediatos sin interrumpir el flujo si solo existen advertencias menores.
+2. **Antes de entregar:** Ejecutá `make check-strict`. Si el comando termina con código de error `1`, corregí las observaciones antes de subir tu commit.
+3. **Automatización con Git Hook:** Si querés impedir commits con errores en tu máquina local, activá el hook integrado de Ripley:
+   ```bash
+   ripley plugins git-hook install pre-commit --strict
+   ```
 
 ---
 
