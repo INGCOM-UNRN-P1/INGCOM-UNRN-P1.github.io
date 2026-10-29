@@ -10,9 +10,11 @@ date: "2026-08-31"
 
 :::{note} Resumen Técnico del Satélite
 
-**Rol en el ecosistema:** Auditoría de vulnerabilidades en C: prohibición de
-`gets()`, `strcpy()`, `sprintf()`, detección de desbordes de buffer estáticos y
-vulnerabilidades de Format String.
+**Rol en el ecosistema:** Auditoría estática y pedagógica de vulnerabilidades en
+C: detección terminante y prohibición de `gets()`, `strcpy()`, `strcat()`,
+`sprintf()`, lecturas sin límite con `scanf("%s")`, vulnerabilidades de Format
+String (`printf(var)`), inyección de comandos vía `system()`/`popen()` y
+llamadas al sistema restringidas no autorizadas (`fork()`, sockets).
 
 :::
 <!-- {note} Resumen Técnico del Satélite -->
@@ -22,18 +24,28 @@ vulnerabilidades de Format String.
 (manual-kaneda-proposito)=
 ## 1. Propósito y Filosofía Pedagógica
 
-La herramienta **`kaneda`** forma parte del ecosistema oficial de software de la
-cátedra. Su diseño sigue principios pedagógicos rigurosos:
+La herramienta **`kaneda`** es el auditor de seguridad oficial de la cátedra de
+Programación 1. En C, la gestión de memoria manual y la ausencia de verificación
+automática de límites en funciones históricas de la biblioteca estándar de C
+(`libc`) representan la principal fuente de fallos catastróficos: desbordamientos
+de búfer (*Buffer Overflow*), corrupción de punteros de instrucción en el stack y
+ejecución de código arbitrario.
 
-1. **Evidencia Técnica Directa**: Todo diagnóstico se fundamenta en la norma ISO
-   C (C11/C23), en el modelo de memoria del sistema o en convenciones
-   arquitectónicas formales.
-2. **Acción Correctiva Concreta**: Cada advertencia incluye la prescripción
-   técnica inmediata para resolver el defecto sin recurrir a conjeturas.
-3. **Autonomía del Estudiante**: Facilita la autoevaluación local antes de la
-   entrega final del trabajo práctico.
-4. **Objetividad Docente**: Estandariza la corrección automática removiendo
-   discrepancias subjetivas en la evaluación.
+El diseño pedagógico de `kaneda` se rige por los siguientes principios:
+
+1. **Evidencia Técnica Directa**: Todo diagnóstico señala la causa raíz en el
+   código fuente mediante análisis sintáctico abstracto (AST) con Tree-Sitter C,
+   vinculando cada hallazgo con el estándar Common Weakness Enumeration (CWE) y las
+   reglas de cátedra.
+2. **Acción Correctiva Concreta**: Cada advertencia viene acompañada de la
+   prescripción técnica exacta (el reemplazo seguro por funciones acotadas como
+   `fgets()`, `snprintf()` o especificadores de ancho).
+3. **Autonomía del Estudiante**: Permite auditar localmente el código antes de la
+   entrega para garantizar que ninguna función insegura o llamada no permitida
+   llegue al corrector automático.
+4. **Objetividad y Determinismo Docente**: Estandariza la corrección automática en
+   `ripley` y `dredd`, bloqueando entregas que comprometan la seguridad de la
+   ejecución o violen las restricciones de la consigna.
 
 ---
 
@@ -42,15 +54,15 @@ cátedra. Su diseño sigue principios pedagógicos rigurosos:
 
 ::::{important}
 
-Para proveer la reproducibilidad técnica de la cátedra, verificá instalar las
-dependencias nativas del sistema operativo antes de instalar el paquete Python.
+Para garantizar el funcionamiento óptimo de `kaneda`, verificá contar con
+Python 3.10 o superior y las bibliotecas nativas del sistema antes de proceder.
 
 ::::
 <!-- {important} -->
 
 ### 2.1 Requisitos Previos del Sistema
 
-Instalá los paquetes del sistema requeridos según tu distribución o entorno:
+Instalá los paquetes del sistema requeridos según tu entorno:
 
 ::::{tab-set}
 
@@ -61,13 +73,6 @@ Instalá los paquetes del sistema requeridos según tu distribución o entorno:
 sudo apt update && sudo apt install -y \
     build-essential \
     gcc \
-    gdb \
-    valgrind \
-    clang-format \
-    libclang-dev \
-    bubblewrap \
-    typst \
-    graphviz \
     python3-pip \
     python3-venv
 
@@ -84,12 +89,6 @@ sudo apt update && sudo apt install -y \
 sudo pacman -S --needed \
     base-devel \
     gcc \
-    gdb \
-    valgrind \
-    clang \
-    bubblewrap \
-    typst \
-    graphviz \
     python-pip \
     uv
 
@@ -106,12 +105,6 @@ sudo pacman -S --needed \
 sudo dnf install -y \
     gcc \
     gcc-c++ \
-    gdb \
-    valgrind \
-    clang-tools-extra \
-    bubblewrap \
-    typst \
-    graphviz \
     python3-pip
 
 ```
@@ -123,29 +116,26 @@ sudo dnf install -y \
 :::{tab-item} macOS (Homebrew)
 
 ``` bash
-brew install gcc gdb clang-format typst graphviz uv
+brew install gcc python uv
 ```
 <!-- bash -->
 
 :::
 <!-- {tab-item} macOS (Homebrew) -->
 
-:::{tab-item} Windows (MSYS2 / WSL2)
+:::{tab-item} Windows (WSL2 / Entorno Portable)
 
 ```{code-block} bash
 :linenos:
 # En WSL2 (Ubuntu): utilizar los paquetes de Ubuntu/Debian arriba.
-# En MSYS2 MINGW64:
-pacman -S --needed \
-    mingw-w64-x86_64-gcc \
-    mingw-w64-x86_64-gdb \
-    mingw-w64-x86_64-clang-tools-extra
+# En el Entorno Portable (MSYS2 UCRT64):
+pacman -S --needed mingw-w64-ucrt-x86_64-gcc python3
 
 ```
 <!-- {code-block} bash -->
 
 :::
-<!-- {tab-item} Windows (MSYS2 / WSL2) -->
+<!-- {tab-item} Windows (WSL2 / Entorno Portable) -->
 
 ::::
 <!-- {tab-set} -->
@@ -154,18 +144,18 @@ pacman -S --needed \
 
 ### 2.2 Métodos de Instalación de `kaneda`
 
-Podés instalar `kaneda` mediante cualquiera de los siguientes métodos estándar:
+Instalá `kaneda` en tu entorno de usuario aislado:
 
 ::::{tab-set}
 
 :::{tab-item} uv tool (Recomendado)
 
 ``` bash
-# Instalación aislada de alta velocidad con uv
-uv tool install . --editable
+# Instalación global aislada desde el repositorio oficial
+uv tool install git+https://github.com/INGCOM-UNRN-P1/kaneda
 
-# O instalar todo el ecosistema de herramientas de la cátedra en lote:
-source ./install_tools.sh
+# O instalación en modo editable si clonaste el repositorio local:
+uv tool install . --editable
 ```
 <!-- bash -->
 
@@ -175,12 +165,11 @@ source ./install_tools.sh
 :::{tab-item} pip / venv
 
 ``` bash
-# Crear y activar un entorno virtual
+# Entorno virtual dedicado
 python3 -m venv .venv
 source .venv/bin/activate
 
-# Instalar en modo editable para desarrollo
-pip install -e .
+pip install -e /home/mrtin/dev/tools/kaneda
 ```
 <!-- bash -->
 
@@ -190,8 +179,7 @@ pip install -e .
 :::{tab-item} pipx
 
 ``` bash
-# Instalación global aislada en tu PATH
-pipx install --editable .
+pipx install git+https://github.com/INGCOM-UNRN-P1/kaneda
 ```
 <!-- bash -->
 
@@ -205,145 +193,436 @@ pipx install --editable .
 
 ### 2.3 Autocompletado en la Shell
 
-La interfaz CLI de `kaneda` cuenta con autocompletado nativo para comandos,
-flags y archivos. Para configurarlo permanentemente en tu shell:
+La CLI de `kaneda` provee autocompletado nativo para comandos, flags y rutas:
 
-````{code-block} bash
-# Configuración automática en Bash / Zsh / Fish
+```{code-block} bash
 kaneda --install-completion
-
-# Para cargar el autocompletado en la sesión actual de inmediato:
-source ./install_tools.sh
-
-````
+```
 <!-- {code-block} bash -->
 
 ---
 
 ### 2.4 Verificación del Entorno con `doctor`
 
-Toda herramienta del ecosistema cuenta con el subcomando unificado `doctor`.
-Ejecutalo para auditar el estado del entorno:
+Ejecutá el subcomando `doctor` para auditar el estado del analizador sintáctico y
+las dependencias de ejecución:
 
-````{code-block} bash
+```{code-block} bash
 kaneda doctor
-
-````
+```
 <!-- {code-block} bash -->
 
-#### Comprobaciones Ejecutadas por el Diagnóstico:
-- **Compilador C**: Verifica disponibilidad de `gcc` o `clang` con soporte de
-  estándares C11 y C23.
-- **Depurador y Core Dumps**: Comprueba que `gdb` esté instalado y que `ulimit
-  -c` permita generación de core dumps.
-- **Herramientas de Memoria**: Valida la presencia de `valgrind` y librerías
-  `libasan`/`libubsan`.
-- **Formateo y Estilo**: Verifica el binario `clang-format` (versión 16+).
-- **Sandboxing de Kernel**: Audita permisos no privilegiados de `bwrap`
-  (Bubblewrap namespaces).
-- **Generador de Tipografía y Documentos**: Comprueba `typst` ($\ge 0.11$) y
-  `dot` (Graphviz).
+#### Componentes Verificados por `kaneda doctor`:
+- **Python Runtime**: Requiere versión $\ge 3.10$.
+- **Tree-Sitter C Grammar**: Valida que la gramática C de Tree-Sitter
+  (`tree_sitter_c` y `tree_sitter`) esté compilada e interprete el AST sin
+  fallas.
+- **Compilador GCC**: Verifica la presencia de `gcc` en el `$PATH` del sistema
+  para compilar o enlazar código auditado.
 
-#### Matriz de Resolución de Problemas:
+#### Matriz de Resolución de Diagnósticos:
 
-| Síntoma / Alerta de `doctor` | Causa Raíz | Acción Correctiva |
-| :--- | :--- | :--- |
-| `❌ gcc / clang no encontrado` | Toolchain C faltante | Instalá `build-essential` o `base-devel`. |
-| `❌ bwrap permisos insuficientes` | User namespaces desactivados | Habilitá `sysctl kernel.unprivileged_userns_clone=1`. |
-| `❌ typst no disponible` | Motor de PDF faltante | Descargá Typst vía `cargo install typst-cli` o gestor de paquetes. |
-| `❌ gdb no responde` | GDB sin interfaz MI/Python | Reinstalá `gdb` completo desde el repositorio oficial. |
+| Componente | Estado | Causa Raíz | Acción Correctiva |
+| :--- | :---: | :--- | :--- |
+| **Tree-Sitter C Grammar** | `ERROR` | Paquete faltante o corrupto | Ejecutá `pip install tree-sitter tree-sitter-c` o reinstalá con `uv tool install --reinstall`. |
+| **Python Runtime** | `ERROR` | Versión obsoleta ($< 3.10$) | Actualizá el intérprete Python de tu distribución a Python 3.10 o superior. |
+| **Compilador GCC** | `ADVERTENCIA` | Binario `gcc` ausente en `$PATH` | Instalá `build-essential` (Ubuntu/Debian) o `base-devel` (Arch Linux). |
+
+---
 
 (manual-kaneda-comandos)=
-## 3. Referencia Completa de Comandos CLI
+## 3. Referencia Completa de Comandos CLI y Catálogo de Seguridad
 
-A continuación se detallan los subcomandos principales disponibles en `kaneda`:
+`kaneda` proporciona una interfaz de línea de comandos estricta y predecible. A
+continuación se detalla la sintaxis exhaustiva de cada subcomando:
 
-| Sintaxis del Comando | Descripción y Efecto |
-| :--- | :--- |
-| `kaneda audit src/ include/` | Audita todos los archivos C buscando llamadas inseguras y vulnerabilidades. |
-| `kaneda scan <archivo.c>` | Analiza un archivo individual y sugiere alternativas seguras (`fgets`, `snprintf`). |
-| `kaneda rules` | Muestra el catálogo de funciones prohibidas y buenas prácticas de seguridad. |
-| `kaneda doctor` | Verifica analizadores estáticos y reglas de seguridad. |
+| Subcomando | Sintaxis Canónica | Propósito Principal |
+| :--- | :--- | :--- |
+| **`audit`** | `kaneda audit <rutas...> [opciones]` | Audita archivos `.c`/`.h` o directorios recursivos buscando funciones vulnerables. |
+| **`report`** | `kaneda report <rutas...> [-o salida.md]` | Genera directamente la sección Markdown estandarizada para Dredd. |
+| **`rules`** | `kaneda rules [--json]` | Lista el catálogo versionado de reglas de seguridad auditadas con sus CWE. |
+| **`explain`** | `kaneda explain <CODIGO>` | Explica en detalle el riesgo de una regla, con su CWE y ejemplos antes/después. |
+| **`doctor`** | `kaneda doctor [--json]` | Audita el entorno de ejecución y gramáticas sintácticas. |
 
-::::{tip}
+---
 
-Podés agregar el flag `--json` a la mayoría de los comandos para exportar
-resultados en formato estructurado o `--md` para generar reportes Markdown para
-el informe de entrega.
+### 3.1 Subcomando `kaneda audit`
 
-::::
-<!-- {tip} -->
+Es el comando de uso principal. Recibe una o más rutas de archivos o carpetas,
+recorre recursivamente el código fuente y audita cada llamada a función sobre el
+árbol sintáctico (AST).
+
+``` bash
+kaneda audit [ARCHIVOS_O_DIRECTORIOS...] [BANDERAS]
+```
+
+#### Opciones y Banderas Disponibles:
+- `<rutas...>` (*argumento obligatorio*): Lista de archivos (`ejercicio.c`) o
+  directorios (`src/`, `include/`) a auditar.
+- `--json`: Emite el resultado completo de la auditoría en formato JSON
+  estructurado por la salida estándar (`stdout`), ideal para scripts de CI y
+  herramientas externas.
+- `--md`, `--output-md`, `-o <archivo>`: Genera una sección de reporte en
+  formato Markdown conforme al contrato de Dredd (`dredd-section`), guardándola
+  en el archivo indicado.
+- `--strict`: Aceptada por compatibilidad; cualquier hallazgo no suprimido ya
+  provoca que el comando finalice con código de salida `1`.
+
+#### Ejemplo de Salida en Consola:
+``` text
+🚨 Se detectaron 2 problemas de seguridad:
+
+┌──────────────────┬────────┬───────────┬──────────────────────────────────┬────────────────────────────────────────────────────────┐
+│ Ubicación        │ Código │ Severidad │ Detalle                          │ Sugerencia de Remediación                              │
+├──────────────────┼────────┼───────────┼──────────────────────────────────┼────────────────────────────────────────────────────────┤
+│ login.c:14       │ KAN001 │  CRITICO  │ Uso de la función 'gets()'       │ Reemplazá 'gets(buf)' por 'fgets(buf, sizeof(buf), stdin)'.│
+│ buffer.c:28      │ KAN002 │   ALTO    │ Uso inseguro de 'strcpy()'       │ Usá 'strncpy(dst, src, sizeof(dst)-1)' o 'snprintf()'. │
+└──────────────────┴────────┴───────────┴──────────────────────────────────┴────────────────────────────────────────────────────────┘
+```
+
+---
+
+### 3.2 Subcomando `kaneda explain`
+
+Permite consultar interactivamente la justificación técnica, el identificador
+CWE, la regla de cátedra asociada y los ejemplos canónicos de remediación para
+cualquier regla del catálogo:
+
+``` bash
+kaneda explain KAN002
+```
+
+Salida pedagógica generada por `explain`:
+``` text
+╭─────────────────────────────── KANEDA · KAN002 ────────────────────────────────╮
+│ Copia insegura de cadenas con 'strcpy()' o 'strcat()' (ALTO)                   │
+│                                                                                │
+│ 'strcpy' y 'strcat' no limitan la cantidad de bytes copiados, provocando       │
+│ corrupción de memoria si la cadena origen excede el búfer.                     │
+│                                                                                │
+│ Cómo corregirlo: Usá 'strncpy(dst, src, sizeof(dst) - 1);                      │
+│ dst[sizeof(dst)-1] = '\0';' o 'snprintf()'.                                    │
+│                                                                                │
+│ ✗ Antes:                                                                       │
+│ char destino[8];                                                               │
+│ strcpy(destino, origen);                                                       │
+│                                                                                │
+│ ✓ Después:                                                                     │
+│ char destino[8];                                                               │
+│ snprintf(destino, sizeof(destino), "%s", origen);                              │
+│                                                                                │
+│ CWE-120: https://cwe.mitre.org/data/definitions/120.html                       │
+│ Regla 0x5004h del apunte                                                       │
+│                                                                                │
+│ Si en una línea es correcto, suprimilo con un motivo:                          │
+│ // kaneda:ignore KAN002 <motivo>                                               │
+╰────────────────────────────────────────────────────────────────────────────────╯
+```
+
+---
+
+### 3.3 Catálogo Exhaustivo de Reglas de Seguridad (`KAN001` - `KAN007`)
+
+`kaneda` es la fuente de verdad definitiva en el ecosistema sobre funciones
+inseguras en C. Sus diagnósticos corresponden a los siguientes códigos
+estandarizados:
+
+| Código | Severidad | CWE | Regla Cátedra | Función / Patrón Auditado | Riesgo Técnico en Memoria |
+| :---: | :---: | :---: | :---: | :--- | :--- |
+| **`KAN001`** | **CRÍTICO** | CWE-242 | `0x5008h` | `gets(buf)` | Ausencia total de límite de lectura. Desborde inevitable del stack frame. |
+| **`KAN002`** | **ALTO** | CWE-120 | `0x5004h` | `strcpy()`, `strcat()` | Copia ilimitada dependiente de `\0`. Corrupción de memoria adyacente. |
+| **`KAN003`** | **ALTO** | CWE-787 | `0x5004h` | `sprintf()` | Escritura formateada sin acotar búfer receptor. |
+| **`KAN004`** | **ALTO** | CWE-120 | `0x5006h` | `scanf("%s")`, `fscanf`, `sscanf` | Lectura de cadena sin ancho máximo. Desborda ante entradas extensas. |
+| **`KAN005`** | **CRÍTICO** | CWE-134 | *Específica* | `printf(var)`, `fprintf(f, var)` | Format String: permite lectura y escritura arbitraria en memoria. |
+| **`KAN006`** | **CRÍTICO** | CWE-78 | *Específica* | `system()`, `popen()` | Invocación al shell: vulnerable a inyección y rompe la portabilidad. |
+| **`KAN007`** | **ALTO** | CWE-676 | *Específica* | `fork`, `exec*`, `kill`, `socket`, `ptrace` | Syscalls restringidas: procesos y red no autorizados en el TP. |
+
+#### Detalle de Remediación por Regla:
+
+##### KAN001: Prohibición de `gets()`
+- **Causa raíz:** `gets()` lee desde `stdin` hasta hallar `\n` o `EOF`, sin
+  conocer el tamaño del arreglo receptor. Fue desterrada del estándar C11.
+- **Corrección obligatoria:**
+  ```{code-block} c
+  // ✗ Incorrecto:
+  char nombre[50];
+  gets(nombre);
+
+  // ✓ Correcto:
+  char nombre[50];
+  if (fgets(nombre, sizeof(nombre), stdin) != NULL) {
+      // nombre leído de forma segura
+  }
+  ```
+
+##### KAN002: Copia insegura con `strcpy()` o `strcat()`
+- **Causa raíz:** Copian bytes hasta encontrar el byte nulo en la cadena origen.
+  Si el origen supera al destino, sobreescribe el heap o el stack.
+- **Corrección obligatoria:**
+  ```{code-block} c
+  // ✗ Incorrecto:
+  char destino[16];
+  strcpy(destino, origen);
+
+  // ✓ Correcto (snprintf garantiza terminador nulo):
+  char destino[16];
+  snprintf(destino, sizeof(destino), "%s", origen);
+
+  // ✓ Alternativa con strncpy:
+  strncpy(destino, origen, sizeof(destino) - 1);
+  destino[sizeof(destino) - 1] = '\0';
+  ```
+
+##### KAN003: Formateo sin límite con `sprintf()`
+- **Causa raíz:** No recibe la capacidad máxima del búfer receptor.
+- **Corrección obligatoria:**
+  ```{code-block} c
+  // ✗ Incorrecto:
+  char linea[32];
+  sprintf(linea, "Usuario: %s (%d)", usuario, id);
+
+  // ✓ Correcto:
+  char linea[32];
+  snprintf(linea, sizeof(linea), "Usuario: %s (%d)", usuario, id);
+  ```
+
+##### KAN004: Lectura sin ancho máximo en `scanf("%s")`
+- **Causa raíz:** `%s` en `scanf`, `fscanf` o `sscanf` lee caracteres sin límite
+  hasta encontrar un espacio en blanco.
+- **Corrección obligatoria:** Especificar siempre un ancho máximo igual a
+  $\text{tamaño del arreglo} - 1$ (dejando 1 byte reservado para `\0`):
+  ```{code-block} c
+  // ✗ Incorrecto:
+  char palabra[100];
+  scanf("%s", palabra);
+
+  // ✓ Correcto (para búfer de 100 caracteres, ancho 99):
+  char palabra[100];
+  scanf("%99s", palabra);
+  ```
+
+##### KAN005: Vulnerabilidad de Cadena de Formato (Format String)
+- **Causa raíz:** Si se pasa una variable directamente como primer argumento de
+  `printf(buffer)` y dicho búfer contiene cadenas como `%x` o `%n`, `printf`
+  interpretará esos especificadores leyendo o escribiendo en la memoria de la
+  pila.
+- **Corrección obligatoria:** Utilizar siempre una cadena de formato fija y
+  literal:
+  ```{code-block} c
+  // ✗ Incorrecto y crítico:
+  printf(mensaje);
+  fprintf(stderr, buffer_error);
+
+  // ✓ Correcto:
+  printf("%s", mensaje);
+  fprintf(stderr, "%s", buffer_error);
+  ```
+
+##### KAN006: Invocación a intérpretes de comandos con `system()` / `popen()`
+- **Causa raíz:** Ejecutar llamadas como `system("clear")` o `system("pause")`
+  invoca un shell subordinado (`/bin/sh` o `cmd.exe`), provocando riesgos de
+  inyección y destruyendo la portabilidad multiplataforma.
+- **Corrección obligatoria:** Resolver la lógica usando código C estándar sin
+  llamar al sistema operativo para tareas auxiliares de interfaz.
+
+##### KAN007: Llamadas a sistema restringidas fuera de consigna
+- **Causa raíz:** Uso de primitivas de control de procesos (`fork`, `execve`,
+  `kill`, `ptrace`) o comunicación de red (`socket`, `bind`, `connect`,
+  `listen`) no autorizadas en las consignas de Programación 1.
+- **Corrección obligatoria:** Limitar el código a las funciones de cómputo,
+  memoria y E/S sobre archivos solicitadas por la cátedra.
+
+---
+
+### 3.4 Directiva de Supresión Justificada (`// kaneda:ignore`)
+
+Si en un caso muy puntual y justificado el uso de una función es seguro (por
+ejemplo, una copia manual donde la memoria fue previamente dimensionada
+dinámicamente con `strlen(origen) + 1`), `kaneda` permite suprimir el aviso en
+línea.
+
+#### Reglas de Supresión:
+1. **Sintaxis:**
+   - En la misma línea:
+     ```{code-block} c
+     strcpy(dest, orig); // kaneda:ignore KAN002 dest reservado con strlen(orig) + 1
+     ```
+   - O en la línea inmediatamente anterior:
+     ```{code-block} c
+     // kaneda:ignore KAN002 dest reservado con strlen(orig) + 1
+     strcpy(dest, orig);
+     ```
+2. **Motivo pedagógico obligatorio:** Todo `kaneda:ignore` debe incluir el motivo
+   técnico que justifica la excepción. Las supresiones se informan en consola y
+   en los reportes docentes para revisión por el equipo de cátedra.
+3. Si se omite el código (`// kaneda:ignore <motivo>`), la supresión aplica a
+   cualquier regla presente en esa línea.
+
+---
+
+### 3.5 Variables de Entorno y Configuración
+
+`kaneda` respeta las convenciones estándar de terminales del ecosistema:
+
+| Variable de Entorno | Valores Permitidos | Efecto en la Ejecución |
+| :--- | :---: | :--- |
+| **`NO_COLOR`** | `1`, `true` | Desactiva colores ANSI y formato Rich para terminales simples o tuberías. |
+| **`CLICOLOR_FORCE`** | `1` | Fuerza la coloración ANSI incluso si `stdout` se redirige a un archivo. |
+| **`PYTHONUNBUFFERED`** | `1` | Desactiva el buffering de salida estándar de Python en entornos de CI. |
+
+---
+
+### 3.6 Códigos de Salida Documentados
+
+`kaneda` implementa el contrato de salida estándar de la cátedra para permitir
+su integración en scripts, Makefiles y GitHub Actions:
+
+| Código de Salida | Estado Semántico | Causa y Condición |
+| :---: | :--- | :--- |
+| **`0`** | **Éxito / Código Seguro** | Auditoría superada: 0 funciones vulnerables detectadas (o todas debidamente suprimidas con motivo). En `doctor`: dependencias operativas. |
+| **`1`** | **Fallo de Seguridad** | Se detectaron una o más vulnerabilidades activas (`KAN001`-`KAN007`) sin suprimir. En `doctor`: dependencia crítica ausente. |
+| **`2`** | **Error de Argumentos** | Error de invocación CLI: ruta inexistente, opción no reconocida, o código de regla inválido en `kaneda explain`. |
 
 ---
 
 (manual-kaneda-tutorial)=
 ## 4. Tutorial Paso a Paso con Ejemplos Reales
 
-### Caso de Estudio
+Seguí este flujo guiado para auditar la seguridad de tu proyecto antes de cada
+entrega.
 
-Considerá el siguiente fragmento de código representativo:
+### Paso 1: Verificación del Estado del Entorno
+Antes de auditar, comprobá que tu instalación esté en óptimas condiciones:
 
-````{code-block} c
+```{code-block} bash
+kaneda doctor
+```
+<!-- {code-block} bash -->
+
+Salida esperada:
+``` text
+🏥 Diagnóstico del Entorno KANEDA (doctor)
+┌───────────────────────┬──────────┬──────────────────────────────────────────┐
+│ Componente            │  Estado  │ Detalle                                  │
+├───────────────────────┼──────────┼──────────────────────────────────────────┤
+│ Python Runtime        │  ✓ OK    │ Python 3.12.3                            │
+│ Tree-Sitter C Grammar │  ✓ OK    │ Gramática C AST cargada exitosamente     │
+│ Compilador GCC        │  ✓ OK    │ /usr/bin/gcc                             │
+└───────────────────────┴──────────┴──────────────────────────────────────────┘
+```
+
+---
+
+### Paso 2: Análisis de un Archivo Vulnerable
+
+Considerá el siguiente archivo `src/alumno.c`:
+
+```{code-block} c
 :linenos:
 #include <stdio.h>
 #include <string.h>
 
-void vulnerabilidad_seguridad(void) {
-    char buffer[16];
-    gets(buffer);                     // Prohibido: Buffer Overflow crítico
-    char destino[10];
-    strcpy(destino, "Texto muy largo"); // Prohibido: Desborde
-    printf(buffer);                   // Prohibido: Format String Vulnerability
-}
+void leer_datos(void) {
+    char nombre[16];
+    char buffer[64];
 
-````
+    printf("Ingresá tu nombre: ");
+    gets(nombre);                       // Línea 9: KAN001
+
+    printf("Ingresá tu clave: ");
+    scanf("%s", buffer);                // Línea 12: KAN004
+
+    char log[32];
+    sprintf(log, "Usuario: %s", nombre); // Línea 15: KAN003
+
+    printf(log);                        // Línea 17: KAN005
+}
+```
 <!-- {code-block} c -->
 
-### Ejecución de la Herramienta
+Ejecutá la auditoría local:
 
-Ejecutá el análisis desde tu terminal:
-
-````{code-block} bash
-kaneda audit src/ include/
-
-````
+```{code-block} bash
+kaneda audit src/alumno.c
+```
 <!-- {code-block} bash -->
 
-### Salida Obtenida en Consola
+Salida en terminal (código de salida `1`):
+``` text
+⚠️ Se detectaron 4 problemas de seguridad:
 
-````{code-block} text
+┌─────────────────┬────────┬───────────┬──────────────────────────────────────────────────────┬────────────────────────────────────────────────────────┐
+│ Ubicación       │ Código │ Severidad │ Detalle                                              │ Sugerencia de Remediación                              │
+├─────────────────┼────────┼───────────┼──────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┤
+│ alumno.c:9      │ KAN001 │  CRITICO  │ Uso de la función prohibida 'gets()'                 │ Reemplazá 'gets(buf)' por 'fgets(buf, sizeof(buf),     │
+│                 │        │           │                                                      │ stdin)'.                                               │
+│ alumno.c:12     │ KAN004 │   ALTO    │ Lectura sin límite en 'scanf("%s")'                  │ Especificá el ancho máximo, por ejemplo:               │
+│                 │        │           │                                                      │ 'scanf("%99s", buf)' para un arreglo de 100 chars.     │
+│ alumno.c:15     │ KAN003 │   ALTO    │ Formateo inseguro con 'sprintf()'                    │ Reemplazá 'sprintf(buf, ...)' por 'snprintf(buf,       │
+│                 │        │           │                                                      │ sizeof(buf), ...)'.                                    │
+│ alumno.c:17     │ KAN005 │  CRITICO  │ Invocación 'printf(log)' sin cadena de formato fija  │ Usá siempre una cadena de formato literal constante:   │
+│                 │        │           │                                                      │ 'printf("%s", str);'.                                  │
+└─────────────────┴────────┴───────────┴──────────────────────────────────────────────────────┴────────────────────────────────────────────────────────┘
+```
+
+---
+
+### Paso 3: Corrección Segura del Código
+
+Editá `src/alumno.c` aplicando las prescripciones de remediación:
+
+```{code-block} c
 :linenos:
-🚨 KANEDA SECURITY AUDIT REPORT: 3 vulnerabilidades críticas detectadas:
-┌──────────────────┬──────────┬────────────────────────────────────────────────────────┐
-│ Ubicación        │ Gravedad │ Vulnerabilidad y Acción Requerida                      │
-├──────────────────┼──────────┼────────────────────────────────────────────────────────┤
-│ auth.c:5:5       │ CRÍTICA  │ Uso de 'gets()'. Reemplazá obligatoriamente por fgets()│
-│ auth.c:7:5       │ ALTA     │ 'strcpy()' sin límite. Usá strncpy() o snprintf()      │
-│ auth.c:8:5       │ ALTA     │ Format string sin formato fijo. Usá printf("%s", buf)  │
-└──────────────────┴──────────┴────────────────────────────────────────────────────────┘
+#include <stdio.h>
+#include <string.h>
 
-````
-<!-- {code-block} text -->
+void leer_datos(void) {
+    char nombre[16];
+    char buffer[64];
 
-::::{note}
+    printf("Ingresá tu nombre: ");
+    if (fgets(nombre, sizeof(nombre), stdin) != NULL) {
+        // Remover posible salto de línea final
+        nombre[strcspn(nombre, "\n")] = '\0';
+    }
 
-Prestá atención a la explicación pedagógica generada: la herramienta no solo
-señala la línea del problema, sino que explica la causa raíz y el impacto en
-memoria o arquitectura.
+    printf("Ingresá tu clave: ");
+    scanf("%63s", buffer);              // Ancho acotado: 64 - 1 = 63
 
-::::
-<!-- {note} -->
+    char log[32];
+    snprintf(log, sizeof(log), "Usuario: %s", nombre);
+
+    printf("%s\n", log);                // Formato literal seguro
+}
+```
+<!-- {code-block} c -->
+
+Volvé a auditar el archivo corregido:
+
+```{code-block} bash
+kaneda audit src/alumno.c
+```
+<!-- {code-block} bash -->
+
+Salida en terminal (código de salida `0`):
+``` text
+╭────────────────────────────── KANEDA Security Check OK ──────────────────────────────╮
+│ ✓ No se detectaron vulnerabilidades ni funciones prohibidas en los 1 archivos        │
+│ analizados.                                                                          │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+```
 
 ---
 
 (manual-kaneda-ejercicios)=
 ## 5. Ejercicios Prácticos y Desafíos
 
-Practicá el uso avanzado de **`kaneda`** resolviendo los siguientes ejercicios:
+Practicá el uso de **`kaneda`** resolviendo los siguientes desafíos:
 
-::::{exercise} Desafío 1: Auditoría de Seguridad de Pre-Entrega
+::::{exercise} Desafío 1: Auditoría Integral de Pre-Entrega
 :label: kaneda-desafio-1
-Escanear todo el proyecto para proveer 0 funciones inseguras.
+Escanear la totalidad de archivos de encabezado e implementación del proyecto
+para certificar la ausencia de funciones inseguras.
 
 **Instrucción de ejecución:**
 ``` bash
@@ -352,61 +631,64 @@ kaneda audit src/ include/
 <!-- bash -->
 
 ::::
-<!-- {exercise} Desafío 1: Auditoría de Seguridad de Pre-Entrega -->
+<!-- {exercise} Desafío 1: Auditoría Integral de Pre-Entrega -->
 
 ::::{solution} kaneda-desafio-1
 
 ``` bash
 kaneda audit src/ include/
-# Verificá que la operación concluya exitosamente con código de salida 0.
+# Comprobá que retorne código 0:
+echo "Estado: $?"
 ```
 <!-- bash -->
 
 ::::
 <!-- {solution} kaneda-desafio-1 -->
 
-::::{exercise} Desafío 2: Reemplazo de `gets` por `fgets`
+::::{exercise} Desafío 2: Consulta y Remedio de KAN004
 :label: kaneda-desafio-2
-Corregir lectura de teclado manteniendo el tamaño del buffer.
+Consultar la prescripción técnica de `KAN004` e inspeccionar cómo corregir una
+lectura con `fscanf`.
 
 **Instrucción de ejecución:**
 ``` bash
-kaneda scan src/login.c
+kaneda explain KAN004
 ```
 <!-- bash -->
 
 ::::
-<!-- {exercise} Desafío 2: Reemplazo de `gets` por `fgets` -->
+<!-- {exercise} Desafío 2: Consulta y Remedio de KAN004 -->
 
 ::::{solution} kaneda-desafio-2
 
 ``` bash
-kaneda scan src/login.c
-# Revisá el archivo generado o el informe en terminal para confirmar la resolución del problema.
+kaneda explain KAN004
+# Recordá que para un arreglo `char ciudad[30]`, el especificador debe ser `%29s`.
 ```
 <!-- bash -->
 
 ::::
 <!-- {solution} kaneda-desafio-2 -->
 
-::::{exercise} Desafío 3: Protección contra Format Strings
+::::{exercise} Desafío 3: Generación de Reporte Markdown para Dredd
 :label: kaneda-desafio-3
-Revisar llamadas a `printf` y `syslog` que reciben buffers de usuario.
+Exportar el informe de auditoría directamente en formato Markdown para su
+inclusión en la documentación técnica de la entrega.
 
 **Instrucción de ejecución:**
 ``` bash
-kaneda audit src/ --strict
+kaneda audit src/ -o reporte_seguridad.md
 ```
 <!-- bash -->
 
 ::::
-<!-- {exercise} Desafío 3: Protección contra Format Strings -->
+<!-- {exercise} Desafío 3: Generación de Reporte Markdown para Dredd -->
 
 ::::{solution} kaneda-desafio-3
 
 ``` bash
-kaneda audit src/ --strict
-# Comprobá que la salida confirme la ausencia de advertencias o errores pendientes.
+kaneda audit src/ -o reporte_seguridad.md
+cat reporte_seguridad.md
 ```
 <!-- bash -->
 
@@ -418,93 +700,110 @@ kaneda audit src/ --strict
 (manual-kaneda-makefile)=
 ## 6. Integración en el Flujo de Trabajo y Makefile
 
-Para incorporar `kaneda` de forma automática a tu flujo de desarrollo, agregá la
-siguiente regla en el `Makefile` de tu proyecto:
+Incorporá la auditoría de seguridad como una meta obligatoria en el `Makefile`
+de tu trabajo práctico. Agregá las siguientes reglas:
 
-````{code-block} makefile
-check-kaneda:
-	@echo "=== Ejecutando verificación con kaneda ==="
-	kaneda check src/ include/
+```{code-block} makefile
+# ==============================================================================
+# Auditoría de Seguridad con KANEDA
+# ==============================================================================
+AUDIT_DIRS ?= src include
 
-.PHONY: check-kaneda
+audit:
+	@echo "=== [KANEDA] Auditando funciones inseguras y vulnerabilidades C ==="
+	kaneda audit $(AUDIT_DIRS)
 
-````
+# Regla integral de verificación previa al commit / entrega
+check: audit
+	@echo "✓ Auditoría de seguridad superada con éxito."
+
+.PHONY: audit check
+```
 <!-- {code-block} makefile -->
 
-Ejecutá `make check-kaneda` antes de cada commit para mantener que tu código
-conserve el estado de aprobación.
+Al ejecutar `make audit`, la compilación y evaluación se detendrán de inmediato
+si existe alguna función prohibida en el árbol del proyecto.
 
 ---
 
 (manual-kaneda-arquitectura)=
 ## 7. Arquitectura Interna y Mecanismo Técnico
 
-La herramienta **`kaneda`** implementa un motor de alta precisión basado en:
+La herramienta **`kaneda`** opera mediante un motor de análisis estático basado
+en gramáticas formales y AST:
 
-- **Tecnología Núcleo:** `Clang Static Analyzer + Semgrep C Rules + Dangerous
-  Functions AST Matcher`.
-- **Aislamiento y Determinismo:** Diseñada para operar sin efectos colaterales
-  en entornos de integración continua (CI), terminales de estudiantes y
-  servidores docentes headless.
-- **Manejo de Errores Pedagógico:** Todo fallo de sintaxis, memoria o lógica se
-  traduce en una acción prescriptiva concreta con su respectiva justificación
-  técnica.
+1. **Parser Tree-Sitter C Nativo**: No utiliza expresiones regulares ingenuas
+   (regex), las cuales fallan ante comentarios, macros de varias líneas o
+   literales de cadena. El parser genera el árbol de sintaxis abstracta (AST)
+   completo del código fuente C.
+2. **Enmascaramiento de Preprocesador**: Antes del parsing, `kaneda` enmascara
+   automáticamente los bloques inactivos bajo `#if 0 ... #endif`. Esto evita
+   reportar falsos positivos sobre código descartado intencionalmente por el
+   estudiante.
+3. **Inspección de `call_expression`**: Recorre los nodos de llamada a función
+   inspeccionando el identificador del llamador y los tipos de los argumentos
+   presentes en el AST.
+4. **Despacho Desacoplado**: Los resultados son convertidos al modelo
+   `ReporteSeguridad`, listos para alimentar a los formateadores Rich, las salidas
+   JSON o la integración como plugin de `ripley`.
 
 ---
 
 (manual-kaneda-ecosistema)=
 ## 8. Integración y Conexión con el Ecosistema
 
-::::{note}
+:::{note}
 
-Ninguna herramienta opera de forma aislada. **`kaneda`** forma parte del
-pipeline integral de evaluación, verificación y enseñanza de la cátedra.
+**`kaneda`** es el satélite responsable exclusivo de las reglas de seguridad.
+`gaff` señala aspectos de estilo y `spunkmeyer` analiza antipatrones, pero ambos
+delegan el veredicto de seguridad estricta en el catálogo de `kaneda`.
 
-::::
+:::
 <!-- {note} -->
 
-### Diagrama de Flujo e Interoperabilidad
+### Diagrama de Interoperabilidad
 
-::::{mermaid}
-
+```{mermaid}
 graph TD
-    SRC[Código C del Estudiante] --> KND[Kaneda: Auditor de Seguridad]
-    KND -->|Detección gets/strcpy/sprintf| AST[Clang AST Matcher]
-    KND -->|Alerta de Vulnerabilidad| RIP[Ripley: Microkernel de Reglas]
-    KND -->|Penalización de Seguridad| DRD[Dredd: Autograding Masivo]
-
-::::
+    SRC["Código C del Alumno (.c / .h)"] --> KND["kaneda audit"]
+    KND -->|Gramática AST| TS["Tree-Sitter C Engine"]
+    TS -->|Inspección de Nodos| REGLAS{"Catálogo KAN001-KAN007"}
+    REGLAS -->|Hallazgo Crítico| TERM["Salida Rich / Exit 1"]
+    REGLAS -->|Plugin 'security'| RIP["ripley check (Linter Central)"]
+    REGLAS -->|Sección Markdown| DRD["dredd (Corrección y Autograding)"]
+```
 <!-- {mermaid} -->
 
 ### Matriz de Intercambio de Datos
 
-| Canal | Herramientas Conectadas | Tipo de Datos Transferidos |
+| Canal | Herramientas Conectadas | Datos Transferidos |
 | :--- | :--- | :--- |
-| **Entradas (Inputs)** | - `Código fuente C (.c y .h)` | Código fuente, AST, binarios, testcases, contratos |
-| **Salidas (Outputs)** | - `ripley (reglas 0x3000h de seguridad)`
-- `dredd (bloqueo de entregas vulnerables)` | Informes Markdown, diagnósticos
-  Rich, JSON, actas |
-| **Sincronización** | `ripley`, `daedalus`, `dredd` | Validación cruzada, flags compartidos y autofix |
-
-### Pipeline de Integración Recomendado
-
-Podés encadenar `kaneda` con otras herramientas del ecosistema en una única
-línea de comando:
-
-````{code-block} bash
-# Pipeline de integración típico
-kaneda audit src/ && ripley check src/
-
-````
-<!-- {code-block} bash -->
+| **Entradas** | Sistema de archivos | Archivos fuente `.c` y encabezados `.h`. |
+| **Salidas** | `ripley`, `dredd`, Terminal | Reporte interactivo Rich, secciones Markdown `dredd-section`, objetos JSON estructurados. |
+| **Sincronización** | `gaff`, `spunkmeyer` | Catálogo unificado versionado vía `kaneda rules --json`. |
 
 ---
 
 (manual-kaneda-seccion-plugins)=
 ## 9. Extensión, Desarrollo de Plugins y API Python
 
-Para crear tus propias reglas, conectores de evaluación o integrar `kaneda`
-programáticamente en pipelines de CI/CD:
+`kaneda` provee una API Python limpia para auditar código programáticamente:
 
-- 👉 **Consultá la guía completa:** [Guía de Extensión y Creación de
-  Plugins](plugins.md)
+```{code-block} python
+from pathlib import Path
+from kaneda.core.security import auditar_archivos
+
+# Auditar una lista de rutas
+reporte = auditar_archivos([Path("src/")])
+
+if not reporte.ok:
+    print(f"Vulnerabilidades encontradas: {len(reporte.vulnerabilidades)}")
+    for v in reporte.vulnerabilidades:
+        print(f"[{v.codigo}] {v.archivo.name}:{v.linea} -> {v.sugerencia}")
+else:
+    print("Código seguro.")
+```
+<!-- {code-block} python -->
+
+Para más detalles sobre la creación de reglas y extensiones, consultá la
+[Guía de Extensión y Creación de Plugins](plugins.md).
