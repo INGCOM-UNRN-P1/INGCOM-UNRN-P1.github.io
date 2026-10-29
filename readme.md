@@ -85,7 +85,7 @@ cuatro bloques progresivos:
 
 ### Ejercicios para hacer
 
-Las [prácticas y cuadernillos de autoevaluación](ejercicios/readme.md) están
+Las [prácticas y cuadernillos de autoevaluación](https://github.com/INGCOM-UNRN-P1/enunciados) están
 organizados para seguir de cerca cada bloque del apunte. Es el campo de
 entrenamiento fundamental para fijar conceptos y resolver problemas mediante
 código real.

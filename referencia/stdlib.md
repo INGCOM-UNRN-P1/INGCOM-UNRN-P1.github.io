@@ -1203,8 +1203,7 @@ punto crítico. Retorna 0 si tiene éxito, `EOF` si hay error.
 
 :::{seealso} Ejercicios Prácticos
 
-Para aplicar estos conceptos, consultá la guía de [ejercicios de
-archivos](../../ejercicios/bloque_4_dinamica_interfaces/3_archivos.md).
+Para aplicar estos conceptos, consultá el [repositorio de ejercicios](https://github.com/INGCOM-UNRN-P1/enunciados).
 
 :::
 <!-- {seealso} Ejercicios Prácticos -->

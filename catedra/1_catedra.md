@@ -113,7 +113,7 @@ reforzar.
 
 Los ejercicios hasta el primer parcial, los desarrollarán de manera «suelta»,
 sin repositorio, sin entregas semanales. Y los ejercicios saldrán del
-[repositorio de ejercicios](../ejercicios/readme.md)
+[repositorio de ejercicios](https://github.com/INGCOM-UNRN-P1/enunciados)
 
 De estos ejercicios haremos un «muestreo», el cual consistirá en que carguen
 los ejercicios resueltos a entregar en el campus. Los detalles de esta actividad

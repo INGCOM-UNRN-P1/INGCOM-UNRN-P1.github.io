@@ -595,8 +595,7 @@ explicación teórica y los ejemplos detallados de implementación estructurada.
 :::{tip} Ejercicio Práctico Resuelto
 
 Podés consultar la resolución del **Ejercicio 9 (ingreso de clave con bandera)**
-en el documento de
-[ejercicios](../../ejercicios/bloque_1_fundamentos/5_ejercicios_control.md).
+en el [repositorio de ejercicios](https://github.com/INGCOM-UNRN-P1/enunciados).
 
 :::
 <!-- {tip} Ejercicio Práctico Resuelto -->
