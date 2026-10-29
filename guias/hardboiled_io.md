@@ -29,7 +29,7 @@ En la TUI, `F5` o `c` continúa; `F6` o `p` pausa; `F9` o `b` alterna un breakpo
 
 ## MMIO: periféricos como registros
 
-Con entrada/salida mapeada en memoria (MMIO), ciertos accesos a direcciones de memoria se dirigen a periféricos, no a la RAM. El programa lee o escribe registros como si fueran ubicaciones de memoria; en C, el SDK los declara `volatile` para que el compilador no elimine, reordene ni reemplace por un valor guardado en un registro de la CPU cada lectura o escritura, porque cada acceso tiene un efecto sobre el periférico. `HB_MMIO_BASE` es `0x40000000`, y cada registro se identifica por un desplazamiento desde esa base.
+Con entrada/salida mapeada en memoria (MMIO), ciertos accesos a direcciones de memoria se dirigen a periféricos, no a la RAM. El programa lee o escribe registros como si fueran ubicaciones de memoria; en C, el SDK los declara `volatile` para que cada acceso se conserve como una operación observable y el compilador no lo elimine ni reutilice un valor anterior. `volatile` no garantiza atomicidad ni sincronización con otros datos. `HB_MMIO_BASE` es `0x40000000`, y cada registro se identifica por un desplazamiento desde esa base.
 
 | Registro | Desplazamiento | Dirección | Acceso y función |
 |---|---:|---:|---|

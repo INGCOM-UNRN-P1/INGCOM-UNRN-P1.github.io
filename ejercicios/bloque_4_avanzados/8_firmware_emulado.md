@@ -233,7 +233,7 @@ int main(void)
 ```
 
 **Justificación técnica:**
-La ISR hace lo mínimo: lee los flancos, los limpia y actualiza el contador y los LEDs. El texto de la UART se transmite en `main()` para que la ISR sea corta y de duración acotada. Como la ISR comparte `cuenta` y `reinicios` con `main()`, ambas son `volatile`, y las lecturas y escrituras alineadas de 32 bits son atómicas en RV32I (`volatile` no da atomicidad: la da el ancho del acceso). La máscara `0xFF` implementa el módulo 256 sin división. La rama `else if` hace que el botón 1 prevalezca cuando llegan ambos flancos juntos. Cada evento cuesta un número constante de instrucciones, $O(1)$, y el programa no usa memoria dinámica.
+La ISR hace lo mínimo: lee los flancos, los limpia y actualiza el contador y los LEDs. El texto de la UART se transmite en `main()` para que la ISR sea corta y de duración acotada. Como la ISR comparte `cuenta` y `reinicios` con `main()`, ambas son `volatile` para que cada acceso se conserve. En RV32I, las lecturas y escrituras alineadas de 32 bits son atómicas; `volatile` no aporta esa atomicidad ni vuelve atómicas operaciones compuestas como `ticks++`. La máscara `0xFF` implementa el módulo 256 sin división. La rama `else if` hace que el botón 1 prevalezca cuando llegan ambos flancos juntos. Cada evento cuesta un número constante de instrucciones, $O(1)$, y el programa no usa memoria dinámica.
 
 ::::
 

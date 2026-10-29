@@ -38,14 +38,13 @@ Esta colección complementa las guías obligatorias de la cátedra para consolid
 
 A seguir siempre y cuando no esté indicada otra cosa:
 
-1.  Resuelvan todos los ejercicios de manera iterativa, a no ser que esté
-    indicado puntualmente.
+1.  Resolvé todos los ejercicios de manera iterativa, salvo que se indique lo
+    contrario.
 2.  Los números son números enteros, estos incluyen al cero y los negativos.
 3.  El nombre del archivo debe ser, el número del ejercicio reemplazando el
     punto por un guion y su apellido, por ejemplo: `1-1_apellido.c`.
-4.  Apliquen y completen la plantilla de resolución de ejercicios que está a
-    continuación, copiando el título y consigna del ejercicio y luego
-    completando con sus datos.
+4.  Usá la plantilla de resolución que aparece a continuación: copiá el título
+    y la consigna del ejercicio, y completá tus datos.
 5.  Lo que "resuelve" el enunciado debe estar encapsulado en una función,
     incluso si no está indicado explícitamente.
 6.  El código debe seguir estrictamente el [catálogo de reglas de
