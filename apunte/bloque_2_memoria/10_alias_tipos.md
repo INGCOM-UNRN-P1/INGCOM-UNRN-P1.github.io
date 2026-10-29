@@ -72,14 +72,15 @@ typedef long long int entero64_t;
 normalizadas en la cabecera estándar `<stdint.h>` mediante los tipos `int8_t`,
 `int16_t`, `int32_t` e `int64_t`)*.
 
-### Regla de Estilo de la Cátedra: El sufijo `_t`
+### Regla de Estilo de la Cátedra: Los sufijos `_t` y `_e`
 
 Para mantener la claridad y coherencia en el código desarrollado, la cátedra
 impone la regla **{ref}`0x3004h`**, la cual establece que **todo alias de tipo
-creado mediante `typedef` debe finalizar de forma obligatoria con el sufijo
-`_t`** (por ejemplo, `metros_t`, `velocidad_t`, `nodo_t`). Esto permite
-distinguir instantáneamente los tipos personalizados de las variables y
-constantes en cualquier bloque de código.
+creado mediante `typedef` para estructuras, uniones y tipos generales debe finalizar
+con el sufijo `_t`** (por ejemplo, `metros_t`, `velocidad_t`, `nodo_t`), mientras que
+**los alias de enumeraciones (`enum`) deben finalizar con el sufijo `_e`** (por ejemplo,
+`estado_e`, `modo_e`, `color_e`). Esto permite distinguir instantáneamente los tipos
+estructurados con datos de los conjuntos de constantes discretas.
 
 A lo largo de este apunte le iremos dando uso a este concepto de manera gradual,
 particularmente para simplificar la declaración de estructuras complejas (Bloque

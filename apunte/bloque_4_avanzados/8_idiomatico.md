@@ -265,8 +265,7 @@ persona.activo = true;
 
 Este patrón **cumple perfectamente** con:
 - {ref}`0x7001h <0x7001h>`: Inicializar variables a valor conocido
-- {ref}`0x3004h <0x3004h>`: Inicialización de estructuras con inicializadores
-  designados (C99)
+- {ref}`0x3004h <0x3004h>`: Definición estricta de tipos con `typedef` (`_t` para estructuras, `_e` para enums)
 
 La inicialización con sintaxis designada (`.campo = valor`) es tanto idiomática
 como obligatoria según nuestras reglas de estilo. Es claramente superior a la
@@ -1178,7 +1177,7 @@ experiencia y el contexto.
 | Patrón Idiomático | Regla de Estilo Relacionada | Postura del Curso | Cuándo Usar |
 |-------------------|------------------------------|-------------------|-------------|
 | `while (*d++ = *s++)` | {ref}`0x0001h` (claridad) | **Preferir claridad** | Código muy idiomático de bajo nivel |
-| Inicializadores designados | {ref}`0x3004h` | **Totalmente alineado** | Siempre |
+| Sufijos de tipo (`_t` y `_e`) | {ref}`0x3004h` | **Totalmente alineado** | Siempre |
 | Early return | {ref}`0x2001h`, {ref}`0x3008h` | **Totalmente alineado** | Siempre |
 | Operador ternario simple | {ref}`0x1007h` | **Totalmente alineado** | Asignaciones simples |
 | Ternario anidado | {ref}`0x1007h` | **Prohibido** | Nunca |

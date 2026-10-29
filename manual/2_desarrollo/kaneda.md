@@ -806,4 +806,4 @@ else:
 <!-- {code-block} python -->
 
 Para más detalles sobre la creación de reglas y extensiones, consultá la
-[Guía de Extensión y Creación de Plugins](plugins.md).
+[Guía de Extensión y Creación de Plugins](ripley.md).

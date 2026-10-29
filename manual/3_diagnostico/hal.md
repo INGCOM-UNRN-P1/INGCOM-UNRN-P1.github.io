@@ -750,4 +750,4 @@ graph TD
 - Está registrado en el catálogo de satélites de `ripley` bajo el identificador `hal`.
 - Emite secciones de reporte conformes a la especificación `dredd-section` (`<!-- dredd-section: hal, tool=hal, version=0.1.0, status=... -->`).
 
-Para extender sus capacidades o programar verificadores personalizados, consultá la [Guía de Extensión y Creación de Plugins](plugins.md).
+Para extender sus capacidades o programar verificadores personalizados, consultá la [Guía de Extensión y Creación de Plugins](../2_desarrollo/ripley.md).

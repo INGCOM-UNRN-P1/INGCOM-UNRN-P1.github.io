@@ -817,4 +817,4 @@ spunkmeyer check src/ --sin-compartidos && gaff check src/ && daedalus compile s
 
 Para crear tus propias reglas de antipatrones, conectores de evaluación o integrar `spunkmeyer` programáticamente en pipelines de CI/CD:
 
-- 👉 **Consultá la guía completa:** [Guía de Extensión y Creación de Plugins](plugins.md)
+- 👉 **Consultá la guía completa:** [Guía de Extensión y Creación de Plugins](ripley.md)

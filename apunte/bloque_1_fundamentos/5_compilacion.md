@@ -458,7 +458,7 @@ que se expanden durante el preprocesamiento.
 
 Es el lugar ideal para declarar `struct`, `enum` y `typedef`, ya que estos tipos
 de datos a menudo necesitan ser compartidos entre varios archivos. El uso del
-sufijo `_t` para los tipos definidos con `typedef` sigue la regla
+sufijo `_t` para structs y `_e` para enums en los tipos definidos con `typedef` sigue la regla
 {ref}`0x3004h`.
 
 _(Estos conceptos serán tratados más adelante en la cátedra.)_
@@ -471,7 +471,8 @@ typedef struct
 {
     float x;
     float y;
-} punto2D_t;
+} punto_2d_t;
+
 // Enum para representar los días de la semana.
 typedef enum
 {
@@ -482,7 +483,7 @@ typedef enum
     VIERNES,
     SABADO,
     DOMINGO
-} DiaDeLaSemana;
+} dia_semana_e;
 
 ```
 <!-- {code-block} c -->

@@ -147,7 +147,7 @@ enum codigo_error
 #### Definición de Tipos con `typedef`
 Para simplificar la declaración de variables y evitar escribir repetidamente la
 palabra clave `enum`, es una buena práctica definir alias de tipo utilizando
-`typedef` (siguiendo la regla de estilo {ref}`0x3004h`):
+`typedef` con el sufijo `_e` (siguiendo la regla de estilo {ref}`0x3004h`):
 
 ```{code-block} c
 :linenos:
@@ -157,9 +157,9 @@ typedef enum
     OPERACION_RESTA,
     OPERACION_MULTIPLICACION,
     OPERACION_DIVISION
-} operacion_t;
+} operacion_e;
 // Declaración directa
-operacion_t operacion_actual = OPERACION_SUMA;
+operacion_e operacion_actual = OPERACION_SUMA;
 
 ```
 <!-- {code-block} c -->
@@ -178,8 +178,8 @@ typedef enum
 {
     MODO_LECTURA,
     MODO_ESCRITURA
-} modo_t;
-modo_t modo = MODO_LECTURA;
+} modo_e;
+modo_e modo = MODO_LECTURA;
 modo = 100; // Compila sin advertencias, a pesar de que 100 no está en la
             // enumeración
 int valor_entero = MODO_ESCRITURA; // Promoción implícita: valor_entero = 1
@@ -203,7 +203,7 @@ typedef enum
     ESTADO_PROCESANDO,
     ESTADO_COMPLETADO,
     ESTADO_MAX // Centinela que determina el límite del rango
-} estado_t;
+} estado_e;
 bool es_estado_valido(int valor)
 {
     return (valor >= ESTADO_INICIAL && valor < ESTADO_MAX);
@@ -219,7 +219,7 @@ estado (ver regla de estilo {ref}`0x1008h`):
 
 ```{code-block} c
 :linenos:
-const char *obtener_nombre_estado(estado_t estado)
+const char *obtener_nombre_estado(estado_e estado)
 {
     switch (estado)
     {
@@ -378,7 +378,7 @@ El compilador realiza las siguientes asignaciones:
 
 :::{exercise}
 :label: ej-enum-switch-defensivo
-Escribí una función en C que tome como parámetro una variable de tipo `estado_t`
+Escribí una función en C que tome como parámetro una variable de tipo `estado_e`
 y retorne una cadena de caracteres constante (`const char *`) con el nombre
 textual del estado, aplicando un diseño defensivo con un caso `default`.
 
@@ -390,7 +390,7 @@ textual del estado, aplicando un diseño defensivo con un caso `default`.
 ```{code-block} c
 :linenos:
 #include <stdio.h>
-const char *obtener_nombre_estado(estado_t estado)
+const char *obtener_nombre_estado(estado_e estado)
 {
     switch (estado)
     {
@@ -416,7 +416,7 @@ const char *obtener_nombre_estado(estado_t estado)
 
 :::{exercise}
 :label: ej-enum-bit-flags
-Declará una enumeración `permisos_t` utilizando potencias de 2 (representación
+Declará una enumeración `permisos_e` utilizando potencias de 2 (representación
 en bits) para representar los permisos de `LECTURA`, `ESCRITURA` y `EJECUCION`.
 Luego, escribí una expresión en C que combine los permisos de `LECTURA` y
 `ESCRITURA` en una única variable mediante operadores lógicos binarios.
@@ -434,9 +434,9 @@ typedef enum
     PERM_LECTURA = 1,   // 0b0001
     PERM_ESCRITURA = 2, // 0b0010
     PERM_EJECUCION = 4  // 0b0100
-} permisos_t;
+} permisos_e;
 // Combinación de permisos mediante operador OR a nivel de bits (|)
-permisos_t mis_permisos =
+permisos_e mis_permisos =
     PERM_LECTURA | PERM_ESCRITURA; // Resulta en 3 (0b0011)
 
 ```
@@ -468,7 +468,7 @@ Las enumeraciones (`enum`) agrupan constantes enteras relacionadas en C,
 ofreciendo mayor seguridad y autoliteralidad que las macros del preprocesador.
 Dado que sus miembros se ubican en el espacio de nombres de los identificadores
 ordinarios, se deben usar prefijos para evitar colisiones. Es una buena práctica
-usar `typedef` con el sufijo `_t` y validar rangos defensivamente en sentencias
+usar `typedef` con el sufijo `_e` y validar rangos defensivamente en sentencias
 `switch` mediante un caso `default`.
 
 ## Referencias y Lecturas Complementarias

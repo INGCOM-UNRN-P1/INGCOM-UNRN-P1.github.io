@@ -44,7 +44,7 @@
 
 - [Sitio oficial](https://www.unrn.edu.ar).
 - [Acerca de](https://mystmd.org/overview/ecosystem)
-- [Github](hhttps://github.com/INGCOM-UNRN/)
+- [Github](https://github.com/INGCOM-UNRN/)
 
 ::::
 <!-- {div} -->

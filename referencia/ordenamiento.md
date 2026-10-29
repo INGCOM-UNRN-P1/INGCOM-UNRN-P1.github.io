@@ -29,7 +29,7 @@ en sí.
 Para un tratamiento completo y riguroso del análisis asintótico, las notaciones
 Big-O, Omega y Theta, así como técnicas avanzadas de resolución de recurrencias,
 consultá el [capítulo sobre Análisis de Complejidad
-Algorítmica](14_complejidad.md).
+Algorítmica](../apunte/bloque_3_algoritmos_estructuras/6_complejidad.md).
 
 :::
 <!-- {note} Fundamentos teóricos -->
@@ -128,7 +128,7 @@ búsqueda en cada iteración.
 
 La búsqueda binaria es un ejemplo clásico del paradigma de divide y conquista,
 que se analiza en profundidad en el [capítulo sobre Recursividad y Divide y
-Vencerás](15_recursividad.md). Este paradigma es fundamental para entender
+Vencerás](../apunte/bloque_3_algoritmos_estructuras/7_recursividad_intro.md). Este paradigma es fundamental para entender
 muchos de los algoritmos de ordenamiento presentados en este documento.
 
 :::
@@ -366,7 +366,7 @@ ordenadas en un único arreglo ordenado.
 Merge Sort es el ejemplo canónico del paradigma de divide y conquista. Para
 entender en profundidad cómo funcionan estos algoritmos y su análisis mediante
 relaciones de recurrencia, consultá el [capítulo sobre Recursividad y Divide y
-Vencerás](15_recursividad.md), donde se presenta este algoritmo con
+Vencerás](../apunte/bloque_3_algoritmos_estructuras/7_recursividad_intro.md), donde se presenta este algoritmo con
 implementación completa en C.
 
 :::
@@ -393,7 +393,7 @@ La complejidad $O(n \log n)$ de Merge Sort se obtiene resolviendo la relación d
 recurrencia $T(n) = 2T(n/2) + O(n)$. Esta recurrencia puede resolverse usando el
 Teorema Maestro o el método del árbol de recursión, técnicas explicadas en
 detalle en el [capítulo sobre Análisis de
-Complejidad](14_complejidad.md#teorema-maestro).
+Complejidad](../apunte/bloque_3_algoritmos_estructuras/6_complejidad.md#teorema-maestro).
 
 :::
 <!-- {note} Resolución de recurrencias -->
@@ -466,7 +466,7 @@ recursiva trabaja sobre un subarreglo más pequeño hasta alcanzar el caso base
 (subarreglos de tamaño 0 o 1). La correcta identificación de casos base es
 crucial para evitar desbordamientos de pila. Para profundizar en el diseño de
 algoritmos recursivos, consultá el [capítulo sobre
-Recursividad](15_recursividad.md).
+Recursividad](../apunte/bloque_3_algoritmos_estructuras/7_recursividad_intro.md).
 
 :::
 <!-- {important} Recursividad y casos base -->
@@ -495,7 +495,7 @@ elemento, elemento del medio, elemento aleatorio o mediante la "mediana de tres"
 
 La diferencia entre el mejor caso $O(n \log n)$ y el peor caso $O(n^2)$ ilustra
 la importancia del análisis asintótico completo. El [capítulo sobre
-Complejidad](14_complejidad.md) explica en detalle las notaciones Big-O, Omega y
+Complejidad](../apunte/bloque_3_algoritmos_estructuras/6_complejidad.md) explica en detalle las notaciones Big-O, Omega y
 Theta para caracterizar estos comportamientos, así como el análisis amortizado
 para entender el comportamiento promedio.
 
@@ -674,7 +674,7 @@ ordenamiento. No existe una fórmula cerrada para todas las secuencias, y alguna
 conjeturas sobre complejidades óptimas aún no están demostradas. Este es un
 ejemplo de cómo el análisis de complejidad puede ser un problema abierto en la
 investigación algorítmica. Para técnicas avanzadas de análisis de recurrencias y
-cotas superiores, consultá el [capítulo sobre Complejidad](14_complejidad.md).
+cotas superiores, consultá el [capítulo sobre Complejidad](../apunte/bloque_3_algoritmos_estructuras/6_complejidad.md).
 
 :::
 <!-- {note} Análisis complejo de secuencias -->
@@ -837,7 +837,7 @@ de los datos (representación por dígitos). Cuando $d$ es constante (números c
 un número fijo de dígitos), la complejidad se reduce a $O(n)$, logrando
 ordenamiento lineal. Este concepto de explotar propiedades específicas del
 dominio del problema se analiza en el contexto de límites inferiores en el
-[capítulo sobre Complejidad](14_complejidad.md).
+[capítulo sobre Complejidad](../apunte/bloque_3_algoritmos_estructuras/6_complejidad.md).
 
 :::
 <!-- {tip} Superando el límite $O(n \log n)$ -->
@@ -1082,7 +1082,7 @@ teoría de la información. Los algoritmos no basados en comparación (Counting,
 Radix, Bucket) pueden superar este límite porque explotan propiedades
 específicas de los datos. Para la demostración formal de este límite y otros
 resultados sobre límites inferiores, consultá el [capítulo sobre
-Complejidad](14_complejidad.md).
+Complejidad](../apunte/bloque_3_algoritmos_estructuras/6_complejidad.md).
 
 :::
 <!-- {important} Límites teóricos del ordenamiento -->
@@ -1142,12 +1142,12 @@ Este capítulo ha presentado una visión panorámica de los algoritmos de
 ordenamiento. Para profundizar en los fundamentos teóricos que sustentan estos
 algoritmos, se recomienda consultar:
 
-- **[Análisis de Complejidad Algorítmica](14_complejidad.md)**: Para entender en
+- **[Análisis de Complejidad Algorítmica](../apunte/bloque_3_algoritmos_estructuras/6_complejidad.md)**: Para entender en
   detalle el análisis asintótico, notaciones Big-O, Omega y Theta, el Teorema
   Maestro para resolver recurrencias, límites inferiores teóricos y técnicas
   avanzadas de análisis.
 
-- **[Recursividad y Divide y Vencerás](15_recursividad.md)**: Para comprender el
+- **[Recursividad y Divide y Vencerás](../apunte/bloque_3_algoritmos_estructuras/7_recursividad_intro.md)**: Para comprender el
   paradigma de divide y conquista que fundamenta algoritmos como Merge Sort,
   Quick Sort y Binary Search, con ejemplos de implementación completos en C y
   análisis detallado de la pila de llamadas recursivas.

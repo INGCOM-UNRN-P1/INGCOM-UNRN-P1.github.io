@@ -794,4 +794,4 @@ spunkmeyer check src/main.c && bishop audit src/main.c && bishop trace src/main.
 
 Para extender `bishop`, crear visualizadores personalizados para nuevos tipos de datos abstractos o interactuar directamente con su API:
 
-- 👉 **Consultá la guía completa:** [Guía de Extensión y Creación de Plugins](plugins.md)
+- 👉 **Consultá la guía completa:** [Guía de Extensión y Creación de Plugins](ripley.md)

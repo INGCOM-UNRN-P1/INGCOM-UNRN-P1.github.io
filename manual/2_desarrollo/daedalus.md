@@ -773,4 +773,4 @@ Para crear tus propias reglas, conectores de evaluación o integrar `daedalus`
 programáticamente en pipelines de CI/CD:
 
 - 👉 **Consultá la guía completa:** [Guía de Extensión y Creación de
-  Plugins](plugins.md)
+  Plugins](ripley.md)

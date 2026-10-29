@@ -12,10 +12,10 @@ typedef enum
     VIERNES,
     SABADO,
     DOMINGO
-} DiaSemana;
+} dia_semana_e;
 
 // Retorna el nombre del día
-const char *dia_a_cadena(DiaSemana dia)
+const char *dia_a_cadena(dia_semana_e dia)
 {
     switch (dia)
     {
@@ -39,30 +39,30 @@ const char *dia_a_cadena(DiaSemana dia)
 }
 
 // Verifica si es día laboral
-bool es_dia_laboral(DiaSemana dia)
+bool es_dia_laboral(dia_semana_e dia)
 {
     return dia >= LUNES && dia <= VIERNES;
 }
 
 // Retorna el siguiente día
-DiaSemana dia_siguiente(DiaSemana dia)
+dia_semana_e dia_siguiente(dia_semana_e dia)
 {
     return (dia + 1) % 7;
 }
 
 int main(void)
 {
-    DiaSemana hoy = MIERCOLES;
+    dia_semana_e hoy = MIERCOLES;
 
     printf("Hoy es %s\n", dia_a_cadena(hoy));
     printf("¿Es día laboral? %s\n", es_dia_laboral(hoy) ? "Sí" : "No");
 
-    DiaSemana manana = dia_siguiente(hoy);
+    dia_semana_e manana = dia_siguiente(hoy);
     printf("Mañana es %s\n\n", dia_a_cadena(manana));
 
     // Recorrer toda la semana
     printf("Días de la semana:\n");
-    for (DiaSemana dia = LUNES; dia <= DOMINGO; dia++)
+    for (dia_semana_e dia = LUNES; dia <= DOMINGO; dia++)
     {
         printf("%s", dia_a_cadena(dia));
         if (es_dia_laboral(dia))

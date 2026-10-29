@@ -17,10 +17,10 @@ typedef enum
     // Binario: 1000. Una constante adicional para un permiso compuesto si se
     // necesita.
     PERMISO_AUDITORIA = 1 << 3 // O simplemente 8
-} permiso_t;
+} permiso_e;
 
 // Función de ejemplo para verificar un permiso
-void verificar_permiso(int permisos_actuales, permiso_t permiso_requerido)
+void verificar_permiso(int permisos_actuales, permiso_e permiso_requerido)
 {
     // Se utiliza el operador AND a nivel de bit (&)
     // para verificar si el bit de permiso_requerido está ACTIVO

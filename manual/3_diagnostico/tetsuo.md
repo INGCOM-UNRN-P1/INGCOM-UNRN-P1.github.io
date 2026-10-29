@@ -678,4 +678,4 @@ Emite secciones conforme a la especificación estándar de Dredd:
 ```
 
 Para incorporar nuevas reglas taxonómicas o conectar la herramienta a sistemas externos de corrección, consultá
-la [Guía de Extensión y Creación de Plugins](plugins.md).
+la [Guía de Extensión y Creación de Plugins](../2_desarrollo/ripley.md).

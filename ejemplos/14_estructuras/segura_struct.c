@@ -35,8 +35,9 @@ enum semana
 
 typedef enum Error
 {
-    ...
-} error_t;
+    ERROR_NINGUNO = 0,
+    ERROR_MEMORIA = 1
+} error_e;
 
 int main()
 {

@@ -1270,10 +1270,10 @@ typedef enum
     TIPO_ENTERO,
     TIPO_FLOTANTE,
     TIPO_CADENA
-} tipo_dato_t;
+} tipo_dato_e;
 typedef struct
 {
-    tipo_dato_t tipo;
+    tipo_dato_e tipo;
     union
     {
         int entero;
@@ -1356,10 +1356,10 @@ typedef enum
     TIPO_INT,
     TIPO_FLOAT,
     TIPO_TEXTO
-} tipo_dato_t;
+} tipo_dato_e;
 typedef struct
 {
-    tipo_dato_t tipo;
+    tipo_dato_e tipo;
     union
     {
         int i;
@@ -2119,7 +2119,7 @@ typedef enum
     EVENTO_TECLA_PRESIONADA,
     EVENTO_CLICK_MOUSE,
     EVENTO_SALIR
-} tipo_evento_t;
+} tipo_evento_e;
 typedef struct
 {
     int x;
@@ -2127,7 +2127,7 @@ typedef struct
 } pos_mouse_t;
 typedef struct
 {
-    tipo_evento_t tipo;
+    tipo_evento_e tipo;
     union
     {
         char tecla;
@@ -2265,10 +2265,10 @@ typedef enum
 {
     FIGURA_CIRCULO,
     FIGURA_RECTANGULO
-} tipo_figura_t;
+} tipo_figura_e;
 typedef struct
 {
-    tipo_figura_t tipo;
+    tipo_figura_e tipo;
     union
     {
         struct

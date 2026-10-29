@@ -43,3 +43,4 @@ Reglas sobre punteros, memoria dinamica, tipos, const y TADs.
 | [0x301Dh](0x301Dh.md) | Diseñá los Tipos de Datos Abstractos utilizando punteros opacos | — |
 | [0x301Eh](0x301Eh.md) | Asigná NULL al puntero tras liberar un recurso opaco en el ámbito del cliente | — |
 | [0x301Fh](0x301Fh.md) | No compares numeros de punto flotante con igualdad exacta | *(regla promovida de antipatrón)* |
+| [0x3020h](0x3020h.md) | Separá la definición de un tipo de la declaración de sus variables | *(regla opcional)* |

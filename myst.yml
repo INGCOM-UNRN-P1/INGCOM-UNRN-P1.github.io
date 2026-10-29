@@ -254,6 +254,7 @@ project:
                 - file: reglas/30_memoria/0x301Dh.md
                 - file: reglas/30_memoria/0x301Eh.md
                 - file: reglas/30_memoria/0x301Fh.md
+                - file: reglas/30_memoria/0x3020h.md
         - title: "Archivos y E/S (0x40XX)"
           children:
             - file: reglas/40_archivos/index.md

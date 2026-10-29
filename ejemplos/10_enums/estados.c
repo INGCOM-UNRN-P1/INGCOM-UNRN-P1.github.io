@@ -9,21 +9,21 @@ typedef enum
     ENCENDIDO,
     PAUSADO,
     ERROR
-} EstadoDispositivo;
+} estado_dispositivo_e;
 
 typedef struct
 {
-    EstadoDispositivo estado;
+    estado_dispositivo_e estado;
     int temperatura;
-} Dispositivo;
+} dispositivo_t;
 
-void inicializar_dispositivo(Dispositivo *disp)
+void inicializar_dispositivo(dispositivo_t *disp)
 {
     disp->estado = APAGADO;
     disp->temperatura = 20;
 }
 
-bool encender(Dispositivo *disp)
+bool encender(dispositivo_t *disp)
 {
     if (disp->estado == APAGADO)
     {
@@ -35,7 +35,7 @@ bool encender(Dispositivo *disp)
     return false;
 }
 
-bool pausar(Dispositivo *disp)
+bool pausar(dispositivo_t *disp)
 {
     if (disp->estado == ENCENDIDO)
     {
@@ -47,7 +47,7 @@ bool pausar(Dispositivo *disp)
     return false;
 }
 
-bool reanudar(Dispositivo *disp)
+bool reanudar(dispositivo_t *disp)
 {
     if (disp->estado == PAUSADO)
     {
@@ -59,7 +59,7 @@ bool reanudar(Dispositivo *disp)
     return false;
 }
 
-bool apagar(Dispositivo *disp)
+bool apagar(dispositivo_t *disp)
 {
     if (disp->estado != APAGADO)
     {
@@ -71,7 +71,7 @@ bool apagar(Dispositivo *disp)
     return false;
 }
 
-const char *estado_a_cadena(EstadoDispositivo estado)
+const char *estado_a_cadena(estado_dispositivo_e estado)
 {
     switch (estado)
     {
@@ -90,7 +90,7 @@ const char *estado_a_cadena(EstadoDispositivo estado)
 
 int main(void)
 {
-    Dispositivo dispositivo;
+    dispositivo_t dispositivo;
     inicializar_dispositivo(&dispositivo);
 
     printf("Estado inicial: %s\n\n", estado_a_cadena(dispositivo.estado));
