@@ -10,10 +10,7 @@ date: "2026-08-31"
 
 :::{note} Resumen Técnico del Satélite
 
-**Rol en el ecosistema:** Detección estática de antipatrones típicos de
-estudiantes: casteo innecesario de `malloc()`, lazos `while (!feof(f))`,
-comparaciones redundantes `if (cond == true)`, y punteros a variables locales
-devueltos desde el stack.
+**Rol en el ecosistema:** Detección estática mediante Tree-Sitter AST de más de 65 antipatrones didácticos y vicios de programación típicos en estudiantes: casteo innecesario de `malloc()`, lazos `while (!feof(f))`, comparaciones redundantes `if (cond == true)`, punteros a variables locales devueltos desde el stack, y desbordamientos previsibles.
 
 :::
 <!-- {note} Resumen Técnico del Satélite -->
@@ -23,18 +20,12 @@ devueltos desde el stack.
 (manual-spunkmeyer-proposito)=
 ## 1. Propósito y Filosofía Pedagógica
 
-La herramienta **`spunkmeyer`** forma parte del ecosistema oficial de software
-de la cátedra. Su diseño sigue principios pedagógicos rigurosos:
+La herramienta **`spunkmeyer`** forma parte del ecosistema oficial de software de la cátedra de Programación 1 (UNRN). Su diseño sigue principios pedagógicos rigurosos:
 
-1. **Evidencia Técnica Directa**: Todo diagnóstico se fundamenta en la norma ISO
-   C (C11/C23), en el modelo de memoria del sistema o en convenciones
-   arquitectónicas formales.
-2. **Acción Correctiva Concreta**: Cada advertencia incluye la prescripción
-   técnica inmediata para resolver el defecto sin recurrir a conjeturas.
-3. **Autonomía del Estudiante**: Facilita la autoevaluación local antes de la
-   entrega final del trabajo práctico.
-4. **Objetividad Docente**: Estandariza la corrección automática removiendo
-   discrepancias subjetivas en la evaluación.
+1. **Evidencia Técnica Directa**: Todo diagnóstico se fundamenta en la norma ISO C (C11/C23), en el modelo de memoria de la arquitectura Von Neumann o en contratos de interfaz formalizados.
+2. **Acción Correctiva Concreta**: Cada advertencia incluye la prescripción técnica inmediata y el contraste entre código incorrecto y código idiomático.
+3. **Autonomía del Estudiante**: Facilita la autoevaluación local en la terminal antes de la entrega final del trabajo práctico.
+4. **Objetividad Docente**: Estandariza la corrección automática removiendo discrepancias subjetivas en la evaluación de calidad de código.
 
 ---
 
@@ -43,8 +34,7 @@ de la cátedra. Su diseño sigue principios pedagógicos rigurosos:
 
 ::::{important}
 
-Para proveer la reproducibilidad técnica de la cátedra, verificá instalar las
-dependencias nativas del sistema operativo antes de instalar el paquete Python.
+Para proveer la reproducibilidad técnica de la cátedra, verificá instalar las dependencias nativas del sistema operativo antes de instalar el paquete Python.
 
 ::::
 <!-- {important} -->
@@ -155,19 +145,18 @@ pacman -S --needed \
 
 ### 2.2 Métodos de Instalación de `spunkmeyer`
 
-Podés instalar `spunkmeyer` mediante cualquiera de los siguientes métodos
-estándar:
+Podés instalar `spunkmeyer` mediante cualquiera de los siguientes métodos estándar:
 
 ::::{tab-set}
 
 :::{tab-item} uv tool (Recomendado)
 
 ``` bash
-# Instalación aislada de alta velocidad con uv
-uv tool install . --editable
+# Instalación aislada de alta velocidad desde el repositorio oficial:
+uv tool install git+https://github.com/INGCOM-UNRN-P1/spunkmeyer
 
-# O instalar todo el ecosistema de herramientas de la cátedra en lote:
-source ./install_tools.sh
+# O en modo editable dentro del clon local de desarrollo:
+uv tool install . --editable
 ```
 <!-- bash -->
 
@@ -193,7 +182,7 @@ pip install -e .
 
 ``` bash
 # Instalación global aislada en tu PATH
-pipx install --editable .
+pipx install git+https://github.com/INGCOM-UNRN-P1/spunkmeyer
 ```
 <!-- bash -->
 
@@ -207,219 +196,494 @@ pipx install --editable .
 
 ### 2.3 Autocompletado en la Shell
 
-La interfaz CLI de `spunkmeyer` cuenta con autocompletado nativo para comandos,
-flags y archivos. Para configurarlo permanentemente en tu shell:
+La interfaz CLI de `spunkmeyer` cuenta con autocompletado nativo para comandos, flags y archivos. Para configurarlo permanentemente en tu shell:
 
-````{code-block} bash
+```{code-block} bash
 # Configuración automática en Bash / Zsh / Fish
 spunkmeyer --install-completion
 
-# Para cargar el autocompletado en la sesión actual de inmediato:
-source ./install_tools.sh
-
-````
+# Recargá tu terminal o ejecutá:
+source ~/.bashrc  # o ~/.zshrc
+```
 <!-- {code-block} bash -->
 
 ---
 
 ### 2.4 Verificación del Entorno con `doctor`
 
-Toda herramienta del ecosistema cuenta con el subcomando unificado `doctor`.
-Ejecutalo para auditar el estado del entorno:
+Ejecutá el subcomando `doctor` para auditar el estado del analizador sintáctico y dependencias:
 
-````{code-block} bash
+```{code-block} bash
 spunkmeyer doctor
-
-````
+```
 <!-- {code-block} bash -->
 
-#### Comprobaciones Ejecutadas por el Diagnóstico:
-- **Compilador C**: Verifica disponibilidad de `gcc` o `clang` con soporte de
-  estándares C11 y C23.
-- **Depurador y Core Dumps**: Comprueba que `gdb` esté instalado y que `ulimit
-  -c` permita generación de core dumps.
-- **Herramientas de Memoria**: Valida la presencia de `valgrind` y librerías
-  `libasan`/`libubsan`.
-- **Formateo y Estilo**: Verifica el binario `clang-format` (versión 16+).
-- **Sandboxing de Kernel**: Audita permisos no privilegiados de `bwrap`
-  (Bubblewrap namespaces).
-- **Generador de Tipografía y Documentos**: Comprueba `typst` ($\ge 0.11$) y
-  `dot` (Graphviz).
+Comprobaciones ejecutadas por el diagnóstico:
+- **Parser Tree-Sitter C**: Valida que la gramática C AST esté compilada y disponible para el runtime de Python.
+- **Entorno Python**: Comprueba la versión mínima de Python ($\ge 3.10$).
 
-#### Matriz de Resolución de Problemas:
+Podés emitir este diagnóstico como JSON versionado (`schema_version: "1.0.0"`) usando la bandera `--json`:
 
-| Síntoma / Alerta de `doctor` | Causa Raíz | Acción Correctiva |
-| :--- | :--- | :--- |
-| `❌ gcc / clang no encontrado` | Toolchain C faltante | Instalá `build-essential` o `base-devel`. |
-| `❌ bwrap permisos insuficientes` | User namespaces desactivados | Habilitá `sysctl kernel.unprivileged_userns_clone=1`. |
-| `❌ typst no disponible` | Motor de PDF faltante | Descargá Typst vía `cargo install typst-cli` o gestor de paquetes. |
-| `❌ gdb no responde` | GDB sin interfaz MI/Python | Reinstalá `gdb` completo desde el repositorio oficial. |
+```{code-block} bash
+spunkmeyer doctor --json
+```
+<!-- {code-block} bash -->
+
+---
 
 (manual-spunkmeyer-comandos)=
-## 3. Referencia Completa de Comandos CLI
+## 3. Referencia Detallada de Uso y Comandos CLI
 
-A continuación se detallan los subcomandos principales disponibles en
-`spunkmeyer`:
+A continuación se detallan exhaustivamente la sintaxis, los subcomandos, las opciones y el modelo de ejecución de `spunkmeyer`.
 
-| Sintaxis del Comando | Descripción y Efecto |
+### 3.1 Resumen de Subcomandos
+
+| Subcomando | Propósito y Efecto |
 | :--- | :--- |
-| `spunkmeyer detect src/ include/` | Escanea el código fuente en busca de antipatrones educativos. |
-| `spunkmeyer explain <codigo_antipatron>` | Explica por qué una construcción es considerada un antipatrón y cómo corregirla. |
-| `spunkmeyer list` | Lista todos los antipatrones catalogados por Spunkmeyer. |
-| `spunkmeyer fix src/` | Aplica correcciones automáticas sobre antipatrones seguros. |
+| `spunkmeyer check <rutas...>` | Analiza archivos C/H o directorios y reporta antipatrones (alias de `detect`). |
+| `spunkmeyer detect <rutas...>` | Comando base de detección estática mediante AST Tree-Sitter. |
+| `spunkmeyer explain <codigo>` | Explica en profundidad un antipatrón, con opción de autoevaluación socrática (`--quiz`). |
+| `spunkmeyer catalog` | Muestra el catálogo completo de reglas, alias canónicos y descripciones. |
+| `spunkmeyer report <rutas...>` | Genera la sección Markdown estandarizada para el informe de Dredd. |
+| `spunkmeyer correlate-hal <rutas...> --crash-json <crash.json>` | Cruza antipatrones estáticos con el informe post-mortem forense de caídas emitido por `hal`. |
+| `spunkmeyer diff-versions <dir_v1> <dir_v2>` | Compara dos entregas o versiones para auditar la evolución pedagógica del estudiante. |
+| `spunkmeyer doctor` | Audita la operatividad de las dependencias sintácticas locales. |
 
-::::{tip}
+---
 
-Podés agregar el flag `--json` a la mayoría de los comandos para exportar
-resultados en formato estructurado o `--md` para generar reportes Markdown para
-el informe de entrega.
+### 3.2 Subcomando `spunkmeyer check` / `spunkmeyer detect`
 
-::::
-<!-- {tip} -->
+Es el comando principal de trabajo del estudiante. Escanea recursivamente los archivos `.c` y `.h` indicados.
+
+```{code-block} bash
+spunkmeyer check src/ main.c
+```
+<!-- {code-block} bash -->
+
+#### Opciones y Banderas Disponibles
+
+| Bandera / Opción | Tipo | Por Defecto | Descripción |
+| :--- | :---: | :---: | :--- |
+| `--ejemplos`, `-e` | Flag | `False` | Muestra paneles con el código incorrecto (Antes) y la versión idiomática recomendada (Después) para cada antipatrón hallado. |
+| `--sin-compartidos` | Flag | `False` | Omite antipatrones compartidos que también son detectados por `gaff` (evita redundancias si corrés ambas herramientas en cascada). |
+| `--json` | Flag | `False` | Emite el reporte consolidado en JSON estricto (`stdout`). |
+| `--md`, `--output-md`, `-o <path>` | Path | `None` | Guarda el informe en Markdown con el bloque de integración de Dredd. |
+| `--sarif` | Flag | `False` | Emite el reporte en formato OASIS SARIF 2.1.0 para integración con GitHub Actions y visores SARIF en VS Code. |
+| `--rules`, `-r <archivo.yaml>` | Path | `None` | Carga un archivo YAML que restringe el análisis a un subconjunto de reglas activas para el trabajo práctico. |
+
+---
+
+### 3.3 Niveles de Severidad de los Diagnósticos
+
+En el motor interno de `spunkmeyer`, cada antipatrón catalogado posee una severidad calculada:
+
+1. **`warning` (Advertencia didáctica)**: Malas prácticas que no impiden la compilación ni provocan una caída inmediata, pero violan convenciones pedagógicas o degradan la legibilidad (ej: casteo redundante de `malloc()`, comparaciones `== true`, o chequeos antes de `free()`).
+2. **`error` (Riesgo arquitectónico o de memoria crítico)**: Antipatrones que provocan **comportamiento indefinido (Undefined Behavior)**, fugas de recursos, vulnerabilidades de buffer overflow o fallos de segmentación directos:
+   - `0x3001h` (`AP010`): Uso de memoria dinámica sin validar retorno contra `NULL`.
+   - `0x3002h` (`AP003`): Retorno de puntero a variable local del stack (*Dangling Stack Pointer*).
+   - `0x3015h` (`AP024`): Sobrescritura directa de puntero en llamada a `realloc(ptr, ...)`.
+   - `0x4001h` (`AP059`): Omisión de verificación de retorno `NULL` en `fopen()`.
+   - `0x4006h` (`AP007`): Invocación a `fflush(stdin)` (comportamiento indefinido según ISO C).
+   - `0x400ah` (`AP049`): Lectura con `scanf("%s")` sin especificador de ancho en buffer fijo.
+   - `0x5008h` (`AP019`): Invocación a la función prohibida `gets()`.
+
+---
+
+### 3.4 Subcomando `spunkmeyer explain`
+
+Permite consultar el fundamento teórico, la justificación de cátedra y los ejemplos de refactorización de cualquier antipatrón del catálogo mediante su código de cátedra (`0x300Ah`, `SP0x300Ah`) o su alias canónico (`AP001`):
+
+```{code-block} bash
+# Explicación técnica directa
+spunkmeyer explain AP002
+
+# O utilizando el código de cátedra:
+spunkmeyer explain 0x4002h
+```
+<!-- {code-block} bash -->
+
+#### Modo Quiz Socrático (`--quiz`, `-q`)
+
+Plantea un desafío conceptual de opción múltiple para que el estudiante reflexione sobre la causa raíz antes de ver la solución:
+
+```{code-block} bash
+spunkmeyer explain AP001 --quiz
+```
+<!-- {code-block} bash -->
+
+---
+
+### 3.5 Subcomando `spunkmeyer catalog`
+
+Imprime la tabla completa de los 68 antipatrones didácticos soportados, con sus códigos, alias, explicaciones y sugerencias:
+
+```{code-block} bash
+spunkmeyer catalog
+```
+<!-- {code-block} bash -->
+
+Para exportar el catálogo completo en formato JSON estructurado:
+
+```{code-block} bash
+spunkmeyer catalog --json > catalogo_spunkmeyer.json
+```
+<!-- {code-block} bash -->
+
+---
+
+### 3.6 Subcomando `spunkmeyer correlate-hal`
+
+Cruza el informe forense post-mortem generado por `hal` tras un fallo de segmentación con los antipatrones detectados estáticamente en el código fuente. Permite identificar de inmediato si un crash en una línea específica se debió a un vicio conceptual:
+
+```{code-block} bash
+# Ejecutar HAL y capturar el informe JSON del crash
+hal run ./bin/ejercicio --json > crash_report.json
+
+# Correlacionar con los antipatrones del código fuente
+spunkmeyer correlate-hal src/ --crash-json crash_report.json
+```
+<!-- {code-block} bash -->
+
+---
+
+### 3.7 Subcomando `spunkmeyer diff-versions`
+
+Audita la evolución pedagógica entre dos momentos del desarrollo (por ejemplo, entre la primera entrega del trabajo práctico y la reentrega corregida):
+
+```{code-block} bash
+spunkmeyer diff-versions entrega_v1/ entrega_v2/
+```
+<!-- {code-block} bash -->
+
+Muestra un panel con:
+- Antipatrones resueltos exitosamente.
+- Nuevos antipatrones introducidos involuntariamente.
+- Antipatrones persistentes no corregidos.
+- Mejora neta general de la entrega.
+
+---
+
+### 3.8 Configuración y Supresión de Falsos Positivos
+
+#### Supresión en Línea con Directivas de Comentario
+
+Si un fragmento de código requiere una construcción específica por una restricción de hardware o biblioteca externa, podés suprimir el diagnóstico agregando un comentario al final de la línea:
+
+```{code-block} c
+// Suprimir un antipatrón puntual por alias:
+int *datos = (int *)malloc(sizeof(int) * 10); // spunkmeyer:ignore AP001
+
+// Suprimir por código de cátedra:
+bool flag = true;
+if (flag == true) { // spunkmeyer:ignore 0x1005h
+    /* ... */
+}
+
+// Suprimir múltiples reglas en la misma línea:
+while (!feof(f)) { // spunkmeyer:ignore AP002, 0x4002h
+    /* ... */
+}
+
+// Suprimir todas las advertencias en la línea:
+int *ptr = &local; // spunkmeyer:ignore all
+```
+<!-- {code-block} c -->
+
+#### Enmascaramiento Léxico Automático
+
+`spunkmeyer` descarta automáticamente el código inactivo:
+- Comentarios de bloque (`/* ... */`) y de línea (`// ...`).
+- Bloques deshabilitados por directivas del preprocesador `#if 0 ... #endif`.
+
+#### Archivo YAML de Reglas Personalizadas (`--rules`)
+
+Podés limitar la verificación a reglas específicas requeridas para un trabajo práctico creando un archivo `reglas_tp.yaml`:
+
+```{code-block} yaml
+# reglas_tp.yaml
+reglas:
+  - AP001  # Casteo redundante de malloc
+  - AP002  # while(!feof)
+  - AP003  # Dangling Stack Pointer
+  - AP010  # malloc sin validar NULL
+```
+<!-- {code-block} yaml -->
+
+Invocalo así:
+
+```{code-block} bash
+spunkmeyer check src/ --rules reglas_tp.yaml
+```
+<!-- {code-block} bash -->
+
+---
+
+### 3.9 Códigos de Salida de la CLI
+
+| Código de Salida | Significado Operativo | Acción Recomendada |
+| :---: | :--- | :--- |
+| `0` | **Éxito absoluto**: Código limpio sin antipatrones detectados. | Proceder a la siguiente etapa del flujo (compilación o entrega). |
+| `1` | **Antipatrones detectados**: Se encontraron advertencias pedagógicas en los archivos auditados. | Corregir los vicios señalados o consultar `spunkmeyer explain <codigo>`. |
+| `2` | **Error de invocación o datos**: Parámetros de CLI inválidos, archivo C inexistente o código inexistente en `explain`. | Revisar la ruta de los archivos pasados como argumento. |
+| `>2` | **Falla del sistema**: Excepción interna no controlada o falla crítica al cargar la gramática Tree-Sitter. | Ejecutar `spunkmeyer doctor` para verificar el entorno. |
 
 ---
 
 (manual-spunkmeyer-tutorial)=
-## 4. Tutorial Paso a Paso con Ejemplos Reales
+## 4. Flujos de Uso Cotidianos y Ejemplos Reales
 
-### Caso de Estudio
+### Flujo Cotidiano del Estudiante
 
-Considerá el siguiente fragmento de código representativo:
+El estudiante de Programación 1 debe incorporar `spunkmeyer` como filtro previo a la compilación:
 
-````{code-block} c
+```mermaid
+flowchart LR
+    SRC[Escribir Código C] --> SPK[spunkmeyer check src/]
+    SPK -->|¿Hay advertencias?| EXP[spunkmeyer explain APxxx --quiz]
+    EXP --> FIX[Refactorizar vicio de diseño]
+    FIX --> SPK
+    SPK -->|Código Limpio (Exit 0)| DAE[daedalus compile]
+```
+
+---
+
+### Caso de Estudio Práctico
+
+Considerá el siguiente archivo `tp1_alumnos.c` con vicios habituales:
+
+```{code-block} c
 :linenos:
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
 
-void antipatrones_comunes(FILE *f) {
-    // 1. Casteo de malloc innecesario en C
-    int *v = (int*) malloc(sizeof(int) * 10);
-    
-    // 2. Comparación booleana redundante
-    bool flag = true;
-    if (flag == true) { /* ... */ }
-    
-    // 3. while(!feof) lee el último dato duplicado
-    int x;
-    while (!feof(f)) {
-        fscanf(f, "%d", &x);
-    }
+int* crear_entero_peligroso(void) {
+    int valor = 100;
+    // Error crítico: retornando puntero a memoria del stack local
+    return &valor;
 }
 
-````
+void procesar_archivo(const char *ruta) {
+    FILE *f = fopen(ruta, "r");
+    // Antipatrón: falta validar si f es NULL (AP059)
+    
+    int num;
+    // Antipatrón: while(!feof) duplica el último registro (AP002)
+    while (!feof(f)) {
+        fscanf(f, "%d", &num);
+        printf("Leído: %d\n", num);
+    }
+    fclose(f);
+}
+
+int main(void) {
+    // Antipatrón: casteo de malloc (AP001) y uso de sizeof(puntero) (AP008)
+    int *arreglo = (int *)malloc(sizeof(arreglo) * 5);
+    
+    bool procesado = false;
+    // Antipatrón: comparación booleana redundante (AP005)
+    if (procesado == false) {
+        printf("Pendiente\n");
+    }
+
+    // Antipatrón: chequeo redundante antes de free (AP004)
+    if (arreglo != NULL) {
+        free(arreglo);
+    }
+
+    return 0;
+}
+```
 <!-- {code-block} c -->
 
-### Ejecución de la Herramienta
+---
 
-Ejecutá el análisis desde tu terminal:
+### Ejecución del Análisis con Ejemplos Activos
 
-````{code-block} bash
-spunkmeyer detect src/ include/
+Ejecutá el análisis solicitando el contraste pedagógico de ejemplos:
 
-````
+```{code-block} bash
+spunkmeyer check tp1_alumnos.c --ejemplos
+```
 <!-- {code-block} bash -->
 
-### Salida Obtenida en Consola
+#### Salida Obtenida en Consola
 
-````{code-block} text
-:linenos:
-⚠️ SPUNKMEYER DETECTÓ 3 ANTIPATRONES:
-┌──────────────┬─────────────┬────────────────────────────────────────────────────────┐
-│ Ubicación    │ Antipatrón  │ Corrección Pedagógica Recomendada                      │
-├──────────────┼─────────────┼────────────────────────────────────────────────────────┤
-│ app.c:6:14   │ MALLOC_CAST │ No castees el retorno de malloc() en C: 'int *v = mal…'│
-│ app.c:10:9   │ BOOL_CMP    │ Simplificá 'if (flag == true)' por 'if (flag)'         │
-│ app.c:14:5   │ WHILE_FEOF  │ 'while (!feof(f))' es erróneo. Validá el retorno de …  │
-└──────────────┴─────────────┴────────────────────────────────────────────────────────┘
+```{code-block} text
+⚠️ Se detectaron 6 antipatrones didácticos:
 
-````
+Antipatrones de Programación Detectados
+┌──────────────────┬────────┬───────────────────────────────┬───────────────────────────────────────────────┬────────────────────────────────────────────────────────┐
+│ Ubicación        │ Código │ Antipatrón                    │ Explicación                                   │ Sugerencia                                             │
+├──────────────────┼────────┼───────────────────────────────┼───────────────────────────────────────────────┼────────────────────────────────────────────────────────┤
+│ tp1_alumnos.c:8  │ 0x3002h│ Retorno de puntero a local    │ Al finalizar la función su frame se destruye. │ Asigná con malloc() o pasá buffer como parámetro.      │
+│ tp1_alumnos.c:17 │ 0x4002h│ Control con while(!feof())    │ feof() solo devuelve true luego de fallar.    │ Controlá con el retorno: while (fscanf(...) == 1).     │
+│ tp1_alumnos.c:26 │ 0x300Ah│ Casteo redundante de malloc() │ En C void* se promociona automáticamente.      │ Escribí ptr = malloc(...) directamente sin cast.       │
+│ tp1_alumnos.c:26 │ 0x300Fh│ sizeof(puntero) en malloc     │ Usar sizeof(puntero) calcula 4 u 8 bytes.     │ Usá sizeof(*puntero) para obtener el tipo de destino.  │
+│ tp1_alumnos.c:30 │ 0x1005h│ Comparación booleana explícita│ Las expresiones booleanas ya son valores.     │ Escribí if (!procesado) directamente.                  │
+│ tp1_alumnos.c:35 │ 0x3008h│ Chequeo innecesario antes free│ free(NULL) es seguro y no realiza nada.       │ Invocá free(ptr) directamente sin if.                  │
+└──────────────────┴────────┴───────────────────────────────┴───────────────────────────────────────────────┴────────────────────────────────────────────────────────┘
+
+╭─ 0x300Ah · Casteo redundante de malloc() ─────────────────────────────────────────────────────────────╮
+│ ✗ Antes:                                                                                              │
+│ int *ptr = (int *)malloc(sizeof(int) * 10);                                                           │
+│                                                                                                       │
+│ ✓ Después:                                                                                            │
+│ int *ptr = malloc(sizeof(*ptr) * 10);                                                                 │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
+```
 <!-- {code-block} text -->
 
-::::{note}
+---
 
-Prestá atención a la explicación pedagógica generada: la herramienta no solo
-señala la línea del problema, sino que explica la causa raíz y el impacto en
-memoria o arquitectura.
+### Código Refactorizado e Idiomático
 
-::::
-<!-- {note} -->
+Aplicando las correcciones prescriptivas de Spunkmeyer, el archivo queda limpio:
+
+```{code-block} c
+:linenos:
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+
+int* crear_entero_seguro(void) {
+    int *valor = malloc(sizeof(*valor));
+    if (valor != NULL) {
+        *valor = 100;
+    }
+    return valor;
+}
+
+void procesar_archivo(const char *ruta) {
+    FILE *f = fopen(ruta, "r");
+    if (f == NULL) {
+        perror("Error al abrir archivo");
+        return;
+    }
+
+    int num;
+    // Lectura controlada por el resultado de fscanf
+    while (fscanf(f, "%d", &num) == 1) {
+        printf("Leído: %d\n", num);
+    }
+    fclose(f);
+}
+
+int main(void) {
+    // Reserva idiomática: sin casteo y con sizeof(*arreglo)
+    int *arreglo = malloc(sizeof(*arreglo) * 5);
+    if (arreglo == NULL) {
+        return 1;
+    }
+
+    bool procesado = false;
+    // Evaluación booleana directa
+    if (!procesado) {
+        printf("Pendiente\n");
+    }
+
+    // free directo sin if
+    free(arreglo);
+
+    int *p = crear_entero_seguro();
+    free(p);
+
+    return 0;
+}
+```
+<!-- {code-block} c -->
+
+Volvé a verificar con `spunkmeyer check`:
+
+```{code-block} bash
+spunkmeyer check tp1_alumnos.c
+```
+<!-- {code-block} bash -->
+
+Salida esperada:
+```text
+╭─ SPUNKMEYER OK ───────────────────────────────────────────────────╮
+│ ✓ No se encontraron antipatrones en los 1 archivos analizados.     │
+╰───────────────────────────────────────────────────────────────────╯
+```
 
 ---
 
 (manual-spunkmeyer-ejercicios)=
 ## 5. Ejercicios Prácticos y Desafíos
 
-Practicá el uso avanzado de **`spunkmeyer`** resolviendo los siguientes
-ejercicios:
+Practicá el uso analítico de **`spunkmeyer`** resolviendo los siguientes ejercicios:
 
-::::{exercise} Desafío 1: Limpieza de Antipatrones en Código de Alumno
+::::{exercise} Desafío 1: Auditoría de Antipatrones en el Código de Entrega
 :label: spunkmeyer-desafio-1
-Escanear una entrega y remover todos los vicios de programación.
+Escanear tu carpeta de fuentes `src/` antes de realizar una entrega y comprobar que el código de salida sea 0.
 
 **Instrucción de ejecución:**
 ``` bash
-spunkmeyer detect src/
+spunkmeyer check src/
 ```
 <!-- bash -->
 
 ::::
-<!-- {exercise} Desafío 1: Limpieza de Antipatrones en Código de Alumno -->
+<!-- {exercise} Desafío 1: Auditoría de Antipatrones en el Código de Entrega -->
 
 ::::{solution} spunkmeyer-desafio-1
 
 ``` bash
-spunkmeyer detect src/
-# Verificá que la operación concluya exitosamente con código de salida 0.
+spunkmeyer check src/
+echo "Código de salida: $?"
+# Si el código es 0, no hay antipatrones. Si es 1, revisá las advertencias emitidas.
 ```
 <!-- bash -->
 
 ::::
 <!-- {solution} spunkmeyer-desafio-1 -->
 
-::::{exercise} Desafío 2: Consulta de Explicación de `while (!feof)`
+::::{exercise} Desafío 2: Consulta Conceptual de `feof()` y Autoevaluación
 :label: spunkmeyer-desafio-2
-Leer el fundamento técnico de por qué `feof` no se activa antes de intentar
-leer.
+Consultar el fundamento técnico de por qué el indicador `feof()` no predice el final de archivo y resolver la pregunta interactiva.
 
 **Instrucción de ejecución:**
 ``` bash
-spunkmeyer explain WHILE_FEOF
+spunkmeyer explain AP002 --quiz
 ```
 <!-- bash -->
 
 ::::
-<!-- {exercise} Desafío 2: Consulta de Explicación de `while (!feof)` -->
+<!-- {exercise} Desafío 2: Consulta Conceptual de feof() y Autoevaluación -->
 
 ::::{solution} spunkmeyer-desafio-2
 
 ``` bash
-spunkmeyer explain WHILE_FEOF
-# Revisá el archivo generado o el informe en terminal para confirmar la resolución del problema.
+spunkmeyer explain AP002 --quiz
+# Analizá la opción (1): feof() únicamente devuelve true luego de que una función
+# de lectura intentó leer bytes inexistentes y falló. Por ello, usarlo en la cabecera
+# del bucle produce la duplicación del último registro.
 ```
 <!-- bash -->
 
 ::::
 <!-- {solution} spunkmeyer-desafio-2 -->
 
-::::{exercise} Desafío 3: Auto-Corrección de Comparaciones Booleanas
+::::{exercise} Desafío 3: Comparación Evolutiva entre Versiones
 :label: spunkmeyer-desafio-3
-Corregir automáticamente expresiones redundantes con `--fix`.
+Auditar la evolución entre la versión inicial del trabajo práctico y la versión refactorizada.
 
 **Instrucción de ejecución:**
 ``` bash
-spunkmeyer fix src/ --dry-run
+spunkmeyer diff-versions tp_entrega_1/ tp_reentrega/
 ```
 <!-- bash -->
 
 ::::
-<!-- {exercise} Desafío 3: Auto-Corrección de Comparaciones Booleanas -->
+<!-- {exercise} Desafío 3: Comparación Evolutiva entre Versiones -->
 
 ::::{solution} spunkmeyer-desafio-3
 
 ``` bash
-spunkmeyer fix src/ --dry-run
-# Comprobá que la salida confirme la ausencia de advertencias o errores pendientes.
+spunkmeyer diff-versions tp_entrega_1/ tp_reentrega/
+# Verificá en el resumen de terminal que el contador de 'Antipatrones resueltos'
+# supere a los 'Antipatrones nuevos' para asegurar una mejora neta de código.
 ```
 <!-- bash -->
 
@@ -429,49 +693,86 @@ spunkmeyer fix src/ --dry-run
 ---
 
 (manual-spunkmeyer-makefile)=
-## 6. Integración en el Flujo de Trabajo y Makefile
+## 6. Integración Práctica en Makefile del Alumno
 
-Para incorporar `spunkmeyer` de forma automática a tu flujo de desarrollo,
-agregá la siguiente regla en el `Makefile` de tu proyecto:
+Para incorporar `spunkmeyer` automáticamente al flujo de trabajo del alumno y garantizar que ningún vicio pase desapercibido, agregá las siguientes reglas en el `Makefile` de tu proyecto:
 
-````{code-block} makefile
-check-spunkmeyer:
-	@echo "=== Ejecutando verificación con spunkmeyer ==="
+```{code-block} makefile
+:linenos:
+# ==============================================================================
+# Verificación de Calidad y Antipatrones con Spunkmeyer
+# ==============================================================================
+
+# Chequeo rápido de antipatrones en el código fuente
+check-antipatterns:
+	@echo "=== [SPUNKMEYER] Verificando antipatrones didácticos ==="
 	spunkmeyer check src/ include/
 
-.PHONY: check-spunkmeyer
+# Chequeo detallado con ejemplos didácticos de corrección
+check-antipatterns-verbose:
+	@echo "=== [SPUNKMEYER] Verificación detallada con ejemplos ==="
+	spunkmeyer check src/ include/ --ejemplos
 
-````
+# Generar informe Markdown para adjuntar al reporte de entrega
+report-antipatterns:
+	@echo "=== [SPUNKMEYER] Generando informe para Dredd ==="
+	@mkdir -p build/informes
+	spunkmeyer report src/ include/ -o build/informes/antipatrones.md
+	@echo "Informe guardado en build/informes/antipatrones.md"
+
+# Regla para CI/CD con formato SARIF estándar
+check-sarif:
+	@mkdir -p build/reports
+	spunkmeyer check src/ --sarif > build/reports/spunkmeyer.sarif
+
+.PHONY: check-antipatterns check-antipatterns-verbose report-antipatterns check-sarif
+```
 <!-- {code-block} makefile -->
 
-Ejecutá `make check-spunkmeyer` antes de cada commit para mantener que tu código
-conserve el estado de aprobación.
+Podés ejecutar `make check-antipatterns` antes de cada `git commit` o antes de subir tu entrega al entorno de evaluación docente.
+
+---
+
+(manual-spunkmeyer-diagnosticos)=
+## 7. Diagnósticos Comunes y Guía de Resolución
+
+La siguiente tabla resume los antipatrones más frecuentes cometidos por estudiantes, su justificación técnica y la resolución prescriptiva:
+
+| Alias / Código | Antipatrón | Severidad | Código Incorrecto | Código Idiomático Correcto |
+| :--- | :--- | :---: | :--- | :--- |
+| **`AP001`** (`0x300Ah`) | Casteo redundante de `malloc()` | `warning` | `int *v = (int *)malloc(n);` | `int *v = malloc(n);` |
+| **`AP002`** (`0x4002h`) | Control de bucle con `while(!feof(f))` | `warning` | `while (!feof(f)) { fread(&x, 1, 1, f); }` | `while (fread(&x, 1, 1, f) == 1) { ... }` |
+| **`AP003`** (`0x3002h`) | Retorno de puntero a local (Dangling Stack) | `error` | `int* fn() { int x = 5; return &x; }` | `int* fn() { int *x = malloc(sizeof(*x)); return x; }` |
+| **`AP004`** (`0x3008h`) | Chequeo redundante antes de `free()` | `warning` | `if (ptr != NULL) free(ptr);` | `free(ptr);` |
+| **`AP005`** (`0x1005h`) | Comparación booleana explícita | `warning` | `if (es_valido == true)` | `if (es_valido)` |
+| **`AP006`** (`0x1001h`) | Punto y coma accidental tras `if`/`while` | `warning` | `if (x > 0); { accion(); }` | `if (x > 0) { accion(); }` |
+| **`AP007`** (`0x4006h`) | Uso de `fflush(stdin)` | `error` | `fflush(stdin);` | Limpieza manual leyendo con `getchar()` hasta `\n`. |
+| **`AP008`** (`0x300Fh`) | `sizeof(puntero)` en reserva dinámica | `warning` | `ptr = malloc(sizeof(ptr) * n);` | `ptr = malloc(sizeof(*ptr) * n);` |
+| **`AP010`** (`0x3001h`) | Falta de validación `NULL` en `malloc()` | `error` | `int *p = malloc(100); p[0] = 1;` | `int *p = malloc(100); if (p == NULL) return -1;` |
+| **`AP019`** (`0x5008h`) | Invocación a función insegura `gets()` | `error` | `gets(buffer);` | `fgets(buffer, sizeof(buffer), stdin);` |
+| **`AP024`** (`0x3015h`) | Sobrescritura directa en `realloc()` | `error` | `p = realloc(p, nuevo_tam);` | `void *t = realloc(p, tam); if (t) p = t;` |
+| **`AP059`** (`0x4001h`) | Falta de chequeo `NULL` en `fopen()` | `error` | `FILE *f = fopen("x", "r"); getc(f);` | `FILE *f = fopen("x", "r"); if (!f) return;` |
 
 ---
 
 (manual-spunkmeyer-arquitectura)=
-## 7. Arquitectura Interna y Mecanismo Técnico
+## 8. Arquitectura Interna y Mecanismo Técnico
 
-La herramienta **`spunkmeyer`** implementa un motor de alta precisión basado en:
+La herramienta **`spunkmeyer`** implementa un motor de análisis estático rápido y determinista:
 
-- **Tecnología Núcleo:** `libclang AST Matcher + Antipattern Regex Classifier +
-  Pedagogical Remediation Engine`.
-- **Aislamiento y Determinismo:** Diseñada para operar sin efectos colaterales
-  en entornos de integración continua (CI), terminales de estudiantes y
-  servidores docentes headless.
-- **Manejo de Errores Pedagógico:** Todo fallo de sintaxis, memoria o lógica se
-  traduce en una acción prescriptiva concreta con su respectiva justificación
-  técnica.
+- **Tecnología Núcleo:** Árbol de sintaxis abstracta (**Tree-Sitter C AST Grammar**). A diferencia de linters basados en expresiones regulares simples, Spunkmeyer parsea la estructura gramatical real del código C.
+- **Enmascaramiento Previo:** Un preprocesador léxico enmascara comentarios de línea/bloque y secciones `#if 0 ... #endif` para evitar falsos positivos en código no compilado.
+- **Taxonomía Canónica:** Los antipatrones poseen una doble codificación: códigos hexadecimales de cátedra (`0x300Ah`, `0x4002h`) y alias didácticos secuenciales (`AP001` a `AP068`).
+- **Aislamiento y Determinismo:** No requiere compilador binario instalado para escanear código (no ejecuta el programa), lo que permite un análisis instantáneo en cualquier entorno.
 
 ---
 
 (manual-spunkmeyer-ecosistema)=
-## 8. Integración y Conexión con el Ecosistema
+## 9. Integración y Conexión con el Ecosistema
 
 ::::{note}
 
-Ninguna herramienta opera de forma aislada. **`spunkmeyer`** forma parte del
-pipeline integral de evaluación, verificación y enseñanza de la cátedra.
+Ninguna herramienta opera de forma aislada. **`spunkmeyer`** forma parte del pipeline integral de evaluación, verificación y enseñanza de la cátedra.
 
 ::::
 <!-- {note} -->
@@ -482,10 +783,11 @@ pipeline integral de evaluación, verificación y enseñanza de la cátedra.
 
 graph TD
     SRC[Código C del Estudiante] --> SPK[Spunkmeyer: Detector de Antipatrones]
-    SPK -->|Detección de Vicios Didácticos| AST[Clang AST Matcher]
-    SPK -->|Fundamento Normativo| ESP[Esper: Citas ISO C11/C23]
-    SPK -->|Reglas 0x1000h| RIP[Ripley: Microkernel de Auditoría]
-    SPK -->|Autocorrección Segura| GAF[Gaff: Linter de Estilo]
+    SPK -->|Árbol AST| TS[Tree-Sitter C Parser]
+    SPK -->|Exportación Markdown| DREDD[Dredd: Rúbrica y Evaluación]
+    SPK -->|Correlación de Crashes| HAL[Hal: Forense de Segfaults]
+    SPK -->|Satélite Registrado| RIP[Ripley: Orquestador Integral]
+    SPK -->|Omitir compartidos| GAF[Gaff: Linter de Estilo]
 
 ::::
 <!-- {mermaid} -->
@@ -494,31 +796,25 @@ graph TD
 
 | Canal | Herramientas Conectadas | Tipo de Datos Transferidos |
 | :--- | :--- | :--- |
-| **Entradas (Inputs)** | - `Código fuente C` | Código fuente, AST, binarios, testcases, contratos |
-| **Salidas (Outputs)** | - `ripley (reglas 0x1000h)`
-- `daedalus (alertas tempranas)`
-- `dredd (corrección)` | Informes Markdown, diagnósticos Rich, JSON, actas |
-| **Sincronización** | `ripley`, `gaff`, `esper` | Validación cruzada, flags compartidos y autofix |
+| **Entradas (Inputs)** | Código fuente C (`.c`, `.h`), archivo JSON de crash de `hal`, reglas YAML. | Archivos de texto C, AST nodes, informes JSON de caída forense. |
+| **Salidas (Outputs)** | `dredd` (reportes Markdown), `ripley` (verificación unificada), terminal del estudiante. | Secciones Markdown (`<!-- dredd-section -->`), JSON estructurado, SARIF 2.1.0. |
+| **Sincronización** | `gaff`, `hal`, `ripley` | Bandera `--sin-compartidos` para evitar duplicación con `gaff`, cruce causal con `hal`. |
 
 ### Pipeline de Integración Recomendado
 
-Podés encadenar `spunkmeyer` con otras herramientas del ecosistema en una única
-línea de comando:
+Podés encadenar `spunkmeyer` con otras herramientas del ecosistema en una única línea de comando:
 
-````{code-block} bash
-# Pipeline de integración típico
-spunkmeyer detect src/ && spunkmeyer fix src/
-
-````
+```{code-block} bash
+# Pipeline de verificación previa a la entrega
+spunkmeyer check src/ --sin-compartidos && gaff check src/ && daedalus compile src/main.c
+```
 <!-- {code-block} bash -->
 
 ---
 
 (manual-spunkmeyer-seccion-plugins)=
-## 9. Extensión, Desarrollo de Plugins y API Python
+## 10. Extensión, Desarrollo de Plugins y API Python
 
-Para crear tus propias reglas, conectores de evaluación o integrar `spunkmeyer`
-programáticamente en pipelines de CI/CD:
+Para crear tus propias reglas de antipatrones, conectores de evaluación o integrar `spunkmeyer` programáticamente en pipelines de CI/CD:
 
-- 👉 **Consultá la guía completa:** [Guía de Extensión y Creación de
-  Plugins](plugins.md)
+- 👉 **Consultá la guía completa:** [Guía de Extensión y Creación de Plugins](plugins.md)
