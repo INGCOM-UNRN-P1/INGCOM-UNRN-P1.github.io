@@ -57,6 +57,9 @@ clave para optimizar y depurar programas en C.
     aserciones y contratos.
 *   **[Hardboiled I/O](hardboiled_io.md)**: Práctica de MMIO con LEDs,
     switches y UART en la placa RV32I emulada por Hardboiled.
+*   **[Hardboiled: interrupciones](hardboiled_interrupciones.md)**: Práctica
+    de timer por sondeo y por interrupción, botones con IRQ, rebote de
+    contactos y pruebas de firmware que no termina con `hardboiled test`.
 
 ---
 

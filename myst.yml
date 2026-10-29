@@ -470,6 +470,7 @@ project:
         #        - file: guias/clang.md
         - file: guias/proposicional.md
         - file: guias/hardboiled_io.md
+        - file: guias/hardboiled_interrupciones.md
         - file: guias/ia_aprendizaje.md
     - title: Bibliografia
       children:
