@@ -10,507 +10,672 @@ date: "2026-08-31"
 
 :::{admonition} Resumen Técnico del Satélite
 :class: note
-**Rol en el ecosistema:** Traducción de informes crípticos generados por
-AddressSanitizer (ASan) y UndefinedBehaviorSanitizer (UBSan) a explicaciones
-claras en español rioplatense, con diagramas de memoria y sugerencias directas.
-
+**Rol en el ecosistema:** Satélite `sanitizer_translator`. Compilación instrumentada, ejecución controlada y traducción
+pedagógica a español rioplatense de violaciones detectadas por **AddressSanitizer (ASan)**, **UndefinedBehaviorSanitizer (UBSan)**
+y **LeakSanitizer (LSan)**. Transforma volcados técnicos en inglés en diagnósticos accionables para el estudiante.
 :::
-<!-- {admonition} Resumen Técnico del Satélite -->
 
 ---
 
 (manual-tetsuo-proposito)=
 ## 1. Propósito y Filosofía Pedagógica
 
-La herramienta **`tetsuo`** forma parte del ecosistema oficial de software de la
-cátedra. Su diseño sigue principios pedagógicos rigurosos:
+Los sanitizers de GCC y LLVM/Clang son herramientas fundamentales para detectar fallas críticas de memoria y
+comportamientos indefinidos en tiempo de ejecución. Sin embargo, sus reportes crudos están orientados a desarrolladores
+expertos de sistemas: emiten textos densos en inglés, volcados hexadecimales de *Shadow Memory* y terminología
+de bajo nivel que desorientan al estudiante de Programación 1.
 
-1. **Evidencia Técnica Directa**: Todo diagnóstico se fundamenta en la norma ISO
-   C (C11/C23), en el modelo de memoria del sistema o en convenciones
-   arquitectónicas formales.
-2. **Acción Correctiva Concreta**: Cada advertencia incluye la prescripción
-   técnica inmediata para resolver el defecto sin recurrir a conjeturas.
-3. **Autonomía del Estudiante**: Facilita la autoevaluación local antes de la
-   entrega final del trabajo práctico.
-4. **Objetividad Docente**: Estandariza la corrección automática removiendo
-   discrepancias subjetivas en la evaluación.
+**`tetsuo`** resuelve esta brecha interceptando la salida del compilador instrumentado y traduciéndola en tiempo
+real a un diagnóstico didáctico y contextualizado:
+
+1. **Localización Directa**: Extrae el archivo fuente `.c`, la función y el número de línea exacto donde se originó
+   la infracción.
+2. **Explicación Pedagógica en Español**: Explica en lenguaje claro por qué la operación viola el estándar de C
+   o corrompe la memoria (por ejemplo, acceder a un arreglo en el índice $N$ cuando los índices van de $0$ a $N-1$).
+3. **Prescripción de la Acción Correctiva**: Formula la modificación técnica requerida en el código para subsanar
+   el problema.
+4. **Modo Evaluativo (Pistas)**: Permite ocultar la línea exacta y la corrección durante exámenes mediante el flag
+   `--pista` o la variable de entorno `P1_PISTA=1`, preservando únicamente el tipo de falla y la función culpable.
+
+### Alcance y Fronteras de Responsabilidad
+- **Qué cubre `tetsuo`**:
+  - Compilación automática con banderas `-fsanitize=address,undefined -g -O0`.
+  - Verificación de instrumentación en binarios existentes (evita falsos positivos si el binario carece de sanitizers).
+  - Diagnóstico de desbordamientos de búfer en memoria dinámica (`heap-buffer-overflow`), en la pila local (`stack-buffer-overflow`) y en variables globales (`global-buffer-overflow`).
+  - Detección de uso de memoria liberada (`heap-use-after-free`), dobles liberaciones (`double-free`) y liberaciones inválidas (`bad-free`).
+  - Detección de punteros a variables locales que exceden su ámbito (`stack-use-after-return`, `stack-use-after-scope`).
+  - Fugas de memoria dinámicas directas e indirectas mediante LeakSanitizer (LSan).
+  - Detección de comportamientos indefinidos: desborde de enteros con signo, división por cero, desplazamientos de bits inválidos y accesos desalineados.
+  - Traducción de salidas guardadas o tuberías en tiempo real con `tetsuo translate`.
+- **Qué NO cubre `tetsuo` (Delegaciones)**:
+  - Depuración forense con GDB de core dumps no instrumentados (delegado a `hal`).
+  - Análisis de fugas profundas mediante Valgrind Memcheck (delegado a `hal valgrind`).
+  - Auditoría estática de vulnerabilidades en el código fuente (delegado a `kaneda`).
+  - Aislamiento en sandbox de kernel de Linux (delegado a `nostromo`).
 
 ---
 
 (manual-tetsuo-instalacion)=
 ## 2. Instalación y Verificación del Entorno
 
-::::{important}
-
-Para proveer la reproducibilidad técnica de la cátedra, verificá instalar las
-dependencias nativas del sistema operativo antes de instalar el paquete Python.
-
-::::
-<!-- {important} -->
-
 ### 2.1 Requisitos Previos del Sistema
 
-Instalá los paquetes del sistema requeridos según tu distribución o entorno:
+`tetsuo` requiere un compilador C (`gcc` o `clang`) con soporte para las bibliotecas de sanitizers (`libasan` y `libubsan`).
 
 ::::{tab-set}
 
 :::{tab-item} Ubuntu / Debian
-
 ```{code-block} bash
 :linenos:
 sudo apt update && sudo apt install -y \
     build-essential \
     gcc \
-    gdb \
-    valgrind \
-    clang-format \
-    libclang-dev \
-    bubblewrap \
-    typst \
-    graphviz \
-    python3-pip \
-    python3-venv
-
+    libasan8 \
+    libubsan1 \
+    python3 \
+    python3-pip
 ```
-<!-- {code-block} bash -->
-
 :::
-<!-- {tab-item} Ubuntu / Debian -->
 
 :::{tab-item} Arch Linux / Manjaro
-
 ```{code-block} bash
 :linenos:
 sudo pacman -S --needed \
     base-devel \
     gcc \
-    gdb \
-    valgrind \
-    clang \
-    bubblewrap \
-    typst \
-    graphviz \
-    python-pip \
+    python \
     uv
-
 ```
-<!-- {code-block} bash -->
-
 :::
-<!-- {tab-item} Arch Linux / Manjaro -->
 
 :::{tab-item} Fedora / RHEL
-
 ```{code-block} bash
 :linenos:
 sudo dnf install -y \
     gcc \
-    gcc-c++ \
-    gdb \
-    valgrind \
-    clang-tools-extra \
-    bubblewrap \
-    typst \
-    graphviz \
+    libasan \
+    libubsan \
+    python3 \
     python3-pip
-
 ```
-<!-- {code-block} bash -->
-
 :::
-<!-- {tab-item} Fedora / RHEL -->
-
-:::{tab-item} macOS (Homebrew)
-
-``` bash
-brew install gcc gdb clang-format typst graphviz uv
-```
-<!-- bash -->
-
-:::
-<!-- {tab-item} macOS (Homebrew) -->
 
 :::{tab-item} Windows (MSYS2 / WSL2)
-
-```{code-block} bash
-:linenos:
-# En WSL2 (Ubuntu): utilizar los paquetes de Ubuntu/Debian arriba.
-# En MSYS2 MINGW64:
-pacman -S --needed \
-    mingw-w64-x86_64-gcc \
-    mingw-w64-x86_64-gdb \
-    mingw-w64-x86_64-clang-tools-extra
-
-```
-<!-- {code-block} bash -->
-
+::::{important}
+En Windows nativo (MSYS2 UCRT64/MinGW), el paquete estándar de GCC habitualmente no incluye las bibliotecas
+`libasan` ni `libubsan`. Ante esto, `tetsuo` detecta la limitación e informa que el compilador no puede instrumentar
+el código.
+Para disponer de AddressSanitizer y UBSan operativos en Windows, **utilizá WSL2 (Ubuntu)** o empleá `hal check` y
+`hal valgrind` en el entorno nativo.
+::::
 :::
-<!-- {tab-item} Windows (MSYS2 / WSL2) -->
 
 ::::
-<!-- {tab-set} -->
 
 ---
 
-### 2.2 Métodos de Instalación de `tetsuo`
+### 2.2 Métodos de Instalación
 
-Podés instalar `tetsuo` mediante cualquiera de los siguientes métodos estándar:
+Instalá `tetsuo` mediante `uv`:
 
 ::::{tab-set}
 
 :::{tab-item} uv tool (Recomendado)
+```{code-block} bash
+# Instalación directa desde GitHub:
+uv tool install git+https://github.com/INGCOM-UNRN-P1/tetsuo
 
-``` bash
-# Instalación aislada de alta velocidad con uv
-uv tool install . --editable
-
-# O instalar todo el ecosistema de herramientas de la cátedra en lote:
-source ./install_tools.sh
+# O mediante el instalador unificado del ecosistema:
+mother instalar --perfil estudiante
 ```
-<!-- bash -->
-
 :::
-<!-- {tab-item} uv tool (Recomendado) -->
 
 :::{tab-item} pip / venv
-
-``` bash
-# Crear y activar un entorno virtual
+```{code-block} bash
 python3 -m venv .venv
 source .venv/bin/activate
-
-# Instalar en modo editable para desarrollo
-pip install -e .
+pip install git+https://github.com/INGCOM-UNRN-P1/tetsuo.git
 ```
-<!-- bash -->
-
 :::
-<!-- {tab-item} pip / venv -->
-
-:::{tab-item} pipx
-
-``` bash
-# Instalación global aislada en tu PATH
-pipx install --editable .
-```
-<!-- bash -->
-
-:::
-<!-- {tab-item} pipx -->
 
 ::::
-<!-- {tab-set} -->
 
 ---
 
-### 2.3 Autocompletado en la Shell
+### 2.3 Verificación del Entorno con `doctor`
 
-La interfaz CLI de `tetsuo` cuenta con autocompletado nativo para comandos,
-flags y archivos. Para configurarlo permanentemente en tu shell:
+Tetsuo incluye una rutina de autodiagnóstico que verifica la presencia de GCC y prueba activamente la compilación
+y enlace contra `libasan` y `libubsan`:
 
-````{code-block} bash
-# Configuración automática en Bash / Zsh / Fish
-tetsuo --install-completion
-
-# Para cargar el autocompletado en la sesión actual de inmediato:
-source ./install_tools.sh
-
-````
-<!-- {code-block} bash -->
-
----
-
-### 2.4 Verificación del Entorno con `doctor`
-
-Toda herramienta del ecosistema cuenta con el subcomando unificado `doctor`.
-Ejecutalo para auditar el estado del entorno:
-
-````{code-block} bash
+```{code-block} bash
 tetsuo doctor
+```
 
-````
-<!-- {code-block} bash -->
+Para canalizar el resultado en scripts o herramientas de CI/CD:
+```{code-block} bash
+tetsuo doctor --json
+```
 
-#### Comprobaciones Ejecutadas por el Diagnóstico:
-- **Compilador C**: Verifica disponibilidad de `gcc` o `clang` con soporte de
-  estándares C11 y C23.
-- **Depurador y Core Dumps**: Comprueba que `gdb` esté instalado y que `ulimit
-  -c` permita generación de core dumps.
-- **Herramientas de Memoria**: Valida la presencia de `valgrind` y librerías
-  `libasan`/`libubsan`.
-- **Formateo y Estilo**: Verifica el binario `clang-format` (versión 16+).
-- **Sandboxing de Kernel**: Audita permisos no privilegiados de `bwrap`
-  (Bubblewrap namespaces).
-- **Generador de Tipografía y Documentos**: Comprueba `typst` ($\ge 0.11$) y
-  `dot` (Graphviz).
+#### Comprobaciones Ejecutadas:
+- **Python Runtime**: Comprueba Python $\ge 3.10$.
+- **Compilador GCC**: Verifica la disponibilidad de `gcc` en el PATH.
+- **AddressSanitizer (libasan/libubsan)**: Compila dinámicamente un binario de prueba con `-fsanitize=address,undefined`
+  para validar que el enlazador no falle por bibliotecas ausentes.
+- **Compilador Clang**: Comprueba opcionalmente la presencia de `clang` como motor de compilación alternativo.
 
-#### Matriz de Resolución de Problemas:
-
-| Síntoma / Alerta de `doctor` | Causa Raíz | Acción Correctiva |
+| Alerta de `doctor` | Causa Raíz | Acción Correctiva |
 | :--- | :--- | :--- |
-| `❌ gcc / clang no encontrado` | Toolchain C faltante | Instalá `build-essential` o `base-devel`. |
-| `❌ bwrap permisos insuficientes` | User namespaces desactivados | Habilitá `sysctl kernel.unprivileged_userns_clone=1`. |
-| `❌ typst no disponible` | Motor de PDF faltante | Descargá Typst vía `cargo install typst-cli` o gestor de paquetes. |
-| `❌ gdb no responde` | GDB sin interfaz MI/Python | Reinstalá `gdb` completo desde el repositorio oficial. |
+| `❌ Compilador GCC no encontrado` | Toolchain ausente | Instalá `build-essential` (Debian/Ubuntu) o `base-devel` (Arch). |
+| `❌ Falla al enlazar libasan` | Bibliotecas de sanitizers faltantes | Instalá `libasan8` y `libubsan1` (Ubuntu) o `libasan` (Fedora). |
+| `❌ Entorno Windows MinGW sin soporte` | GCC de MinGW no soporta ASan | Utilizá WSL2 con Ubuntu para ejecutar sanitizers completos. |
+
+---
 
 (manual-tetsuo-comandos)=
-## 3. Referencia Completa de Comandos CLI
+## 3. Referencia Detallada de Comandos CLI
 
-A continuación se detallan los subcomandos principales disponibles en `tetsuo`:
+### Tabla General de Subcomandos
 
-| Sintaxis del Comando | Descripción y Efecto |
+| Subcomando | Propósito y Comportamiento |
 | :--- | :--- |
-| `tetsuo run -- ./bin/programa_con_asan` | Ejecuta el binario instrumentado con sanitizers y traduce la salida en tiempo real. |
-| `tetsuo translate < asan.log` | Traduce un reporte de error de ASan guardado en un archivo de texto. |
-| `tetsuo compile src/*.c -o ./bin/instrumentado` | Compila el código inyectando flags `-fsanitize=address,undefined`. |
-| `tetsuo doctor` | Comprueba que GCC/Clang tengan soporte para libasan y libubsan. |
-
-::::{tip}
-
-Podés agregar el flag `--json` a la mayoría de los comandos para exportar
-resultados en formato estructurado o `--md` para generar reportes Markdown para
-el informe de entrega.
-
-::::
-<!-- {tip} -->
+| `tetsuo run <target>` | Compila con `-fsanitize=address,undefined` (si es `.c`), ejecuta y traduce fallos a español. |
+| `tetsuo check <target>` | Alias formal de `tetsuo run`. Utilizado por `ripley` y evaluadores automáticos. |
+| `tetsuo translate [informe]` | Traduce un informe de sanitizers ya generado (desde archivo o recibido por `stdin`). |
+| `tetsuo report <target>` | Genera directamente la sección Markdown estandarizada para reportes de cátedra (`dredd-section`). |
+| `tetsuo doctor` | Verifica el estado del entorno de compilación y el soporte de bibliotecas de sanitizers. |
+| `tetsuo version` | Muestra la versión actual de la herramienta instalada. |
 
 ---
 
-(manual-tetsuo-tutorial)=
-## 4. Tutorial Paso a Paso con Ejemplos Reales
+### 3.1 `tetsuo run` / `tetsuo check`
 
-### Caso de Estudio
+Compila y ejecuta un programa bajo la supervisión de AddressSanitizer y UndefinedBehaviorSanitizer:
 
-Considerá el siguiente fragmento de código representativo:
+```{code-block} bash
+# Compilar y diagnosticar un archivo fuente C:
+tetsuo run ejercicio.c
 
-````{code-block} c
+# Si el programa requiere datos por entrada estándar:
+tetsuo run ejercicio.c --input "15\n20\n"
+
+# Emitir el informe estructurado en formato JSON:
+tetsuo run ejercicio.c --json
+
+# Activar modo pista para exámenes (oculta la línea exacta y la corrección):
+tetsuo run ejercicio.c --pista
+```
+
+#### Opciones y Banderas de `tetsuo run` / `tetsuo check`
+
+| Opción / Bandera | Tipo | Por Defecto | Descripción |
+| :--- | :---: | :---: | :--- |
+| `target` | `Path` | Obligatorio | Archivo `.c` o binario ejecutable a evaluar. |
+| `--input`, `-i` | `Texto` | `""` | Cadena de texto que se envía como entrada estándar (`stdin`). |
+| `--json` | `Flag` | `False` | Emite el resultado como objeto JSON estructurado conforme al contrato de cátedra. |
+| `--md`, `--output-md` | `Path` | `None` | Exporta la sección de reporte en formato Markdown para fusión en Dredd. |
+| `--pista` | `Flag` | `False` | Modo examen: reporta el tipo de infracción y la función, ocultando la línea y la acción correctiva. |
+
+#### Verificación Obligatoria de Instrumentación en Binarios
+Si ejecutás `tetsuo run binario_precompilado`:
+- `tetsuo` analiza los símbolos internos del ejecutable buscando `__asan_init`, `__ubsan_handle` o `__tsan_init`.
+- Si el binario fue compilado sin `-fsanitize`, `tetsuo` **no reporta un falso OK**. Detiene la ejecución e indica:
+  `El binario no está instrumentado con sanitizers: ASan/UBSan no pueden observar su ejecución. Compilalo con -fsanitize=address,undefined -g o pasale el archivo .c.`
+
+---
+
+### 3.2 `tetsuo translate`
+
+Permite traducir reportes generados por programas ejecutados en terminales interactivas o entornos externos,
+sin necesidad de volver a compilar o reejecutar el código:
+
+```{code-block} bash
+# Desde un archivo de registro:
+tetsuo translate salida_asan.log
+
+# O directamente conectando la salida de un binario instrumentado:
+./mi_programa_sanitizado 2>&1 | tetsuo translate
+
+# Traducción en modo evaluativo (pistas):
+./mi_programa_sanitizado 2>&1 | tetsuo translate --pista
+```
+
+---
+
+### 3.3 `tetsuo report`
+
+Genera una sección Markdown lista para incorporar en la devolución de trabajos prácticos o reportes de corrección:
+
+```{code-block} bash
+tetsuo report tp.c -o seccion_tetsuo.md
+```
+
+El bloque generado cumple con el contrato oficial de Dredd:
+```{code-block} markdown
+<!-- dredd-section: tetsuo, tool=tetsuo, version=1.0.0, status=fail -->
+## Diagnóstico de Sanitizers y Memoria Dinámica (Tetsuo)
+...
+```
+
+---
+
+(manual-tetsuo-variables-entorno)=
+## 4. Variables de Entorno y Configuración
+
+El comportamiento de los sanitizers y de `tetsuo` puede afinarse mediante variables de entorno estándar
+del toolchain y del ecosistema:
+
+| Variable de Entorno | Ejemplo de Configuración | Efecto Técnico |
+| :--- | :--- | :--- |
+| `ASAN_OPTIONS` | `detect_leaks=1:halt_on_error=1` | Configura el motor de AddressSanitizer. Permite activar detección de fugas, abortar en el primer fallo y controlar volcados. |
+| `UBSAN_OPTIONS` | `halt_on_error=1:print_stacktrace=1` | Configura UndefinedBehaviorSanitizer para detener el programa inmediatamente y emitir el backtrace ante operaciones ilegales. |
+| `LSAN_OPTIONS` | `suppressions=lsan.supp` | Configura el motor de LeakSanitizer (supresión de fugas de bibliotecas externas). |
+| `P1_PISTA` | `1` | Activa automáticamente el modo pista en `tetsuo run`, `check` y `translate`. |
+
+#### Opciones Clave de `ASAN_OPTIONS` para Estudiantes:
+- `detect_leaks=1`: Fuerza la ejecución de LeakSanitizer al finalizar el programa (en Linux viene activo por defecto).
+- `halt_on_error=1`: Detiene la ejecución en la primera violación detectada, evitando cascadas de errores.
+- `detect_stack_use_after_return=1`: Habilita la detección de punteros a variables de pila locales que se usan tras retornar de la función.
+- `abort_on_error=1`: Genera una señal `SIGABRT` ante el fallo para permitir captura forense con depurador.
+
+---
+
+(manual-tetsuo-codigos-salida)=
+## 5. Códigos de Salida Documentados
+
+`tetsuo` devuelve códigos de salida deterministas para integrarse en pipelines de evaluación y Makefiles:
+
+| Código | Significado Técnico |
+| :---: | :--- |
+| `0` | **Limpio (OK)**: El programa ejecutó sin desbordamientos de búfer, sin memoria liberada indebidamente, sin fugas y sin comportamiento indefinido. En `doctor`, indica que el entorno está completamente configurado. |
+| `1` | **Violación Detectada**: Se detectó una violación de memoria o comportamiento indefinido de ASan/UBSan/LSan, o el programa falló al compilar. |
+| `2` | **Error de Sintaxis / Uso**: Parámetros CLI inválidos, archivo objetivo inexistente o invocación interactiva de `translate` sin datos en `stdin`. |
+| `>2` | **Error del Sistema**: Timeout de ejecución excedido (5 segundos por defecto) o excepción no recuperable. |
+
+---
+
+(manual-tetsuo-catalogo-errores)=
+## 6. Catálogo de Violaciones y Diagnósticos Paso a Paso
+
+A continuación se detallan las infracciones detectadas por `tetsuo`, acompañadas de ejemplos reales de código C
+y de la salida pedagógica emitida en la terminal.
+
+### 6.1 Desbordamiento de Memoria Dinámica (`heap-buffer-overflow`)
+
+Ocurre al intentar leer o escribir fuera de los límites de un bloque reservado con `malloc`, `calloc` o `realloc`.
+
+#### Código C Defectuoso (`heap_overflow.c`)
+```{code-block} c
 :linenos:
 #include <stdlib.h>
 
 int main(void) {
-    int *vec = malloc(sizeof(int) * 4);
-    vec[4] = 42; // Heap-buffer-overflow (índice 4 en tamaño 4: fuera de rango)
-    free(vec);
+    int *numeros = malloc(sizeof(int) * 5); // Índices válidos: 0 a 4
+    numeros[5] = 99;                        // Falla: índice fuera de rango
+    free(numeros);
     return 0;
 }
+```
 
-````
-<!-- {code-block} c -->
+#### Salida Traducida de Tetsuo
+```{code-block} text
+🚨 Desbordamiento de Búfer en el Heap
+• Ubicación: heap_overflow.c:5 (en función main)
+• Tipo de Acceso: WRITE of size 4
+• Dirección de Memoria: 0x602000000024
 
-### Ejecución de la Herramienta
+Explicación Didáctica:
+Tu programa intentó leer o escribir bytes fuera del bloque de memoria dinámica asignado con malloc/calloc.
 
-Ejecutá el análisis desde tu terminal:
-
-````{code-block} bash
-tetsuo run -- ./bin/programa_con_asan
-
-````
-<!-- {code-block} bash -->
-
-### Salida Obtenida en Consola
-
-````{code-block} text
-:linenos:
-🚨 DIAGNÓSTICO TETSUO: Heap-Buffer-Overflow (Desborde de Memoria en el Heap)
-Ubicación: src/main.c:5 en función 'main()'
-Dirección afectada: 0x602000000020 (1 byte después del bloque reservado)
-
-📊 MAPA DE MEMORIA ASAN:
-  Bloque asignado: [ 0x602000000010 - 0x60200000001f ] (16 bytes = 4 enteros)
-  Intento de escritura en: 0x602000000020 [ZONA PROHIBIDA / REDZONE]
-
-💡 EXPLICACIÓN DIDÁCTICA:
-  Reservaste memoria para 4 enteros (índices 0 a 3), pero intentaste escribir en 'vec[4]'.
-  En C los arreglos comienzan en el índice 0, por lo que el índice 4 está fuera del bloque permitido.
-
-🔧 SOLUCIÓN:
-  verificá que tus lazos y accesos cumplan '0 <= indice < 4'.
-
-````
-<!-- {code-block} text -->
-
-::::{note}
-
-Prestá atención a la explicación pedagógica generada: la herramienta no solo
-señala la línea del problema, sino que explica la causa raíz y el impacto en
-memoria o arquitectura.
-
-::::
-<!-- {note} -->
+↳ Acción Correctiva Recomendada:
+Verificá los límites de tus bucles al recorrer arrays en Heap y asegurate de multiplicar por sizeof(tipo) al allocar.
+```
 
 ---
 
-(manual-tetsuo-ejercicios)=
-## 5. Ejercicios Prácticos y Desafíos
+### 6.2 Desbordamiento en la Pila (`stack-buffer-overflow`)
 
-Practicá el uso avanzado de **`tetsuo`** resolviendo los siguientes ejercicios:
+Ocurre cuando un acceso sobrepasa los límites de un arreglo local declarado en el marco de activación de una función.
 
-::::{exercise} Desafío 1: Traducción de Heap-Use-After-Free
-:label: tetsuo-desafio-1
-Ejecutar un código que accede a memoria liberada y analizar la traducción de
-Tetsuo.
+#### Código C Defectuoso (`stack_overflow.c`)
+```{code-block} c
+:linenos:
+void procesar_nombre(void) {
+    char nombre[10];
+    for (int i = 0; i <= 10; i++) { // Falla: escribe en nombre[10]
+        nombre[i] = 'A';
+    }
+}
 
-**Instrucción de ejecución:**
-``` bash
-tetsuo run -- ./bin/use_after_free
+int main(void) {
+    procesar_nombre();
+    return 0;
+}
 ```
-<!-- bash -->
 
-::::
-<!-- {exercise} Desafío 1: Traducción de Heap-Use-After-Free -->
+#### Salida Traducida de Tetsuo
+```{code-block} text
+🚨 Desbordamiento de Búfer en la Pila (Stack)
+• Ubicación: stack_overflow.c:4 (en función procesar_nombre)
+• Tipo de Acceso: WRITE of size 1
 
-::::{solution} tetsuo-desafio-1
+Explicación Didáctica:
+Tu programa sobrepasó el límite de un array local declarado en el Stack.
 
-``` bash
-tetsuo run -- ./bin/use_after_free
-# Verificá que la operación concluya exitosamente con código de salida 0.
+↳ Acción Correctiva Recomendada:
+Chequeá que los índices de arrays locales no alcancen 'N' (los arreglos en C van de 0 a N-1) y evitá funciones inseguras como gets/strcpy.
 ```
-<!-- bash -->
 
-::::
-<!-- {solution} tetsuo-desafio-1 -->
+---
 
-::::{exercise} Desafío 2: Diagnóstico de Stack-Buffer-Overflow
-:label: tetsuo-desafio-2
-Identificar desbordes en variables locales del stack.
+### 6.3 Uso de Memoria tras Liberación (`heap-use-after-free`)
 
-**Instrucción de ejecución:**
-``` bash
-tetsuo run -- ./bin/stack_overflow
+Ocurre al intentar leer o modificar memoria dinámica que ya fue devuelta al sistema mediante `free()`.
+
+#### Código C Defectuoso (`uaf.c`)
+```{code-block} c
+:linenos:
+#include <stdlib.h>
+#include <stdio.h>
+
+int main(void) {
+    int *dato = malloc(sizeof(int));
+    *dato = 42;
+    free(dato);
+
+    printf("Dato: %d\n", *dato); // Falla: use-after-free
+    return 0;
+}
 ```
-<!-- bash -->
 
-::::
-<!-- {exercise} Desafío 2: Diagnóstico de Stack-Buffer-Overflow -->
+#### Salida Traducida de Tetsuo
+```{code-block} text
+🚨 Uso de Memoria tras Liberación (Use-After-Free)
+• Ubicación: uaf.c:9 (en función main)
+• Tipo de Acceso: READ of size 4
 
-::::{solution} tetsuo-desafio-2
+Explicación Didáctica:
+Intentaste leer o escribir en un puntero cuya memoria ya fue liberada con 'free()'.
 
-``` bash
-tetsuo run -- ./bin/stack_overflow
-# Revisá el archivo generado o el informe en terminal para confirmar la resolución del problema.
+↳ Acción Correctiva Recomendada:
+Asigná 'ptr = NULL;' inmediatamente después de llamar a 'free(ptr)' para prevenir accesos accidentales.
 ```
-<!-- bash -->
 
-::::
-<!-- {solution} tetsuo-desafio-2 -->
+---
 
-::::{exercise} Desafío 3: Compilación Instrumentada Rápida
-:label: tetsuo-desafio-3
-Compilar con sanitizers completos mediante el comando asistido.
+### 6.4 Doble Liberación (`double-free`)
 
-**Instrucción de ejecución:**
-``` bash
-tetsuo compile src/main.c -o bin/debug_app
+Ocurre cuando se invoca `free()` más de una vez sobre la misma dirección de memoria dinámica.
+
+#### Código C Defectuoso (`double_free.c`)
+```{code-block} c
+:linenos:
+#include <stdlib.h>
+
+int main(void) {
+    char *cadena = malloc(32);
+    free(cadena);
+    free(cadena); // Falla: double-free
+    return 0;
+}
 ```
-<!-- bash -->
 
-::::
-<!-- {exercise} Desafío 3: Compilación Instrumentada Rápida -->
+#### Salida Traducida de Tetsuo
+```{code-block} text
+🚨 Doble Liberación de Memoria (Double Free)
+• Ubicación: double_free.c:6 (en función main)
 
-::::{solution} tetsuo-desafio-3
+Explicación Didáctica:
+Se invocó 'free()' dos veces sobre la misma dirección de memoria dinámica.
 
-``` bash
-tetsuo compile src/main.c -o bin/debug_app
-# Comprobá que la salida confirme la ausencia de advertencias o errores pendientes.
+↳ Acción Correctiva Recomendada:
+Asegurate de que cada llamada a malloc tenga exactamente una llamada a free.
 ```
-<!-- bash -->
 
-::::
-<!-- {solution} tetsuo-desafio-3 -->
+---
+
+### 6.5 Liberación de Punteros Inválidos (`bad-free`)
+
+Ocurre cuando se pasa a `free()` un puntero que no proviene directamente de `malloc`/`calloc`, como un arreglo
+declarado en la pila o un puntero desplazado mediante aritmética.
+
+#### Salida Traducida de Tetsuo
+```{code-block} text
+🚨 free() sobre una Dirección que no Vino de malloc
+• Ubicación: logica.c:45 (en función liberar_recurso)
+
+Explicación Didáctica:
+Se llamó a free() con un puntero que no devolvió malloc/calloc/realloc (una variable local, un literal o un puntero desplazado con aritmética).
+
+↳ Acción Correctiva Recomendada:
+Pasale a free() exactamente el puntero que devolvió malloc, sin moverlo, y solo una vez.
+```
+
+---
+
+### 6.6 Fugas de Memoria Dinámica (LeakSanitizer / LSan)
+
+Ocurre cuando el programa finaliza sin haber liberado bloques reservados en el Heap, perdiendo la referencia a ellos.
+
+#### Salida Traducida de Tetsuo
+```{code-block} text
+🚨 Fuga de Memoria Dinámica (Memory Leak)
+• Ubicación: lista.c:18 (en función crear_nodo)
+• Bloques comprometidos: 1 asignación sin liberar (32 bytes)
+
+Explicación Didáctica:
+El programa finalizó sin invocar free() sobre bloques de memoria reservados con malloc/calloc.
+
+↳ Acción Correctiva Recomendada:
+Implementá una función destructora para tu estructura de datos y asegurate de invocar free() antes del retorno de main().
+```
+
+---
+
+### 6.7 Comportamiento Indefinido (UBSan)
+
+#### Desborde de Enteros con Signo (`signed-integer-overflow`)
+```{code-block} text
+🚨 Desborde de un Entero con Signo
+• Ubicación: calculo.c:12 (en función calcular_factorial)
+
+Explicación Didáctica:
+El resultado de una suma, resta o multiplicación no entra en el tipo (por ejemplo, pasa INT_MAX): en C eso es comportamiento indefinido, no «da la vuelta».
+
+↳ Acción Correctiva Recomendada:
+Verificá los límites antes de operar (INT_MAX en <limits.h>) o usá un tipo más grande (long long).
+```
+
+#### División Entera por Cero (`division-by-zero`)
+```{code-block} text
+🚨 División por Cero
+• Ubicación: estadistica.c:30 (en función promedio)
+
+Explicación Didáctica:
+Se dividió (o se calculó el resto) por cero.
+
+↳ Acción Correctiva Recomendada:
+Verificá que el divisor no sea cero antes de dividir.
+```
+
+#### Desplazamiento de Bits Inválido (`shift-out-of-bounds`)
+```{code-block} text
+🚨 Desplazamiento de Bits Inválido
+• Ubicación: mascara.c:8 (en función aplicar_mascara)
+
+Explicación Didáctica:
+Se desplazó un valor una cantidad de bits negativa, mayor o igual al ancho del tipo, o un negativo a la izquierda.
+
+↳ Acción Correctiva Recomendada:
+Desplazá solo entre 0 y el ancho del tipo menos uno, y preferí tipos sin signo para operar con bits.
+```
 
 ---
 
 (manual-tetsuo-makefile)=
-## 6. Integración en el Flujo de Trabajo y Makefile
+## 7. Integración Práctica en el Makefile del Estudiante
 
-Para incorporar `tetsuo` de forma automática a tu flujo de desarrollo, agregá la
-siguiente regla en el `Makefile` de tu proyecto:
+Para que `tetsuo` supervise tus pruebas unitarias y compilaciones cotidianas, incorporá estas reglas a tu `Makefile`:
 
-````{code-block} makefile
-check-tetsuo:
-	@echo "=== Ejecutando verificación con tetsuo ==="
-	tetsuo check src/ include/
+```{code-block} makefile
+:linenos:
+CC = gcc
+CFLAGS = -Wall -Wextra -Werror -std=c11 -g3
+TARGET = bin/programa
+SRCS = $(wildcard src/*.c)
 
-.PHONY: check-tetsuo
+all: $(TARGET)
 
-````
-<!-- {code-block} makefile -->
+$(TARGET): $(SRCS)
+	@mkdir -p bin
+	$(CC) $(CFLAGS) $^ -o $@
 
-Ejecutá `make check-tetsuo` antes de cada commit para mantener que tu código
-conserve el estado de aprobación.
+# Compilación y ejecución directa supervisada por Tetsuo:
+sanitize:
+	@echo "=== Ejecutando bajo AddressSanitizer y UBSan ==="
+	tetsuo run src/main.c
+
+# Chequeo estricto con detección forzada de fugas de memoria:
+check-leaks:
+	@echo "=== Verificando fugas de memoria con LeakSanitizer ==="
+	ASAN_OPTIONS=detect_leaks=1 tetsuo run src/main.c
+
+# Traducción en pipeline de un binario ya compilado con instrumentación:
+test-translate: $(TARGET)
+	@echo "=== Traduciendo salidas de sanitizers en tubería ==="
+	./$(TARGET) 2>&1 | tetsuo translate
+
+# Generar reporte Markdown para la entrega:
+reporte-tetsuo:
+	tetsuo report src/main.c -o entrega_sanitizers.md
+
+clean:
+	rm -rf bin entrega_sanitizers.md
+
+.PHONY: all sanitize check-leaks test-translate reporte-tetsuo clean
+```
+
+---
+
+(manual-tetsuo-matriz-errores)=
+## 8. Matriz de Diagnósticos Comunes y Guía de Resolución
+
+| Sanitizer | Diagnóstico de Tetsuo | Mensaje Crudo Típico de Clang/GCC | Causa Raíz en Código C | Acción Correctiva Prescriptiva |
+| :--- | :--- | :--- | :--- | :--- |
+| **ASan** | Desbordamiento en Heap | `heap-buffer-overflow` | Acceso fuera del tamaño multiplicado en `malloc`. | Multiplicar siempre por `sizeof(*ptr)` y revisar lazo `i < N`. |
+| **ASan** | Desbordamiento en Stack | `stack-buffer-overflow` | Escribir en `array[N]` en arreglo local de tamaño $N$. | Ajustar condición de parada a `i < N` en lugar de `i <= N`. |
+| **ASan** | Uso tras Liberación | `heap-use-after-free` | Lectura o escritura en puntero ya liberado con `free`. | Asignar `ptr = NULL;` inmediatamente tras liberar. |
+| **ASan** | Doble Liberación | `attempting double-free` | Dos invocaciones de `free()` sobre la misma dirección. | Asegurar que cada bloque tenga un único responsable de liberación. |
+| **ASan** | Liberación Inválida | `bad-free` | Llamar a `free()` sobre una variable de pila o puntero corrido. | Liberar únicamente el puntero original que devolvió `malloc`. |
+| **LSan** | Fuga de Memoria | `detected memory leaks` | El programa finalizó sin liberar bloques con `free`. | Recorrer estructuras dinámicas (listas/árboles) liberando cada nodo. |
+| **UBSan** | Desborde Entero con Signo | `signed integer overflow` | Operación que supera `INT_MAX` o inferior a `INT_MIN`. | Validar límites antes de operar o promover a `long long`. |
+| **UBSan** | División por Cero | `division by zero` | Divisor entero o módulo con valor 0. | Validar `if (denominador != 0)` previo a la operación. |
+| **UBSan** | Desplazamiento Inválido | `shift exponent out of range` | Desplazar $\ge 32$ bits en un entero de 32 bits o valor negativo. | Acotar el desplazamiento a valores válidos `0 <= shift < ancho`. |
+| **UBSan** | Índice Fuera de Límites | `index out of bounds` | Acceso indexado fuera del tamaño de un arreglo estático. | Chequear índices antes de consultar arreglos multidimensionales. |
+
+---
+
+(manual-tetsuo-ejercicios)=
+## 9. Ejercicios Prácticos y Desafíos
+
+Practicá el diagnóstico de errores de memoria con **`tetsuo`** resolviendo los siguientes desafíos:
+
+::::{exercise} Desafío 1: Detección de Use-After-Free en Listas Enlazadas
+:label: tetsuo-desafio-1
+Creá una función que libere un nodo de una lista pero luego intente avanzar usando `nodo->siguiente`.
+Ejecutá el análisis con `tetsuo run`.
+
+**Instrucción de ejecución:**
+```bash
+tetsuo run src/borrar_nodo.c
+```
+::::
+
+::::{solution} tetsuo-desafio-1
+```bash
+tetsuo run src/borrar_nodo.c
+# Tetsuo detectará 'heap-use-after-free' en la línea donde se desreferenció 'nodo->siguiente'.
+# Corrección: almacenar 'nodo->siguiente' en una variable auxiliar antes de invocar 'free(nodo)'.
+```
+::::
+
+::::{exercise} Desafío 2: Desbordamiento de Arreglo en la Pila
+:label: tetsuo-desafio-2
+Verificá un algoritmo de ordenamiento que accidentalmente compara `arr[i]` con `arr[i+1]` cuando `i` alcanza el último elemento.
+
+**Instrucción de ejecución:**
+```bash
+tetsuo run src/ordenamiento.c
+```
+::::
+
+::::{solution} tetsuo-desafio-2
+```bash
+tetsuo run src/ordenamiento.c
+# Tetsuo identificará 'stack-buffer-overflow' indicando que se intentó una lectura fuera del límite
+# del array local.
+# Corrección: limitar el lazo externo a 'i < N - 1'.
+```
+::::
+
+::::{exercise} Desafío 3: Traducción en Tubería con Datos por Stdin
+:label: tetsuo-desafio-3
+Compilá manualmente con sanitizers y pasá la salida a `tetsuo translate` alimentando datos de prueba por teclado.
+
+**Instrucción de ejecución:**
+```bash
+gcc -fsanitize=address,undefined -g3 src/calculadora.c -o bin/calc
+./bin/calc 2>&1 | tetsuo translate
+```
+::::
+
+::::{solution} tetsuo-desafio-3
+```bash
+gcc -fsanitize=address,undefined -g3 src/calculadora.c -o bin/calc
+./bin/calc 2>&1 | tetsuo translate
+# Tetsuo leerá la salida desde la tubería estándar, extraerá los diagnósticos de ASan y presentará
+# los paneles traducidos en español rioplatense.
+```
+::::
 
 ---
 
 (manual-tetsuo-arquitectura)=
-## 7. Arquitectura Interna y Mecanismo Técnico
+## 10. Arquitectura Interna y Conexión con el Ecosistema
 
-La herramienta **`tetsuo`** implementa un motor de alta precisión basado en:
+`tetsuo` opera como un puente pedagógico sobre la infraestructura de compilación del ecosistema:
 
-- **Tecnología Núcleo:** `LLVM AddressSanitizer / UndefinedBehaviorSanitizer
-  Parser + Shadow Memory Mapper + Spanish Pedagogical Translator`.
-- **Aislamiento y Determinismo:** Diseñada para operar sin efectos colaterales
-  en entornos de integración continua (CI), terminales de estudiantes y
-  servidores docentes headless.
-- **Manejo de Errores Pedagógico:** Todo fallo de sintaxis, memoria o lógica se
-  traduce en una acción prescriptiva concreta con su respectiva justificación
-  técnica.
+- **Compilador e Instrumentación**: Invoca de forma transparente al compilador oficial `daedalus` (o `gcc`)
+  inyectando las banderas `-fsanitize=address,undefined -g -O0`.
+- **Aislamiento en Sandbox**: Si `nostromo` está disponible, ejecuta el binario bajo un entorno protegido con
+  un tiempo límite de 5 segundos para evitar cuelgues por bucles infinitos.
+- **Motor de Parseo de Sanitizers (`sanitizer_parser.py`)**: Analiza la salida de error estándar buscando las
+  marcas distintivas de ASan (`==ERROR: AddressSanitizer:`), LSan (`==ERROR: LeakSanitizer:`) y UBSan (`runtime error:`).
+- **Mapeo Taxonómico y Traducción**: Asocia cada firma de error con el catálogo de fallas pedagógicas de cátedra,
+  extrayendo la función culpable y el contexto en el código fuente.
 
----
-
-(manual-tetsuo-ecosistema)=
-## 8. Integración y Conexión con el Ecosistema
-
-::::{note}
-
-Ninguna herramienta opera de forma aislada. **`tetsuo`** forma parte del
-pipeline integral de evaluación, verificación y enseñanza de la cátedra.
-
-::::
-<!-- {note} -->
-
-### Diagrama de Flujo e Interoperabilidad
+### Diagrama de Interacción en el Ecosistema
 
 ::::{mermaid}
-
 graph TD
-    DAE[Daedalus: Compilador con Sanitizers] --> BIN[Binario + libasan/libubsan]
-    BIN -->|Ejecución con Fuga o UB| ASAN[AddressSanitizer Engine]
-    ASAN -->|Reporte Críptico en Inglés| TET[Tetsuo: Traductor Pedagógico]
-    TET -->|Mapa de Shadow Memory| TERM[Terminal Estudiante (Español)]
-    TET -->|Sección de Sanitizers| DRD[Dredd: Informe alumno_rN.md]
-
+    SRC[Código Fuente C del Alumno] -->|tetsuo run| DAE[Daedalus / GCC: Compilación con Sanitizers]
+    DAE -->|Binario con libasan + libubsan| NOS[Nostromo: Sandbox Aislado con Timeout]
+    NOS -->|Crash o Violación de Memoria| RAW[Salida Cruda en Inglés de ASan/UBSan]
+    RAW -->|Tubería / Parser Regex| PARS[tetsuo: Parser de Sanitizers]
+    PARS -->|Diagnóstico en Español Rioplatense| TERM[Terminal del Alumno: Paneles Rich]
+    PARS -->|Contrato JSON v1.0.0| RIP[Ripley Orquestador]
+    PARS -->|dredd-section| DRD[Dredd: Reporte Docente]
 ::::
-<!-- {mermaid} -->
-
-### Matriz de Intercambio de Datos
-
-| Canal | Herramientas Conectadas | Tipo de Datos Transferidos |
-| :--- | :--- | :--- |
-| **Entradas (Inputs)** | - `Salidas de error de ASan/UBSan` | Código fuente, AST, binarios, testcases, contratos |
-| **Salidas (Outputs)** | - `hal (correlación de fallas)`
-- `dredd (informe en alumno_rN.md)` | Informes Markdown, diagnósticos Rich,
-  JSON, actas |
-| **Sincronización** | `daedalus`, `hal`, `nostromo`, `dredd` | Validación cruzada, flags compartidos y autofix |
-
-### Pipeline de Integración Recomendado
-
-Podés encadenar `tetsuo` con otras herramientas del ecosistema en una única
-línea de comando:
-
-````{code-block} bash
-# Pipeline de integración típico
-daedalus compile src/*.c -fsanitize=address,undefined -o bin/app && tetsuo run -- ./bin/app
-
-````
-<!-- {code-block} bash -->
 
 ---
 
 (manual-tetsuo-seccion-plugins)=
-## 9. Extensión, Desarrollo de Plugins y API Python
+## 11. Extensión y Desarrollo de Plugins
 
-Para crear tus propias reglas, conectores de evaluación o integrar `tetsuo`
-programáticamente en pipelines de CI/CD:
+`tetsuo` está registrado en el catálogo oficial de plugins de Ripley bajo la clave `sanitizer_translator`.
+Emite secciones conforme a la especificación estándar de Dredd:
+```markdown
+<!-- dredd-section: tetsuo, tool=tetsuo, version=1.0.0, status=ok -->
+```
 
-- 👉 **Consultá la guía completa:** [Guía de Extensión y Creación de
-  Plugins](plugins.md)
+Para incorporar nuevas reglas taxonómicas o conectar la herramienta a sistemas externos de corrección, consultá
+la [Guía de Extensión y Creación de Plugins](plugins.md).
