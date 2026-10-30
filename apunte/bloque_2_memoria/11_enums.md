@@ -475,3 +475,23 @@ usar `typedef` con el sufijo `_e` y validar rangos defensivamente en sentencias
 
 - {cite:t}`kernighan_c_2014`. Capítulo 6: Structures (sección `fields`).
 - {cite:t}`king_c_2008`. Capítulo 16: Structures, Unions, and Enumerations.
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Enumeraciones (enum)](https://ingcom-unrn-p1.github.io/enunciados/tema-enumeraciones)**: 50 ejercicios en el banco de enunciados.
+  - [Mezcla de colores](https://ingcom-unrn-p1.github.io/enunciados/ej-20-10-mezcla-de-colores) · B1 · ~10 min
+  - [Nombre del día](https://ingcom-unrn-p1.github.io/enunciados/ej-20-3-nombre-del-dia) · B1 · ~10 min
+  - [Validación de columnas](https://ingcom-unrn-p1.github.io/enunciados/ej-20-47-validacion-de-columnas) · B1 · ~10 min
+  - [Día siguiente](https://ingcom-unrn-p1.github.io/enunciados/ej-20-1-dia-siguiente) · B2 · ~15 min
+  - [Configurar dispositivo](https://ingcom-unrn-p1.github.io/enunciados/ej-20-11-configurar-dispositivo) · B2 · ~15 min
+- **[Máquinas de Estado y Emulación](https://ingcom-unrn-p1.github.io/enunciados/tema-emulacion-maquinas-estado)**: 20 ejercicios en el banco de enunciados.
+  - [Autómata Finito de Paridad de Ceros y Unos](https://ingcom-unrn-p1.github.io/enunciados/fsm-estados-01) · B1 · ~10 min
+  - [Parser de Números Enteros con Signo mediante FSM](https://ingcom-unrn-p1.github.io/enunciados/fsm-estados-02) · B1 · ~10 min
+  - [Reconocedor de Literales en Punto Flotante con FSM](https://ingcom-unrn-p1.github.io/enunciados/fsm-estados-03) · B1 · ~10 min
+  - [Validador de Identificadores de Variables en C con FSM](https://ingcom-unrn-p1.github.io/enunciados/fsm-estados-04) · B1 · ~10 min
+  - [FSM de Extracción de Comentarios de Código Fuente](https://ingcom-unrn-p1.github.io/enunciados/fsm-estados-05) · B1 · ~10 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

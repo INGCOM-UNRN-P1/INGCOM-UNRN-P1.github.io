@@ -698,3 +698,17 @@ En este apunte se han presentado los conceptos fundamentales del tema.
   punteros a funciones).
 - **{cite:t}`kernighan_c_2014`**. Capítulo 5: Pointers and Arrays (sección sobre
   punteros a funciones y qsort).
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Punteros Avanzados y Punteros a Función](https://ingcom-unrn-p1.github.io/enunciados/tema-punteros-avanzados)**: 5 ejercicios en el banco de enunciados.
+  - [Typedef para un Puntero a Función](https://ingcom-unrn-p1.github.io/enunciados/ej-26-3-typedef-para-un-puntero-a-func) · B1 · ~10 min
+  - [Asignación de Memoria en una Función](https://ingcom-unrn-p1.github.io/enunciados/ej-26-1-asignacion-de-memoria-en-una-f) · B2 · ~15 min
+  - [Devolución de un Arreglo de Cadenas (Tokenizer)](https://ingcom-unrn-p1.github.io/enunciados/ej-26-2-devolucion-de-un-arreglo-de-ca) · B2 · ~15 min
+  - [Función de Orden Superior (Calculadora)](https://ingcom-unrn-p1.github.io/enunciados/ej-26-4-funcion-de-orden-superior-calc) · B2 · ~15 min
+  - [Tabla de Despacho (Dispatch Table)](https://ingcom-unrn-p1.github.io/enunciados/ej-26-5-tabla-de-despacho-dispatch-tab) · B2 · ~15 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

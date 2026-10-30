@@ -1666,3 +1666,49 @@ especial para texto.
 - **Sommers, J.** [@sommers_jsommers/cbook_2025]. *jsommers/cbook*.
   - Consultá las secciones de introducción a arreglos y manipulación de texto
     para ejemplos prácticos e implementaciones de algoritmos sobre secuencias.
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Procesamiento de Secuencias](https://ingcom-unrn-p1.github.io/enunciados/tema-secuencias)**: 44 ejercicios en el banco de enunciados.
+  - [Círculo](https://ingcom-unrn-p1.github.io/enunciados/ej-1-14-circulo) · B1 · ~10 min
+  - [¡Hola mundo!](https://ingcom-unrn-p1.github.io/enunciados/ej-1-2-hola-mundo) · B1 · ~10 min
+  - [Saludador](https://ingcom-unrn-p1.github.io/enunciados/ej-1-3-saludador) · B1 · ~10 min
+  - [Desglose de Billetes](https://ingcom-unrn-p1.github.io/enunciados/ej-1-30-desglose-de-billetes) · B1 · ~10 min
+  - [Validación de Contraseña Simple](https://ingcom-unrn-p1.github.io/enunciados/ej-1-33-validacion-de-contrasena-simpl) · B1 · ~10 min
+- **[Manipulación de Caracteres](https://ingcom-unrn-p1.github.io/enunciados/tema-caracteres)**: 1 ejercicios en el banco de enunciados.
+  - [Vocales y Consonantes](https://ingcom-unrn-p1.github.io/enunciados/vocales-consonantes) · B2 · ~15 min
+- **[Arreglos Unidimensionales (Vectores)](https://ingcom-unrn-p1.github.io/enunciados/tema-arreglos)**: 32 ejercicios en el banco de enunciados.
+  - [Picos y valles](https://ingcom-unrn-p1.github.io/enunciados/ej-10-30-picos-y-valles) · B1 · ~10 min
+  - [Aplicación de Estadísticas de Arreglos](https://ingcom-unrn-p1.github.io/enunciados/tp2-estadisticas-de-arreglos) · B3 · ~20 min
+  - [Carga y muestra](https://ingcom-unrn-p1.github.io/enunciados/ej-10-1-carga-y-muestra) · B3 · ~25 min
+  - [Inversión](https://ingcom-unrn-p1.github.io/enunciados/ej-10-10-inversion) · B3 · ~25 min
+  - [Copia](https://ingcom-unrn-p1.github.io/enunciados/ej-10-11-copia) · B3 · ~25 min
+- **[Cadenas de Caracteres (Strings)](https://ingcom-unrn-p1.github.io/enunciados/tema-cadenas)**: 37 ejercicios en el banco de enunciados.
+  - [Invertir orden de las palabras](https://ingcom-unrn-p1.github.io/enunciados/ej-11-18-b18-invertir-orden-de-las-pala) · B1 · ~10 min
+  - [Palíndromo](https://ingcom-unrn-p1.github.io/enunciados/ej-11-5-b5-palindromo) · B1 · ~10 min
+  - [Procesador de Texto con Cadenas Seguras](https://ingcom-unrn-p1.github.io/enunciados/tp2-procesador-de-texto) · B3 · ~20 min
+  - [Contar vocales](https://ingcom-unrn-p1.github.io/enunciados/ej-11-1-b1-contar-vocales) · B3 · ~25 min
+  - [Desduplicador](https://ingcom-unrn-p1.github.io/enunciados/ej-11-10-b10-desduplicador) · B3 · ~25 min
+- **[Argumentos de Línea de Comandos](https://ingcom-unrn-p1.github.io/enunciados/tema-argumentos-linea-comandos)**: 20 ejercicios en el banco de enunciados.
+  - [Conteo y Muestra de Argumentos con argc y argv](https://ingcom-unrn-p1.github.io/enunciados/cli-args-01) · B1 · ~10 min
+  - [Parser de Flags Booleanas de Opción Corta y Larga](https://ingcom-unrn-p1.github.io/enunciados/cli-args-02) · B1 · ~10 min
+  - [Extracción de Parámetros Posicionales Obligatorios](https://ingcom-unrn-p1.github.io/enunciados/cli-args-03) · B1 · ~10 min
+  - [Validación de Tipos Numéricos en Argumentos CLI](https://ingcom-unrn-p1.github.io/enunciados/cli-args-04) · B1 · ~10 min
+  - [Parser de Pares Clave-Valor en Opciones de Comando](https://ingcom-unrn-p1.github.io/enunciados/cli-args-05) · B1 · ~10 min
+- **[Tries (Árboles de Prefijos)](https://ingcom-unrn-p1.github.io/enunciados/tema-trie-arboles-prefijo)**: 20 ejercicios en el banco de enunciados.
+  - [Trie de Búsqueda de Prefijos y Palabras](https://ingcom-unrn-p1.github.io/enunciados/trie-pref-01) · B1 · ~10 min
+  - [Inserción de Cadenas Alfanuméricas en Árbol Trie](https://ingcom-unrn-p1.github.io/enunciados/trie-pref-02) · B1 · ~10 min
+  - [Búsqueda Exacta de Palabras en Árbol Trie](https://ingcom-unrn-p1.github.io/enunciados/trie-pref-03) · B1 · ~10 min
+  - [Eliminación de Palabras y Poda de Nodos Huérfanos en Trie](https://ingcom-unrn-p1.github.io/enunciados/trie-pref-04) · B1 · ~10 min
+  - [Autocompletado de Palabras dado un Prefijo Común](https://ingcom-unrn-p1.github.io/enunciados/trie-pref-05) · B1 · ~10 min
+- **[Procesamiento de Señales (DSP)](https://ingcom-unrn-p1.github.io/enunciados/tema-procesamiento-senales-dsp)**: 20 ejercicios en el banco de enunciados.
+  - [Filtro de Media Móvil Moving Average Filter 1D](https://ingcom-unrn-p1.github.io/enunciados/dsp-senal-01) · B1 · ~10 min
+  - [Filtro Pasa-Bajos IIR de Primer Orden](https://ingcom-unrn-p1.github.io/enunciados/dsp-senal-02) · B1 · ~10 min
+  - [Filtro Pasa-Altos IIR de Primer Orden](https://ingcom-unrn-p1.github.io/enunciados/dsp-senal-03) · B1 · ~10 min
+  - [Detección de Cruces por Cero Zero-Crossing Rate en Señales](https://ingcom-unrn-p1.github.io/enunciados/dsp-senal-04) · B1 · ~10 min
+  - [Cálculo de Potencia y Energía de Señal Discreta](https://ingcom-unrn-p1.github.io/enunciados/dsp-senal-05) · B1 · ~10 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

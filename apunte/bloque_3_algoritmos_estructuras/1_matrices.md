@@ -1796,3 +1796,23 @@ los índices para evitar accesos fuera de rango.
 
 - {cite:t}`kernighan_c_2014`. Capítulo 5: Pointers and Arrays.
 - {cite:t}`king_c_2008`. Capítulo 8: Arrays.
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Matrices y Arreglos Multidimensionales](https://ingcom-unrn-p1.github.io/enunciados/tema-matrices)**: 46 ejercicios en el banco de enunciados.
+  - [Matriz de Toeplitz](https://ingcom-unrn-p1.github.io/enunciados/ej-21-41-matriz-de-toeplitz) · B1 · ~10 min
+  - [Matriz de Hankel](https://ingcom-unrn-p1.github.io/enunciados/ej-21-43-matriz-de-hankel) · B1 · ~10 min
+  - [Mostrar matriz](https://ingcom-unrn-p1.github.io/enunciados/ej-21-1-mostrar-matriz) · B3 · ~25 min
+  - [Suma por Filas y Columnas](https://ingcom-unrn-p1.github.io/enunciados/ej-21-10-suma-por-filas-y-columnas) · B3 · ~25 min
+  - [Reflejar matriz](https://ingcom-unrn-p1.github.io/enunciados/ej-21-14-reflejar-matriz) · B3 · ~25 min
+- **[Álgebra Lineal Numérica](https://ingcom-unrn-p1.github.io/enunciados/tema-algebra-lineal-numerica)**: 20 ejercicios en el banco de enunciados.
+  - [Aproximación de Raíz por Método de Newton-Raphson](https://ingcom-unrn-p1.github.io/enunciados/num-linalg-01) · B1 · ~10 min
+  - [Método de Bisección para Búsqueda de Raíces](https://ingcom-unrn-p1.github.io/enunciados/num-linalg-02) · B1 · ~10 min
+  - [Método de la Secante para Ecuaciones no Lineales](https://ingcom-unrn-p1.github.io/enunciados/num-linalg-03) · B1 · ~10 min
+  - [Eliminación Gaussiana Simple para Sistemas de Ecuaciones](https://ingcom-unrn-p1.github.io/enunciados/num-linalg-04) · B1 · ~10 min
+  - [Eliminación Gaussiana con Pivoteo Parcial](https://ingcom-unrn-p1.github.io/enunciados/num-linalg-05) · B1 · ~10 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

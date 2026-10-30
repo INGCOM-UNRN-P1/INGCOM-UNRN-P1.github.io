@@ -1680,3 +1680,17 @@ estructuración del código en C:
 - {cite:t}`kernighan_c_2014`. Capítulo 4: Functions and Program Structure.
 - {cite:t}`king_c_2008`. Capítulo 9: Functions.
 - {cite:t}`mcconnell_code_2004`. Capítulo 7: High-Quality Routines.
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Funciones y Parámetros](https://ingcom-unrn-p1.github.io/enunciados/tema-funciones)**: 19 ejercicios en el banco de enunciados.
+  - [Funciones Matemáticas Básicas](https://ingcom-unrn-p1.github.io/enunciados/ej-5-6-funciones-matematicas-basicas) · B1 · ~10 min
+  - [Doble de un número](https://ingcom-unrn-p1.github.io/enunciados/ej-5-1-doble-de-un-numero) · B2 · ~15 min
+  - [Mayor de dos números](https://ingcom-unrn-p1.github.io/enunciados/ej-5-2-mayor-de-dos-numeros) · B2 · ~15 min
+  - [Paridad de un número](https://ingcom-unrn-p1.github.io/enunciados/ej-5-3-paridad-de-un-numero) · B2 · ~15 min
+  - [Promedio de notas](https://ingcom-unrn-p1.github.io/enunciados/ej-5-4-promedio-de-notas) · B2 · ~15 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

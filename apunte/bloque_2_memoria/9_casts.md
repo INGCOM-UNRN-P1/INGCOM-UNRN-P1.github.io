@@ -401,3 +401,17 @@ En esta unidad cubriste las conversiones de datos en C:
 - ISO/IEC 9899 Language Standard Section 6.3: Conversions.
 - Seacord, R. C. (2013). *Secure Coding in C and C++*. Addison-Wesley
   Professional. Chapter 5: Integer Security.
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Aritmética y Operadores](https://ingcom-unrn-p1.github.io/enunciados/tema-aritmetica)**: 46 ejercicios en el banco de enunciados.
+  - [Números Perfectos](https://ingcom-unrn-p1.github.io/enunciados/ej-3-11-numeros-perfectos) · B1 · ~10 min
+  - [Conjetura de Collatz](https://ingcom-unrn-p1.github.io/enunciados/ej-3-14-conjetura-de-collatz) · B1 · ~10 min
+  - [Raíz Cuadrada Entera (Método Babilónico)](https://ingcom-unrn-p1.github.io/enunciados/ej-3-21-raiz-cuadrada-entera-metodo-ba) · B1 · ~10 min
+  - [División egipcia](https://ingcom-unrn-p1.github.io/enunciados/ej-3-3-division-egipcia) · B1 · ~10 min
+  - [Radical de un Número](https://ingcom-unrn-p1.github.io/enunciados/ej-3-35-radical-de-un-numero) · B1 · ~10 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

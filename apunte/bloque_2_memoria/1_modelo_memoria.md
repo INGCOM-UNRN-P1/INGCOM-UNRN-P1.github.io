@@ -2183,3 +2183,17 @@ temporal.
 
 - {cite:t}`kernighan_c_2014`. Capítulo 5: Pointers and Arrays.
 - {cite:t}`king_c_2008`. Capítulo 17: Advanced Uses of Pointers.
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Modelo de Memoria en C](https://ingcom-unrn-p1.github.io/enunciados/tema-memoria)**: 8 ejercicios en el banco de enunciados.
+  - [Retorno de Estructuras con Memoria Dinámica](https://ingcom-unrn-p1.github.io/enunciados/ej-15-23-b23-retorno-de-estructuras-con) · B1 · ~10 min
+  - [Fragmentación Externa](https://ingcom-unrn-p1.github.io/enunciados/ej-15-14-b14-fragmentacion-externa) · B2 · ~15 min
+  - [Alineación Manual](https://ingcom-unrn-p1.github.io/enunciados/ej-15-18-b18-alineacion-manual) · B2 · ~15 min
+  - [Dirección de Crecimiento del Stack](https://ingcom-unrn-p1.github.io/enunciados/ej-15-2-b2-direccion-de-crecimiento-de) · B2 · ~15 min
+  - [Wrapper de malloc para Debugging](https://ingcom-unrn-p1.github.io/enunciados/ej-15-21-b21-wrapper-de-malloc-para-deb) · B2 · ~15 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

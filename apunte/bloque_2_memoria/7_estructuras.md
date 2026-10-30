@@ -2486,3 +2486,23 @@ optimizan el espacio agrupando datos al nivel de bits individuales.
   - Consultá los capítulos referidos a estructuras y campos de bits para ver
     ejemplos prácticos de cómo empaquetar información y optimizar la utilización
     de la memoria RAM.
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Estructuras de Datos Compuestas (struct)](https://ingcom-unrn-p1.github.io/enunciados/tema-estructuras)**: 6 ejercicios en el banco de enunciados.
+  - [Operaciones Aritméticas](https://ingcom-unrn-p1.github.io/enunciados/ej-18-1-operaciones-aritmeticas) · B3 · ~25 min
+  - [Simplificación](https://ingcom-unrn-p1.github.io/enunciados/ej-18-2-simplificacion) · B3 · ~25 min
+  - [Estructura de división](https://ingcom-unrn-p1.github.io/enunciados/ej-18-3-estructura-de-division) · B3 · ~25 min
+  - [Suma de Tiempos](https://ingcom-unrn-p1.github.io/enunciados/ej-18-4-suma-de-tiempos) · B3 · ~25 min
+  - [Comparación de Tiempos](https://ingcom-unrn-p1.github.io/enunciados/ej-18-5-comparacion-de-tiempos) · B3 · ~25 min
+- **[Geometría Computacional](https://ingcom-unrn-p1.github.io/enunciados/tema-geometria-computacional)**: 20 ejercicios en el banco de enunciados.
+  - [Distancia Euclidiana y Norma de Vectores 2D](https://ingcom-unrn-p1.github.io/enunciados/geom-comp-01) · B1 · ~10 min
+  - [producto_t Escalar y Ángulo entre Dos Vectores](https://ingcom-unrn-p1.github.io/enunciados/geom-comp-02) · B1 · ~10 min
+  - [producto_t Vectorial 2D y Determinación de Orientación](https://ingcom-unrn-p1.github.io/enunciados/geom-comp-03) · B1 · ~10 min
+  - [Punto Medio y Distancia Manhattan entre Puntos](https://ingcom-unrn-p1.github.io/enunciados/geom-comp-04) · B1 · ~10 min
+  - [Intersección de Dos Segmentos de Recta en 2D](https://ingcom-unrn-p1.github.io/enunciados/geom-comp-05) · B1 · ~10 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

@@ -1267,3 +1267,36 @@ en C:
 - King, K. N. (2008). _C Programming: A Modern Approach (2nd ed.)_. W. W. Norton
   & Company. (Libro detallado con abundantes ejercicios).
 - ISO/IEC 9899 Language Standard Section 6.8: Statements and blocks.
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Estructuras Condicionales](https://ingcom-unrn-p1.github.io/enunciados/tema-condicionales)**: 2 ejercicios en el banco de enunciados.
+  - [Conversor de Calificaciones](https://ingcom-unrn-p1.github.io/enunciados/conversor-calificaciones) · B3 · ~25 min
+  - [Par o Impar](https://ingcom-unrn-p1.github.io/enunciados/par-o-impar) · B3 · ~25 min
+- **[Estructuras Repetitivas (Lazos)](https://ingcom-unrn-p1.github.io/enunciados/tema-lazos)**: 5 ejercicios en el banco de enunciados.
+  - [Potenciación Entera y Raíz Cuadrada Entera](https://ingcom-unrn-p1.github.io/enunciados/e4-potencia-y-raiz-entera) · B3 · ~15 min
+  - [Números Pares en Rango](https://ingcom-unrn-p1.github.io/enunciados/pares-en-rango) · B3 · ~25 min
+  - [Secuencia Ascendente](https://ingcom-unrn-p1.github.io/enunciados/secuencia-ascendente) · B3 · ~25 min
+  - [Secuencia de Fibonacci](https://ingcom-unrn-p1.github.io/enunciados/secuencia-fibonacci) · B3 · ~25 min
+  - [Suma de N Números](https://ingcom-unrn-p1.github.io/enunciados/suma-n-numeros) · B3 · ~25 min
+- **[Lazos Anidados](https://ingcom-unrn-p1.github.io/enunciados/tema-lazos-anidados)**: 3 ejercicios en el banco de enunciados.
+  - [Números Perfectos](https://ingcom-unrn-p1.github.io/enunciados/numeros-perfectos) · B3 · ~25 min
+  - [Rombo de Asteriscos](https://ingcom-unrn-p1.github.io/enunciados/rombo-asteriscos) · B3 · ~25 min
+  - [Tabla de Multiplicar Completa](https://ingcom-unrn-p1.github.io/enunciados/tabla-multiplicar) · B3 · ~25 min
+- **[Estructuras de Control](https://ingcom-unrn-p1.github.io/enunciados/tema-estructuras-control)**: 69 ejercicios en el banco de enunciados.
+  - [Condición de aprobación](https://ingcom-unrn-p1.github.io/enunciados/ej-4-1-condicion-de-aprobacion) · B1 · ~10 min
+  - [Cuenta descendente](https://ingcom-unrn-p1.github.io/enunciados/ej-4-2-cuenta-descendente) · B1 · ~10 min
+  - [Múltiplos de 3](https://ingcom-unrn-p1.github.io/enunciados/ej-4-3-multiplos-de-3) · B1 · ~10 min
+  - [Clave de acceso con do-while](https://ingcom-unrn-p1.github.io/enunciados/ej-4-4-clave-de-acceso-con-do-while) · B1 · ~10 min
+  - [Lazo de clave con bandera](https://ingcom-unrn-p1.github.io/enunciados/ej-4-7-lazo-de-clave-con-bandera) · B1 · ~10 min
+- **[Máquinas de Estado y Emulación](https://ingcom-unrn-p1.github.io/enunciados/tema-emulacion-maquinas-estado)**: 20 ejercicios en el banco de enunciados.
+  - [Autómata Finito de Paridad de Ceros y Unos](https://ingcom-unrn-p1.github.io/enunciados/fsm-estados-01) · B1 · ~10 min
+  - [Parser de Números Enteros con Signo mediante FSM](https://ingcom-unrn-p1.github.io/enunciados/fsm-estados-02) · B1 · ~10 min
+  - [Reconocedor de Literales en Punto Flotante con FSM](https://ingcom-unrn-p1.github.io/enunciados/fsm-estados-03) · B1 · ~10 min
+  - [Validador de Identificadores de Variables en C con FSM](https://ingcom-unrn-p1.github.io/enunciados/fsm-estados-04) · B1 · ~10 min
+  - [FSM de Extracción de Comentarios de Código Fuente](https://ingcom-unrn-p1.github.io/enunciados/fsm-estados-05) · B1 · ~10 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

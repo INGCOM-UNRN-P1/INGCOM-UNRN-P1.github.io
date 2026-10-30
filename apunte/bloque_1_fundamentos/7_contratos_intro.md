@@ -308,3 +308,17 @@ aplicación en la verificación de algoritmos:
 - Meyer, B. (1992). *Applying "Design by Contract"*. Computer, 25(10), 40-51.
 - Gries, D. (1981). *The Science of Programming*. Springer-Verlag. (Sobre
   correctitud de programas e invariantes).
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Análisis y Trazado de Código](https://ingcom-unrn-p1.github.io/enunciados/tema-analisis-codigo)**: 6 ejercicios en el banco de enunciados.
+  - [Análisis de promedio](https://ingcom-unrn-p1.github.io/enunciados/ej-31-1-analisis-de-promedio) · B1 · ~10 min
+  - [Análisis de Función de Búsqueda](https://ingcom-unrn-p1.github.io/enunciados/ej-31-2-analisis-de-funcion-de-busqued) · B1 · ~10 min
+  - [Análisis de Función con Múltiples Roles](https://ingcom-unrn-p1.github.io/enunciados/ej-31-3-analisis-de-funcion-con-multip) · B1 · ~10 min
+  - [Fotografía de la Memoria](https://ingcom-unrn-p1.github.io/enunciados/ej-31-4-fotografia-de-la-memoria) · B1 · ~10 min
+  - [Análisis de Memoria con Estructuras](https://ingcom-unrn-p1.github.io/enunciados/ej-31-5-analisis-de-memoria-con-estruc) · B1 · ~10 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

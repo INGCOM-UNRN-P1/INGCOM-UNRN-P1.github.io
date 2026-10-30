@@ -2159,3 +2159,17 @@ terminal a través de argumentos de consola (`argc`, `argv`), códigos de salida
 - **Makefile Tutorial** - https://makefiletutorial.com/
   - Tutorial interactivo progresivo.
   - Ejemplos ejecutables en el navegador.
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Bibliotecas y Modularización](https://ingcom-unrn-p1.github.io/enunciados/tema-librerias)**: 27 ejercicios en el banco de enunciados.
+  - [Librería de Operaciones sobre Matrices 2D](https://ingcom-unrn-p1.github.io/enunciados/ej-7-13-libreria-de-operaciones-sobre) · B1 · ~10 min
+  - [Librería de Verificación de Integridad (Checksum)](https://ingcom-unrn-p1.github.io/enunciados/ej-7-30-libreria-de-verificacion-de-in) · B1 · ~10 min
+  - [Librería de Operaciones Geométricas 2D](https://ingcom-unrn-p1.github.io/enunciados/ej-7-1-libreria-de-operaciones-geomet) · B3 · ~25 min
+  - [Librería de Vectores de Enteros](https://ingcom-unrn-p1.github.io/enunciados/ej-7-11-libreria-de-vectores-de-entero) · B3 · ~25 min
+  - [Librería de Manipulación de Conjuntos sobre Arreglos](https://ingcom-unrn-p1.github.io/enunciados/ej-7-14-libreria-de-manipulacion-de-co) · B3 · ~25 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

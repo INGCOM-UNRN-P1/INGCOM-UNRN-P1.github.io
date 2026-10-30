@@ -1152,3 +1152,22 @@ consultá {ref}`capitulo-control-flujo`.
 - ISO/IEC 9899 standard drafts (C99, C11, C18, C2y).
 - GCC, GNU Compiler Collection - Command Options
   (https://gcc.gnu.org/onlinedocs/).
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Sintaxis Básica de C](https://ingcom-unrn-p1.github.io/enunciados/tema-sintaxis)**: 60 ejercicios en el banco de enunciados.
+  - [Precedencia y Asociatividad de Operadores Aritméticos](https://ingcom-unrn-p1.github.io/enunciados/b1-rec-concepto-c-01) · B1 · ~10 min
+  - [Conversión Explícita de Tipos con Type Casting](https://ingcom-unrn-p1.github.io/enunciados/b1-rec-concepto-c-02) · B1 · ~10 min
+  - [Tipos de Datos Enteros de Ancho Fijo en stdint](https://ingcom-unrn-p1.github.io/enunciados/b1-rec-concepto-c-03) · B1 · ~10 min
+  - [Rango de Representación de Enteros con Signo en limits](https://ingcom-unrn-p1.github.io/enunciados/b1-rec-concepto-c-04) · B1 · ~10 min
+  - [Modificador Const en Punteros y Valores Inmutables](https://ingcom-unrn-p1.github.io/enunciados/b1-rec-concepto-c-05) · B1 · ~10 min
+- **[Tipos de Datos Primitivos](https://ingcom-unrn-p1.github.io/enunciados/tema-tipos-datos)**: 1 ejercicios en el banco de enunciados.
+  - [Días de la semana](https://ingcom-unrn-p1.github.io/enunciados/ej-19-1-dias-de-la-semana) · B1 · ~10 min
+- **[Entrada y Salida Formateada (I/O)](https://ingcom-unrn-p1.github.io/enunciados/tema-io-formato)**: 2 ejercicios en el banco de enunciados.
+  - [Mostrando valores](https://ingcom-unrn-p1.github.io/enunciados/ej-2-1-mostrando-valores) · B1 · ~10 min
+  - [Especificadores de Formato de printf](https://ingcom-unrn-p1.github.io/enunciados/especificadores-formato-printf) · B1 · ~10 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

@@ -279,3 +279,17 @@ aisladas y automatizadas.
 - **Sommers, J.** [@sommers_jsommers/cbook_2025]. *jsommers/cbook*.
   - Consultá los capítulos de testing para ejemplos reales de frameworks mínimos
     a medida implementados en C.
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Testing Unitario y Verificación](https://ingcom-unrn-p1.github.io/enunciados/tema-testing)**: 40 ejercicios en el banco de enunciados.
+  - [Anatomía de una aserción](https://ingcom-unrn-p1.github.io/enunciados/ej-4-1-anatomia-de-una-asercion) · B1 · ~10 min
+  - [Estructura de Runner de Tests sin bibliotecas](https://ingcom-unrn-p1.github.io/enunciados/ej-4-10-estructura-de-runner-de-tests) · B1 · ~10 min
+  - [Sombreado de Variables (Shadowing)](https://ingcom-unrn-p1.github.io/enunciados/ej-4-12-sombreado-de-variables-shadowi) · B1 · ~10 min
+  - [Conversor de Temperaturas desacoplado de estado](https://ingcom-unrn-p1.github.io/enunciados/ej-4-18-conversor-de-temperaturas-desa) · B1 · ~10 min
+  - [Simulación de cronómetro sin estado global](https://ingcom-unrn-p1.github.io/enunciados/ej-4-19-simulacion-de-cronometro-sin-e) · B1 · ~10 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

@@ -2018,3 +2018,17 @@ La programación de sockets permite crear aplicaciones de red en C:
 La programación de sockets es la base de todas las aplicaciones de red modernas.
 Este apunte cubre los fundamentos, pero dominar redes requiere entender también
 protocolos, concurrencia y rendimiento a nivel de sistema.
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Redes y Sockets](https://ingcom-unrn-p1.github.io/enunciados/tema-redes-sockets)**: 20 ejercicios en el banco de enunciados.
+  - [Conversión de Orden de Bytes de Red Endianness htons y ntohs](https://ingcom-unrn-p1.github.io/enunciados/net-sock-01) · B1 · ~10 min
+  - [Conversión de Direcciones IP Texto a Binario inet_pton](https://ingcom-unrn-p1.github.io/enunciados/net-sock-02) · B1 · ~10 min
+  - [Creación y Configuración de Socket de Flujo TCP](https://ingcom-unrn-p1.github.io/enunciados/net-sock-03) · B1 · ~10 min
+  - [Servidor Echo TCP: Bucle de Aceptación y Envío de Respuestas](https://ingcom-unrn-p1.github.io/enunciados/net-sock-04) · B1 · ~10 min
+  - [Cliente Echo TCP: Conexión y Transmisión de Mensajes](https://ingcom-unrn-p1.github.io/enunciados/net-sock-05) · B1 · ~10 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

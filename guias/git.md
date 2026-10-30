@@ -1290,3 +1290,16 @@ a1b2c3d (HEAD -> main) docs: completar guía de Git para principiantes
 
 _"El control de versiones no es solo sobre código, es sobre la evolución de las
 ideas."_
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Entorno de Trabajo y Git](https://ingcom-unrn-p1.github.io/enunciados/tema-entorno-y-git)**: 4 ejercicios en el banco de enunciados.
+  - [Ficha del estudiante_t y Formulario GitHub/Email](https://ingcom-unrn-p1.github.io/enunciados/tp0-ficha-del-estudiante) · B1 · ~5 min
+  - [Diagnóstico y Verificación del Entorno Portable (diagnose-env.sh)](https://ingcom-unrn-p1.github.io/enunciados/tp0-entorno) · B1 · ~20 min
+  - [Carga de Código Fuente de Práctica 1 (Introducción)](https://ingcom-unrn-p1.github.io/enunciados/tp0-carga-entrega-1) · B2 · ~25 min
+  - [Carga de Código Fuente de Práctica 2 (Estructuras de Control)](https://ingcom-unrn-p1.github.io/enunciados/tp0-carga-entrega-2) · B2 · ~25 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

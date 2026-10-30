@@ -2904,3 +2904,29 @@ Para continuar con estructuras lineales de acceso restringido, consultá
   Addison-Wesley.
   - Consultá los capítulos iniciales para comprender el diseño de APIs
     abstractas basadas en punteros opacos de forma profesional.
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Tipos Abstractos de Datos (TAD)](https://ingcom-unrn-p1.github.io/enunciados/tema-tad)**: 6 ejercicios en el banco de enunciados.
+  - [Evaluador de Expresiones en Notación Polaca Inversa (RPN)](https://ingcom-unrn-p1.github.io/enunciados/parser-evaluador-rpn) · B1 · ~10 min
+  - [Ver Primero y Último](https://ingcom-unrn-p1.github.io/enunciados/ej-22-3-ver-primero-y-ultimo) · B2 · ~15 min
+  - [Obtener Elemento en Posición](https://ingcom-unrn-p1.github.io/enunciados/ej-22-6-obtener-elemento-en-posicion) · B2 · ~15 min
+  - [Contar Ocurrencias](https://ingcom-unrn-p1.github.io/enunciados/ej-22-7-contar-ocurrencias) · B2 · ~15 min
+  - [Insertar en Posición](https://ingcom-unrn-p1.github.io/enunciados/ej-22-8-insertar-en-posicion) · B2 · ~15 min
+- **[Conjuntos Disjuntos (Union-Find)](https://ingcom-unrn-p1.github.io/enunciados/tema-conjuntos-disjuntos-union-find)**: 20 ejercicios en el banco de enunciados.
+  - [Disjoint Set Union DSU con Compresión de Caminos y Rango](https://ingcom-unrn-p1.github.io/enunciados/dsu-union-01) · B1 · ~10 min
+  - [Inicialización de Conjuntos Disjuntos de N Elementos](https://ingcom-unrn-p1.github.io/enunciados/dsu-union-02) · B1 · ~10 min
+  - [Operación Find con Compresión de Caminos Recursiva](https://ingcom-unrn-p1.github.io/enunciados/dsu-union-03) · B1 · ~10 min
+  - [Operación Find Iterativa con Dos Pasadas](https://ingcom-unrn-p1.github.io/enunciados/dsu-union-04) · B1 · ~10 min
+  - [Operación Union por Rango para Minimizar Altura](https://ingcom-unrn-p1.github.io/enunciados/dsu-union-05) · B1 · ~10 min
+- **[Grafos y Redes](https://ingcom-unrn-p1.github.io/enunciados/tema-grafos-y-redes)**: 20 ejercicios en el banco de enunciados.
+  - [Representación de Grafo por Matriz de Adyacencia](https://ingcom-unrn-p1.github.io/enunciados/grafo-red-01) · B1 · ~10 min
+  - [Representación de Grafo por Listas de Adyacencia](https://ingcom-unrn-p1.github.io/enunciados/grafo-red-02) · B1 · ~10 min
+  - [Conversión entre Matriz y Lista de Adyacencia](https://ingcom-unrn-p1.github.io/enunciados/grafo-red-03) · B1 · ~10 min
+  - [Cálculo de Grado de Entrada y Salida en Nodos Dirigidos](https://ingcom-unrn-p1.github.io/enunciados/grafo-red-04) · B1 · ~10 min
+  - [Recorrido en Profundidad DFS Recursivo en Grafos](https://ingcom-unrn-p1.github.io/enunciados/grafo-red-05) · B1 · ~10 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin

@@ -2147,3 +2147,23 @@ En este apunte se han presentado los conceptos fundamentales del tema.
   - Estudiá el **Nivel 2 (Refine)**, sección de entrada/salida de la biblioteca
     estándar, donde se analiza la interacción de streams con el sistema
     operativo y la portabilidad del código.
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Manejo de Archivos de Texto](https://ingcom-unrn-p1.github.io/enunciados/tema-archivos)**: 18 ejercicios en el banco de enunciados.
+  - [Escribir un diario personal](https://ingcom-unrn-p1.github.io/enunciados/ej-13-2-b1-escribir-un-diario-personal) · B1 · ~10 min
+  - [Contador de líneas](https://ingcom-unrn-p1.github.io/enunciados/ej-13-3-b2-contador-de-lineas) · B1 · ~10 min
+  - [Copiar un archivo de texto](https://ingcom-unrn-p1.github.io/enunciados/ej-13-4-b3-copiar-un-archivo-de-texto) · B1 · ~10 min
+  - [Registrar eventos en un log](https://ingcom-unrn-p1.github.io/enunciados/ej-13-5-b4-registrar-eventos-en-un-log) · B1 · ~10 min
+  - [Procesar un archivo CSV de ventas](https://ingcom-unrn-p1.github.io/enunciados/ej-13-6-b5-procesar-un-archivo-csv-de) · B1 · ~10 min
+- **[Serialización en Texto (JSON y CSV)](https://ingcom-unrn-p1.github.io/enunciados/tema-serializacion-texto-json-csv)**: 20 ejercicios en el banco de enunciados.
+  - [Parser de Líneas CSV con Campos Delimitados por Comas](https://ingcom-unrn-p1.github.io/enunciados/text-serde-01) · B1 · ~10 min
+  - [Parser de CSV con Soporte para Campos entre Comillas y Comas Internas](https://ingcom-unrn-p1.github.io/enunciados/text-serde-02) · B1 · ~10 min
+  - [Generador de CSV a partir de Arreglo de Estructuras en Memoria](https://ingcom-unrn-p1.github.io/enunciados/text-serde-03) · B1 · ~10 min
+  - [Parser de Archivos de Configuración INI con Secciones](https://ingcom-unrn-p1.github.io/enunciados/text-serde-04) · B1 · ~10 min
+  - [Generador de Formato INI con Serialización Clave-Valor](https://ingcom-unrn-p1.github.io/enunciados/text-serde-05) · B1 · ~10 min
+
+Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
+ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::
+% deckard export apunte: fin
