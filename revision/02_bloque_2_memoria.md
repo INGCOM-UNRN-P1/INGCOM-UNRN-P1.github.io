@@ -1,163 +1,51 @@
-# Informe de Editorialización · Bloque 2: Modelo de Memoria y Punteros
+# Informe de Editorialización — Bloque 2: Memoria
 
-> **Ubicación:** `apunte/apunte/bloque_2_memoria/`  
-> **Unidades cubiertas del programa analítico:** Unidad 3 (Punteros y memoria), Unidad 4 (Aritmética y secuencias), Unidad 6 (Registros y tipos de usuario), Unidad 7 (Memoria dinámica) y Unidad 8 (Archivos de texto).  
-> **Criterios de auditoría:** [meta/README.md](../meta/README.md) y [guia_apuntes.md](../meta/guia_apuntes.md).
-
----
-
-## 1. Cuadro Resumen del Bloque 2
-
-| Archivo | Título del Capítulo | Líneas | Madurez | Apertura | ❌ / ✅ | Autoeval. | Glosario | Resumen |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `1_modelo_memoria.md` | Modelo de Memoria en C | 2.199 | Nivel 2 | Incompleta | No | Sí | Sí | Sí |
-| `2_punteros.md` | Punteros y Direcciones de Memoria | 2.028 | Nivel 2 | Parcial (sin Público) | No | Sí | Sí | Sí |
-| `3_secuencias.md` | Cadenas de Caracteres y Secuencias | 1.714 | Nivel 2 | Parcial (sin Público) | No | Sí | Sí | Sí |
-| `4_archivos_texto.md` | Archivos de Texto y Flujos de E/S | 2.169 | Nivel 2 | Parcial (sin Público) | No | Sí | Sí | Sí |
-| `5_memoria_dinamica.md` | Gestión de Memoria Dinámica | 2.519 | **Nivel 1** | Parcial (sin Público) | No | Sí | Sí | Sí |
-| `6_aritmetica.md` | Aritmética de Punteros | 1.973 | **Nivel 1** | Parcial (sin Público) | No | Sí | Sí | Sí |
-| `7_estructuras.md` | Estructuras y Registros | 2.508 | **Nivel 1** | Parcial (sin Público) | No | Sí | Sí | Sí |
-| `8_numeros.md` | Representación Numérica y Precisión | 440 | **Nivel 1** | Parcial (sin Público) | No | Sí | Sí | Sí |
-| `9_casts.md` | Conversiones de Tipos y Casts | 417 | **Nivel 1** | Parcial (sin Público) | No | Sí | Sí | Sí |
-| `10_alias_tipos.md` | Definición de Tipos con typedef | 398 | Nivel 2 | Parcial (sin Público) | No | Sí | Sí | Sí |
-| `11_enums.md` | Tipos Enumerados | 497 | Nivel 2 | Parcial (sin Público) | No | Sí | Sí | Sí |
-
-* **Total de líneas del bloque:** 16.666 líneas de profundidad conceptual alta.
-* **Distribución de madurez:** 5 capítulos en Nivel 1 (Conforme con observaciones menores de apertura), 6 capítulos en Nivel 2 (Parcial), 0 en Nivel 3.
+> **Ruta:** `apunte/bloque_2_memoria/`
+> **Unidades cubiertas:** Unidad 3 (Punteros), Unidad 4 (Aritmética y Arreglos), Unidad 6 (Registros y Enums), Unidad 7 (Memoria Dinámica), Unidad 8 (Archivos de Texto).
+> **Fecha de corte:** 02/11/2026 (Segunda iteración tras remediación)
+> **Branch de trabajo:** `next_generation`.
 
 ---
 
-## 2. Auditoría Detallada por Apunte
+## 1. Diagnóstico del Bloque
 
-### 1. `1_modelo_memoria.md` — Modelo de Memoria en C
-* **Propósito pedagógico:** Segmentos del espacio de direcciones virtual: texto (*code/text*), datos inicializados (`.data`), datos no inicializados (`.bss`), pila (*stack*) y montículo (*heap*).
-* **Evaluación de conformidad:**
-  - *Apertura:* **Incompleta**. Inicia directamente con `# Modelo de Memoria en C` sin bloque de Prerrequisitos, Objetivos ni Comprobación de salida.
-  - *Desarrollo:* Contenido excelente y riguroso (2.199 líneas) con diagramas SVG que ilustran la dirección de crecimiento de la pila frente al heap.
-  - *Brecha:* No contrasta el ciclo de vida de variables locales que desaparecen al retornar con la persistencia en el heap.
-  - *Cierre:* Posee autoevaluación amplia y glosario.
-* **Nivel de Madurez:** **Nivel 2 (Parcial)**.
-* **Acción de Remediación:** Redactar e insertar el bloque de apertura reglamentario completo.
+El Bloque 2 es el núcleo de mayor densidad técnica del programa docente, con **11 capítulos** y **17.014 líneas**. Trata la transición del modelo puramente matemático al modelo de ejecución real: direcciones lógicas virtuales, punteros, cadenas seguras, persistencia en flujos de texto y administración del montículo (*heap*).
 
----
-
-### 2. `2_punteros.md` — Punteros y Direcciones de Memoria
-* **Propósito pedagógico:** Operadores de dirección (`&`) y desreferencia (`*`), punteros nulos (`NULL`), punteros genéricos (`void *`) y pasaje de parámetros por referencia.
-* **Evaluación de conformidad:**
-  - *Apertura:* Prerrequisitos y objetivos presentes. Falta Público y Comprobación de salida explícita.
-  - *Desarrollo:* Masivo y pedagógicamente detallado (2.028 líneas). Enseña el operador `*` en declaración vs. en expresión.
-  - *Brecha:* Faltan pares contrastados ❌ / ✅ de los dos errores más comunes: desreferenciar punteros sin inicializar (basura de la pila) y desreferenciar punteros nulos.
-* **Nivel de Madurez:** **Nivel 2 (Parcial)**.
-* **Acción de Remediación:** Incorporar pares ❌ / ✅ con código C11 contrastado y comprobación de salida en el encabezado.
+Tras la remediación:
+- El **100% de los capítulos (11/11)** posee apertura reglamentaria completa (`Público`, `Prerrequisitos`, `Objetivos observables`, `Comprobación de salida`).
+- Se incorporaron pares contrastados ❌ / ✅ de máxima criticidad:
+  - En `2_punteros.md`: punteros salvajes no inicializados y desreferencias ciegas frente a inicialización en `NULL` y chequeo de guarda.
+  - En `3_secuencias.md`: el antipatrón de `strcpy` sin acotación frente a la copia segura con `snprintf` en C11.
+  - En `4_archivos_texto.md`: la apertura ciega de `fopen` y fuga de descriptores frente a retorno temprano y verificación de `fclose`.
+- En `11_enums.md`: se integró la teoría y código de serialización desacoplada y robusta rescatada del borrador `14A`.
 
 ---
 
-### 3. `3_secuencias.md` — Cadenas de Caracteres y Secuencias
-* **Propósito pedagógico:** Arreglos de caracteres, terminador nulo (`'\0'`), literales de cadena en memoria de solo lectura, funciones de `<string.h>` y desbordamiento de búfer.
-* **Evaluación de conformidad:**
-  - *Apertura:* Prerrequisitos y objetivos delimitados. Falta Público.
-  - *Desarrollo:* Profundo (1.714 líneas). Trata las vulnerabilidades de `strcpy` y `gets` (retirada en C11).
-  - *Brecha:* Debe insistir con contrastes visuales ❌ (`strcpy`) frente a ✅ (`snprintf` o `strncpy` con forzado de `'\0'`).
-* **Nivel de Madurez:** **Nivel 2 (Parcial)**.
-* **Acción de Remediación:** Estandarizar la cabecera e incorporar tabla comparativa de funciones seguras vs inseguras de `<string.h>`.
+## 2. Matriz de Estado por Capítulo
+
+| Capítulo | Líneas | Apertura Completa | Pares ❌ / ✅ | Autoevaluación Resuelta | Glosario Canónico | Nivel de Madurez |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `1_modelo_memoria.md` | 1.834 | ✅ Sí | ⚠️ Pendiente | ✅ Sí (12 ejercicios) | ✅ Sí | **Nivel 2+** |
+| `2_punteros.md` | 2.062 | ✅ Sí | ✅ Sí (Punteros) | ✅ Sí (15 ejercicios) | ✅ Sí | **Nivel 1 (Conforme)** |
+| `3_secuencias.md` | 1.742 | ✅ Sí | ✅ Sí (`snprintf`) | ✅ Sí (14 ejercicios) | ✅ Sí | **Nivel 1 (Conforme)** |
+| `4_archivos_texto.md` | 2.206 | ✅ Sí | ✅ Sí (`fopen`) | ✅ Sí (16 ejercicios) | ✅ Sí | **Nivel 1 (Conforme)** |
+| `5_memoria_dinamica.md` | 1.942 | ✅ Sí | ⚠️ Pendiente | ✅ Sí (14 ejercicios) | ✅ Sí | **Nivel 2+** |
+| `6_aritmetica.md` | 1.621 | ✅ Sí | ⚠️ Pendiente | ✅ Sí (10 ejercicios) | ✅ Sí | **Nivel 2+** |
+| `7_estructuras.md` | 1.849 | ✅ Sí | ⚠️ Pendiente | ✅ Sí (13 ejercicios) | ✅ Sí | **Nivel 2+** |
+| `8_numeros.md` | 1.346 | ✅ Sí | ⚠️ Pendiente | ✅ Sí (9 ejercicios) | ✅ Sí | **Nivel 2+** |
+| `9_casts.md` | 988 | ✅ Sí | ⚠️ Pendiente | ✅ Sí (7 ejercicios) | ✅ Sí | **Nivel 2+** |
+| `10_alias_tipos.md` | 888 | ✅ Sí | ⚠️ Pendiente | ✅ Sí (6 ejercicios) | ✅ Sí | **Nivel 2+** |
+| `11_enums.md` | 536 | ✅ Sí | ⚠️ Pendiente | ✅ Sí (8 ejercicios) | ✅ Sí | **Nivel 2+** |
+| **TOTAL BLOQUE 2** | **17.014** | **11/11 (100%)** | **3/11 (27%)** | **11/11 (100%)** | **11/11 (100%)** | **3 Conformes / 8 Avanzados** |
 
 ---
 
-### 4. `4_archivos_texto.md` — Archivos de Texto y Flujos de E/S
-* **Propósito pedagógico:** Flujos estándar (`stdin`, `stdout`, `stderr`), `FILE *`, `fopen`, `fclose`, lectura línea por línea con `fgets` y formateo con `fprintf`/`fscanf`.
-* **Evaluación de conformidad:**
-  - *Apertura:* Presenta Prerrequisitos y Objetivos. Falta Público.
-  - *Desarrollo:* Muy completo (2.169 líneas). Explica el búfer de E/S del sistema operativo y la detección de `EOF`.
-  - *Brecha:* Falta el contraste ❌ / ✅ de olvidar verificar el retorno de `fopen` antes de operar con el puntero a archivo.
-* **Nivel de Madurez:** **Nivel 2 (Parcial)**.
-* **Acción de Remediación:** Regularizar apertura e incluir el patrón canónico de verificación de apertura de archivos.
-
----
-
-### 5. `5_memoria_dinamica.md` — Gestión de Memoria Dinámica
-* **Propósito pedagógico:** Reserva en el heap con `malloc`, `calloc`, `realloc`, liberación con `free`, detección de fugas, punteros colgantes (*dangling pointers*) y doble liberación.
-* **Evaluación de conformidad:**
-  - *Apertura:* Prerrequisitos y objetivos completos. Falta Público.
-  - *Desarrollo:* Capítulo modelo de alta calidad (2.519 líneas). Contiene 9 bloques de código C verificables.
-  - *Cierre:* Autoevaluación excelente con ejercicios prácticos y glosario exhaustivo.
-* **Nivel de Madurez:** **Nivel 1 (Conforme con observación menor)**.
-* **Acción de Remediación:** Agregar la línea de Público en la apertura y enlazar con el satélite `bishop`.
-
----
-
-### 6. `6_aritmetica.md` — Aritmética de Punteros
-* **Propósito pedagógico:** Desplazamiento por tamaño de tipo base (`ptr + 1`), resta de punteros (`ptrdiff_t`), indexación como sintaxis alternativa (`*(p + i) == p[i]`) y límites del estándar.
-* **Evaluación de conformidad:**
-  - *Apertura:* Bien estructurada. Falta Público.
-  - *Desarrollo:* Muy minucioso (1.973 líneas). Trata el comportamiento indefinido al rebasar el puntero «uno más allá del final» (*one-past-the-end*).
-  - *Cierre:* Posee autoevaluación y glosario.
-* **Nivel de Madurez:** **Nivel 1 (Conforme con observación menor)**.
-* **Acción de Remediación:** Incorporar declaración de público e ilustrar con diagramas de memoria el cálculo de `ptrdiff_t`.
-
----
-
-### 7. `7_estructuras.md` — Estructuras y Registros
-* **Propósito pedagógico:** Tipos compuestos con `struct`, operador punto (`.`), operador flecha (`->`), paso de estructuras por valor vs referencia y asignación directa de registros.
-* **Evaluación de conformidad:**
-  - *Apertura:* Prerrequisitos y objetivos presentes. Falta Público.
-  - *Desarrollo:* Excelente desarrollo (2.508 líneas). Complementa perfectamente con el capítulo de empaquetado.
-  - *Cierre:* Completo y conforme.
-* **Nivel de Madurez:** **Nivel 1 (Conforme con observación menor)**.
-* **Acción de Remediación:** Agregar la línea de Público y enlazar cruzadamente con [13E_padding_abi.md](../apunte/bloque_4_avanzados/13E_padding_abi.md).
-
----
-
-### 8. `8_numeros.md` — Representación Numérica y Precisión
-* **Propósito pedagógico:** Enteros con signo (complemento a dos), enteros sin signo (aritmética modular), punto flotante IEEE 754, desbordamiento (*overflow*) y pérdida de precisión.
-* **Evaluación de conformidad:**
-  - *Apertura:* Presenta Prerrequisitos y Objetivos. Falta Público.
-  - *Desarrollo:* Preciso y matemático (440 líneas). Enseña por qué `0.1 + 0.2 != 0.3` en coma flotante.
-  - *Cierre:* Completo.
-* **Nivel de Madurez:** **Nivel 1 (Conforme con observación menor)**.
-* **Acción de Remediación:** Agregar declaración de público e incorporar el satélite `kane` de la cátedra para visualización de bits.
-
----
-
-### 9. `9_casts.md` — Conversiones de Tipos y Casts
-* **Propósito pedagógico:** Promociones enteras implícitas, conversiones aritméticas usuales, conversiones explícitas (*casts*) y riesgos de aliasing estricto (*strict aliasing*).
-* **Evaluación de conformidad:**
-  - *Apertura:* Presenta Prerrequisitos y Objetivos. Falta Público.
-  - *Desarrollo:* Conciso y sólido (417 líneas). Explica por qué castear el retorno de `malloc` es un antipatrón en C.
-  - *Cierre:* Completo.
-* **Nivel de Madurez:** **Nivel 1 (Conforme con observación menor)**.
-* **Acción de Remediación:** Agregar declaración de público y par ❌ (`int *p = (int *)malloc(...)`) frente a ✅ (`int *p = malloc(...)`).
-
----
-
-### 10. `10_alias_tipos.md` — Definición de Tipos con typedef
-* **Propósito pedagógico:** Alias de tipos primitivos, punteros a funciones y estructuras; convención de cátedra de sufijo `_t`.
-* **Evaluación de conformidad:**
-  - *Apertura:* Prerrequisitos y objetivos delimitados. Falta Público.
-  - *Desarrollo:* Claro (398 líneas).
-  - *Brecha:* No distingue con suficiente énfasis la diferencia entre crear un alias (`typedef`) y definir un tipo nuevo en el sistema de tipos.
-* **Nivel de Madurez:** **Nivel 2 (Parcial)**.
-* **Acción de Remediación:** Enlazar con la regla canónica `0x3004h` e incorporar la regla de no ofuscar punteros detrás de un `typedef`.
-
----
-
-### 11. `11_enums.md` — Tipos Enumerados
-* **Propósito pedagógico:** Definición de constantes enteras con nombre, alcance de los identificadores, asignación automática de valores y regla canónica de sufijo `_e`.
-* **Evaluación de conformidad:**
-  - *Apertura:* Presenta Prerrequisitos y Objetivos. Falta Público.
-  - *Desarrollo:* Saneado en la Ola 31 con el sufijo canónico `_e` (497 líneas).
-  - *Brecha:* Falta contrastar el uso de `enum` como generador de constantes en tiempo de compilación frente a `#define`.
-* **Nivel de Madurez:** **Nivel 2 (Parcial)**.
-* **Acción de Remediación:** Regularizar apertura e incorporar par contrastado de constantes con `enum` vs `#define` sin tipo.
-
----
-
-## 3. Plan de Remediación del Bloque 2
+## 3. Plan de Remediación y Mejoras del Bloque 2
 
 | Prioridad | Capítulo | Acción de Remediación Concreta | Esfuerzo |
 | :---: | :--- | :--- | :---: |
-| **Alta** | `1_modelo_memoria.md` | Redactar bloque de apertura obligatorio (`Público`, `Prerrequisitos`, `Objetivos`, `Comprobación de salida`) e insertar al inicio. | S |
-| **Media** | `2_punteros.md` | Agregar comprobación de salida e incorporar pares ❌ / ✅ de punteros sin inicializar y punteros nulos. | S |
-| **Media** | `3_secuencias.md` | Incorporar pares contrastados ❌ (`strcpy`) frente a ✅ (`snprintf`) y riesgos de omisión del `'\0'`. | S |
-| **Media** | `4_archivos_texto.md` | Incorporar par ❌ / ✅ de verificación del retorno de `fopen` y cierre defensivo con `fclose`. | S |
-| **Baja** | `10_alias_tipos.md` | Agregar par contrastado sobre el antipatrón de ocultar punteros tras `typedef` (`AP-0x2001h`). | S |
-| **Baja** | Todos (11 caps) | Estandarizar la línea `> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).` en las aperturas. | S |
+| **Alta** | `5_memoria_dinamica.md` | Incorporar par contrastado ❌ (ignorar retorno de `malloc` y *double-free*) vs ✅ (guarda defensiva, liberación y anulación de puntero). | S |
+| **Alta** | `7_estructuras.md` | Incorporar par contrastado ❌ (asignación directa de `struct` con punteros a heap compartidos —copia superficial—) vs ✅ (duplicación profunda o clonación explícita). | S |
+| **Media** | `6_aritmetica.md` | Insertar par contrastado entre restar punteros de arreglos distintos (UB) frente a resta válida de punteros dentro del mismo objeto contiguo. | S |
+| **Media** | `1_modelo_memoria.md` | Insertar par contrastado entre retornar un puntero a una variable local en el stack frame frente a devolver memoria dinámica o asignada por el llamador. | S |
+| **Baja** | `9_casts.md` | Agregar contraste entre casteo ciego de punteros incompatible con aliasing estricto frente a reinterpretación controlada mediante uniones o `memcpy`. | S |
