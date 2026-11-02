@@ -7,6 +7,8 @@ subtitle: 'Lógica de primer orden, tripletas de Hoare, invariantes de TADs y c�
 (capitulo-contratos-formales)=
 # Diseño por Contratos Formal y Verificación
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: lógica proposicional, funciones, `assert.h`, TAD y sus
 > invariantes. Este capítulo formaliza los contratos informales del bloque 1.
 >

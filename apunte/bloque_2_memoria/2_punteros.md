@@ -4,6 +4,8 @@ short_title: Punteros
 subtitle: "Control directo de memoria en sistemas integrados"
 ---
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: variables, funciones y modelo básico de memoria.
 >
 > **Objetivos**: 1. Declarar e inicializar un puntero válido. 2. Explicar la diferencia entre dirección, puntero y valor apuntado.

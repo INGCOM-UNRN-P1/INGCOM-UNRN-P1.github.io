@@ -7,6 +7,8 @@ subtitle: 'TAD Pila, Cola y Deque'
 (capitulo-tad-pilas-colas)=
 # Pilas, Colas y Estructuras Lineales Restringidas
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: TAD e interfaces `.h`, structs, punteros, `malloc`/`free`
 > y complejidad básica. Compilá con `gcc -Wall -Wextra -std=c11 -pedantic`.
 >

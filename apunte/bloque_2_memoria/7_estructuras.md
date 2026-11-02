@@ -4,6 +4,8 @@ short_title: Estructuras
 subtitle: 'struct, union y campos de bits en C'
 ---
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: tipos básicos, arreglos, punteros y modelo de memoria.
 >
 > **Objetivos**: 1. Definir y acceder a campos de `struct` y `union`. 2. Explicar cómo el padding puede afectar tamaño y portabilidad.

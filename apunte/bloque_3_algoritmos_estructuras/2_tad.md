@@ -7,6 +7,8 @@ subtitle: Estructuras de datos dinámicas y especializadas
 (capitulo-tad)=
 # Tipos de Datos Abstractos, Pilas y Colas
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: funciones, punteros, `malloc`/`free`, archivos `.h` y
 > compilación de más de un archivo con GCC.
 >

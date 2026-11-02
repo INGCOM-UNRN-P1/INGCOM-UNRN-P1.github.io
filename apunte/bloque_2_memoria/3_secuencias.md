@@ -4,6 +4,8 @@ short_title: Secuencias
 subtitle: "Colecciones de datos homogéneos y texto."
 ---
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: variables, lazos, punteros básicos y límites de arreglos.
 >
 > **Objetivos**: 1. Recorrer un arreglo sin salir de sus límites. 2. Distinguir un arreglo de una cadena terminada en `\0`.

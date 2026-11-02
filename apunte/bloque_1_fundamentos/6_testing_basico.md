@@ -4,6 +4,8 @@ short_title: 'Testing Básico'
 subtitle: 'Pruebas unitarias, aserciones con assert y cobertura de ramas'
 ---
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: funciones, condicionales y compilación con GCC.
 >
 > **Objetivos**: 1. Formular un caso de prueba con entrada y resultado esperado. 2. Usar `assert` para verificar una propiedad de una función.

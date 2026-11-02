@@ -4,6 +4,8 @@ short_title: 'Intro contratos'
 subtitle: 'Documentación estructurada, precondiciones, postcondiciones e invariantes informales'
 ---
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: funciones, `assert`, condicionales y lectura de firmas en C.
 >
 > **Objetivos**: 1. Diferenciar precondición, postcondición e invariante. 2. Documentar el contrato de una función pequeña.

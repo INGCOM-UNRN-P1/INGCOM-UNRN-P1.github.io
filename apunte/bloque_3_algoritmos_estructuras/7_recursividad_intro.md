@@ -7,6 +7,8 @@ description: Conceptos básicos de recursión, casos base, pasos recursivos y el
 (capitulo-recursividad-basica)=
 # Introducción a la recursividad
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: funciones, condicionales, parámetros por valor y stack
 > frame. Debés poder trazar una llamada y reconocer cuándo una variable local
 > deja de existir.

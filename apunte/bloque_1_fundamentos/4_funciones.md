@@ -4,10 +4,12 @@ short_title: Funciones
 subtitle: Dividiendo problemas en partes más chicas.
 ---
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: variables, expresiones, `if` y la compilación de un
 > archivo C. Compilá los ejemplos con `gcc -Wall -Wextra -std=c11 -pedantic`.
 >
-> **Objetivo**: declarar, invocar y explicar el marco de pila de una función.
+> **Objetivos**: 1. Declarar, invocar y explicar el marco de pila de una función. 2. Comprender el paso de parámetros por valor.
 >
 > **Comprobación de salida**: trazá los parámetros y el retorno de una llamada a una función y predecí el valor recibido por el llamador.
 

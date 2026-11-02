@@ -4,6 +4,8 @@ short_title: Archivos (de texto)
 description: 'Apertura, lectura, escritura y control de errores al trabajar con archivos de texto.'
 ---
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: cadenas, funciones, control de errores y terminal.
 >
 > **Objetivos**: 1. Abrir, leer o escribir un archivo de texto comprobando errores. 2. Cerrar cada `FILE *` adquirido.

@@ -5,6 +5,8 @@ subtitle: 'Typedef y su aplicación en la abstracción de tipos en C'
 ---
 
 (capitulo-alias-tipos)=
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: declaraciones de variables, punteros, `struct` y archivos de cabecera.
 >
 > **Objetivos**: 1. Crear un alias con `typedef`. 2. Distinguir un alias de la creación de un tipo nuevo.

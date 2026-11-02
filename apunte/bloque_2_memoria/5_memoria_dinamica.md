@@ -4,6 +4,8 @@ short_title: 'Memoria Dinámica'
 description: 'Gestión y alocación en el Heap utilizando malloc, calloc, realloc y free.'
 ---
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: punteros, arreglos, `sizeof`, `size_t` y duración de variables.
 >
 > **Objetivos**: 1. Reservar memoria y comprobar el resultado de `malloc`. 2. Asociar cada reserva exitosa con una única liberación.

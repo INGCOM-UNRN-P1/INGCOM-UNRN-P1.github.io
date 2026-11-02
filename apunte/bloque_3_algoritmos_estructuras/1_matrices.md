@@ -7,6 +7,8 @@ subtitle: "The matrix has you..."
 (capitulo-matrices)=
 # Matrices
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: arreglos unidimensionales, lazos anidados, `sizeof` y paso de parámetros a funciones.
 >
 > **Objetivos**: 1. Declarar y recorrer una matriz respetando filas y columnas. 2. Explicar el orden row-major y su efecto en el acceso.

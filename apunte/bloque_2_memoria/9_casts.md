@@ -5,6 +5,8 @@ subtitle: 'Promoción, coerción implícita y conversión explícita de tipos de
 ---
 
 (capitulo-conversiones-casts)=
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: tipos numéricos, expresiones y rangos de representación.
 >
 > **Objetivos**: 1. Identificar una conversión implícita en una expresión. 2. Justificar un cast explícito o rechazarlo por pérdida de información.

@@ -5,6 +5,8 @@ subtitle: 'Declaración de constantes nombradas, espacios de nombres y validaci�
 ---
 
 (capitulo-enums)=
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: constantes, tipos enteros y `switch`.
 >
 > **Objetivos**: 1. Declarar un `enum` para representar estados finitos. 2. Validar un valor antes de usarlo en una decisión.

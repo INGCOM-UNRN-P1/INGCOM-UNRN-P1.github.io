@@ -4,6 +4,8 @@ short_title: 'Punteros II - aritmética'
 description: 'Indirecciones múltiples, punteros a arrays, aritmética pura y matrices en memoria dinámica.'
 ---
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: punteros, arreglos, `sizeof` y memoria dinámica básica.
 >
 > **Objetivos**: 1. Calcular el desplazamiento válido de un puntero dentro de un arreglo. 2. Representar una matriz dinámica con su estrategia de liberación.

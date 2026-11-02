@@ -7,6 +7,8 @@ description: 'Punteros a funciones, genericidad básica en C utilizando void* y 
 (capitulo-punteros-funciones)=
 # Punteros a Funciones
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: punteros, prototipos de función, alcance de variables y
 > `void *`. Compilá con `gcc -Wall -Wextra -std=c11 -pedantic`.
 >

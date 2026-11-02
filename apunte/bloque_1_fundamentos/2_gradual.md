@@ -4,6 +4,8 @@ short_title: Sintaxis base
 subtitle: La sintaxis y programas básicos.
 ---
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: algoritmos, variables y decisiones elementales del capítulo anterior; GCC disponible.
 >
 > **Objetivos**: 1. Escribir un programa C con `main`. 2. Compilarlo sin warnings y predecir su salida.

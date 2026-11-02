@@ -8,6 +8,8 @@ description: 'Persistencia eficiente de estructuras físicas mediante fread, fwr
 
 # Trabajo con Archivos Binarios en C: Una Mirada Profunda
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: `FILE *`, structs, arreglos de bytes, `sizeof` y manejo
 > de errores. Usá `gcc -Wall -Wextra -std=c11 -pedantic`; no requiere flags
 > extra, salvo los que imponga la biblioteca que integres.

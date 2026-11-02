@@ -9,6 +9,8 @@ subtitle: Comunicación de red en sistemas Unix/Linux
 
 ## Introducción a la Programación de Red
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: punteros, arrays de bytes, archivos/descriptores, manejo
 > de errores y modelo cliente-servidor. En Linux/WSL2 compilá con
 > `gcc -Wall -Wextra -std=c11 -pedantic servidor.c -o servidor`; agregá
@@ -18,6 +20,11 @@ subtitle: Comunicación de red en sistemas Unix/Linux
 > el descriptor en todos los caminos de salida.
 >
 > **Comprobación de salida**: trazá los descriptores adquiridos por un cliente y verificá dónde se cierran si falla `connect`.
+
+:::{note} Alcance pedagógico
+Este capítulo introduce nociones de concurrencia y redes bajo POSIX como extensión técnica. Sus contenidos quedan fuera de las instancias obligatorias de evaluación formal de Programación Estructurada.
+:::
+
 
 Los **sockets** son el mecanismo fundamental para la comunicación entre procesos
 a través de una red (o en la misma máquina). Proporcionan una abstracción que

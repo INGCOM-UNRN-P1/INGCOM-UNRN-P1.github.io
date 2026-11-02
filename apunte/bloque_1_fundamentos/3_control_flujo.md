@@ -5,6 +5,8 @@ subtitle: 'Decisiones condicionales, lazos y control seguro en C'
 ---
 
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: variables, expresiones relacionales y programas C elementales.
 >
 > **Objetivos**: 1. Elegir entre `if`, `switch`, `while` y `for`. 2. Trazar una iteración e identificar su condición de salida.

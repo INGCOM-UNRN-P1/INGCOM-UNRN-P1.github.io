@@ -7,6 +7,8 @@ subtitle: 'TCO, optimización de la pila y algoritmos de división recursiva en 
 (capitulo-recursividad-avanzada)=
 # Ventajas y Desventajas
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: caso base, paso recursivo, stack frame y complejidad
 > temporal/espacial. Este capítulo extiende la recursividad introductoria.
 >

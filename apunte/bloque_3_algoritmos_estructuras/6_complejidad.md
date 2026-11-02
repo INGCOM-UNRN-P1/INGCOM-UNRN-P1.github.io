@@ -7,6 +7,8 @@ subtitle: Fundamentos matemáticos del análisis asintótico
 (capitulo-complejidad)=
 # Análisis de Complejidad Algorítmica
 
+> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+>
 > **Prerrequisitos**: lazos, funciones, arreglos y noción de TAD. Para medir
 > ejemplos en Linux/WSL2 se usa `clock_gettime` de `<time.h>`.
 >
