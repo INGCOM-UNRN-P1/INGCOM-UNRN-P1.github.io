@@ -79,6 +79,7 @@ evalúa en el primer parcial (semana 6).
 *   **[Introducción a C y estado](bloque_1_fundamentos/2_gradual.md)**: estructura de un programa, tipos primitivos y estado.
 *   **[Fases de compilación](bloque_1_fundamentos/5_compilacion.md)**: preprocesador, compilador, ensamblador y enlazador; banderas `-Wall -Wextra -pedantic`.
 *   **[Números, tamaños y representación](bloque_2_memoria/8_numeros.md)**: representación binaria, límites, `sizeof` y modificadores de tipo.
+*   **[Lógica booleana y estructuras discretas](bloque_1_fundamentos/3A_estructuras_discretas.md)** *(en construcción)*: álgebra de Boole, cortocircuito y conjuntos con bits.
 *   **[Operaciones a nivel de bits](bloque_4_avanzados/5_binarios_bitwise.md)**: máscaras, desplazamientos y estructuras discretas booleanas.
 *   **[Control de flujo](bloque_1_fundamentos/3_control_flujo.md)**: estructuras condicionales e iterativas.
 
@@ -88,11 +89,7 @@ evalúa en el primer parcial (semana 6).
 *   **[Contratos de interfaz](bloque_1_fundamentos/7_contratos_intro.md)**: precondiciones y poscondiciones.
 *   **[Modelo de memoria y pila](bloque_2_memoria/1_modelo_memoria.md)**: marco de pila (*stack frame*), variables locales y dirección de retorno.
 
-:::{note} Depuración instrumental
-La práctica con `gdb` (puntos de interrupción, paso a paso, inspección de marcos)
-todavía no tiene un capítulo propio: se apoya en el [entorno](../guias/entorno.md)
-y en las herramientas de la cátedra.
-:::
+*   **[Depuración instrumental con gdb](bloque_1_fundamentos/9_depuracion.md)** *(en construcción)*: puntos de interrupción, paso a paso, marcos de pila y diagnóstico de fallas.
 
 ### Unidad 3: Punteros, direccionamiento de memoria e indirección
 
@@ -108,6 +105,7 @@ y en las herramientas de la cátedra.
 *   **[Matrices](bloque_3_algoritmos_estructuras/1_matrices.md)**: disposición por filas (*row-major*) y direccionamiento bidimensional.
 *   **[Testing y aserciones](bloque_1_fundamentos/6_testing_basico.md)**: `assert.h`, patrón AAA y cobertura de ramas.
 *   **[Diseño por contratos y aserciones](bloque_3_algoritmos_estructuras/5_contratos_formales.md)**: precondiciones defensivas e invariantes de bucle.
+*   **[Análisis estático y estándares](bloque_3_algoritmos_estructuras/5B_analisis_estatico.md)** *(en construcción)*: advertencias, analizadores y su integración en la compilación.
 
 Los estándares de estilo y el análisis estático están en
 [Reglas de Estilo y Antipatrones](../reglas/indice.md).
@@ -122,7 +120,8 @@ recursos. Se evalúa en el segundo parcial (semana 11).
 
 ### Unidad 6: Tipos de datos definidos por el usuario
 
-*   **[Estructuras y tipos compuestos](bloque_2_memoria/7_estructuras.md)**: registros, uniones, alineamiento y empaquetado.
+*   **[Estructuras y tipos compuestos](bloque_2_memoria/7_estructuras.md)**: registros, uniones y alineamiento.
+*   **[Alineamiento, padding y empaquetado](bloque_4_avanzados/13E_padding_abi.md)** *(en construcción)*: layout de un `struct`, *packing* y ABI.
 *   **[Alias de tipos](bloque_2_memoria/10_alias_tipos.md)**: `typedef` y sus reglas de estilo.
 *   **[Enumeraciones](bloque_2_memoria/11_enums.md)**: constantes nombradas y `switch` defensivo.
 
@@ -147,7 +146,8 @@ defensa (semanas 15 y 16).
 
 ### Unidad 9: Modularización avanzada
 
-*   **[Makefiles y compilación separada](bloque_1_fundamentos/8_makefiles.md)**: compilación incremental, dependencias y bibliotecas.
+*   **[Makefiles](bloque_1_fundamentos/8_makefiles.md)**: compilación incremental y dependencias.
+*   **[Compilación separada y bibliotecas](bloque_1_fundamentos/8A_compilacion_separada.md)** *(en construcción)*: unidades de traducción, cabeceras y bibliotecas estáticas propias.
 *   **[Tipos de datos abstractos](bloque_3_algoritmos_estructuras/2_tad.md)**: interfaz (`.h`) e implementación (`.c`).
 *   **[Tipos opacos y encapsulamiento](bloque_4_avanzados/3_opacos.md)**: ocultamiento de información con tipos incompletos.
 *   **[Ownership y TADs](bloque_3_algoritmos_estructuras/2A_ownership_tads.md)**: quién reserva y quién libera en una interfaz.
@@ -159,7 +159,8 @@ defensa (semanas 15 y 16).
 
 ### Unidad 11: Nociones de análisis de algoritmos
 
-*   **[Complejidad algorítmica](bloque_3_algoritmos_estructuras/6_complejidad.md)**: notación O, complejidades típicas, búsqueda y ordenamiento elemental.
+*   **[Complejidad algorítmica](bloque_3_algoritmos_estructuras/6_complejidad.md)**: notación O y complejidades típicas.
+*   **[Búsqueda, ordenamiento y medición empírica](bloque_3_algoritmos_estructuras/6B_busqueda_ordenamiento.md)** *(en construcción)*: algoritmos canónicos, contadores y *benchmarking*.
 
 ---
 
@@ -191,6 +192,9 @@ defensa (semanas 15 y 16).
 
 *   **[Hilos](bloque_4_avanzados/11_hilos.md)**: `pthreads` y sincronización.
 *   **[Sockets](bloque_4_avanzados/12_sockets.md)**: comunicación en red cliente-servidor.
+
+Los capítulos marcados *(en construcción)* son esqueletos con el punteo de lo que
+falta desarrollar para cubrir el programa.
 
 Los archivos conservan su carpeta y su nombre históricos (`bloque_1_fundamentos/…`):
 así no cambian las direcciones publicadas ni los enlaces desde el banco de

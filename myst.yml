@@ -54,6 +54,7 @@ project:
                 - file: apunte/bloque_1_fundamentos/2_gradual.md
                 - file: apunte/bloque_1_fundamentos/5_compilacion.md
                 - file: apunte/bloque_2_memoria/8_numeros.md
+                - file: apunte/bloque_1_fundamentos/3A_estructuras_discretas.md
                 - file: apunte/bloque_4_avanzados/5_binarios_bitwise.md
                 - file: apunte/bloque_1_fundamentos/3_control_flujo.md
             - title: "Unidad 2: Modularidad procedimental, funciones y marco de pila"
@@ -61,6 +62,7 @@ project:
                 - file: apunte/bloque_1_fundamentos/4_funciones.md
                 - file: apunte/bloque_1_fundamentos/7_contratos_intro.md
                 - file: apunte/bloque_2_memoria/1_modelo_memoria.md
+                - file: apunte/bloque_1_fundamentos/9_depuracion.md
             - title: "Unidad 3: Punteros, direccionamiento e indirección"
               children:
                 - file: apunte/bloque_2_memoria/2_punteros.md
@@ -73,11 +75,13 @@ project:
                 - file: apunte/bloque_3_algoritmos_estructuras/1_matrices.md
                 - file: apunte/bloque_1_fundamentos/6_testing_basico.md
                 - file: apunte/bloque_3_algoritmos_estructuras/5_contratos_formales.md
+                - file: apunte/bloque_3_algoritmos_estructuras/5B_analisis_estatico.md
         - title: "Bloque 2: Segundo parcial (Unidades 6 a 8)"
           children:
             - title: "Unidad 6: Tipos de datos definidos por el usuario"
               children:
                 - file: apunte/bloque_2_memoria/7_estructuras.md
+                - file: apunte/bloque_4_avanzados/13E_padding_abi.md
                 - file: apunte/bloque_2_memoria/10_alias_tipos.md
                 - file: apunte/bloque_2_memoria/11_enums.md
             - title: "Unidad 7: Memoria dinámica"
@@ -93,6 +97,7 @@ project:
             - title: "Unidad 9: Modularización avanzada"
               children:
                 - file: apunte/bloque_1_fundamentos/8_makefiles.md
+                - file: apunte/bloque_1_fundamentos/8A_compilacion_separada.md
                 - file: apunte/bloque_3_algoritmos_estructuras/2_tad.md
                 - file: apunte/bloque_4_avanzados/3_opacos.md
                 - file: apunte/bloque_3_algoritmos_estructuras/2A_ownership_tads.md
@@ -103,6 +108,7 @@ project:
             - title: "Unidad 11: Nociones de análisis de algoritmos"
               children:
                 - file: apunte/bloque_3_algoritmos_estructuras/6_complejidad.md
+                - file: apunte/bloque_3_algoritmos_estructuras/6B_busqueda_ordenamiento.md
         - title: "Bloque A: Tipos y representación"
           children:
             - file: apunte/bloque_2_memoria/9_casts.md
