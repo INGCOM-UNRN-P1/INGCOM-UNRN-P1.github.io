@@ -62,26 +62,20 @@ aprendizaje. El contenido se divide en varias secciones clave:
 
 ### El Apunte de Cátedra
 
-El [material principal de la materia](apunte/indice.md) está estructurado en
-cuatro bloques progresivos:
-- **[Bloque 1: Fundamentos](apunte/bloque_1_fundamentos/1_base.md)**: Bases de
-  la computación, control de flujo, modularización, fases de compilación,
-  testing básico, nociones de contratos y automatización con Makefiles.
-- **[Bloque 2: Memoria](apunte/bloque_2_memoria/1_modelo_memoria.md)**: Modelo
-  físico de memoria, punteros, secuencias estáticas y strings, archivos de
-  texto, memoria dinámica en el Heap, aritmética de direcciones, registros
-  compuestos, números, casts, typedef y enums.
-- **[Bloque 3: Algoritmos y Estructuras de
-  Datos](apunte/bloque_3_algoritmos_estructuras/1_matrices.md)**: Matrices
-  multidimensionales, Tipos de Datos Abstractos (TADs), pilas, colas y deques,
-  testing avanzado, diseño por contratos formales, complejidad algorítmica e
-  introducción a la recursividad.
-- **[Bloque 4: Temas
-  Avanzados](apunte/bloque_4_avanzados/1_indice_avanzados.md)**: Callbacks y
-  genericidad, encapsulamiento y tipos opacos, archivos binarios, operaciones
-  bitwise, manipulación de imágenes BMP, recursividad avanzada, C idiomático,
-  diseño e ingeniería de APIs, concurrencia con hilos y programación en red con
-  sockets.
+El [material principal de la materia](apunte/indice.md) sigue el programa
+analítico, con un bloque por instancia de evaluación:
+- **[Bloque 1: Primer parcial](apunte/indice.md#apunte-bloque-1)**:
+  entorno y fundamentos de C, funciones y marco de pila, punteros, arreglos y
+  cadenas, matrices y calidad de software (unidades 1 a 5).
+- **[Bloque 2: Segundo parcial](apunte/indice.md#apunte-bloque-2)**:
+  tipos definidos por el usuario, memoria dinámica y persistencia en archivos de
+  texto y binarios (unidades 6 a 8).
+- **[Bloque 3: Trabajo Práctico Integrador](apunte/indice.md#apunte-bloque-3)**:
+  modularización avanzada, recursividad y nociones de análisis de algoritmos
+  (unidades 9 a 11).
+- **[Bloques A a E](apunte/indice.md#apunte-bloques-ampliacion)**:
+  temas fuera del programa, como ampliación (conversiones de tipos, pilas y
+  colas, diseño de APIs, bitmaps, hilos y sockets).
 
 ### Ejercicios para hacer
 
