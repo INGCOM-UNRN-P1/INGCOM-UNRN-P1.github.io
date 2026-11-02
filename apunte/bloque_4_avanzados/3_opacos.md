@@ -1710,7 +1710,7 @@ siguientes puntos:
 
 :::{glossary}
 
-Tipo opaco 
+Tipo opaco
 : Un tipo de dato cuya implementación interna está oculta al código
 cliente. Generalmente, como un puntero a una estructura cuya estructura no se
 expone

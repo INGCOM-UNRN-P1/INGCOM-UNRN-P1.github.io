@@ -968,7 +968,7 @@ de datos, cada una optimizada para diferentes patrones de acceso.
 1. **Acceso Completamente Restringido:**
    - Pilas: solo el tope es accesible
    - Colas: solo frente y final
-   
+
 2. **Acceso Parcialmente Restringido:**
    - Deques: ambos extremos
    - Colas de Prioridad: elemento de máxima prioridad

@@ -775,7 +775,7 @@ PROCEDIMIENTO multiplicar_matrices(A, B, C, m, p, n)
   // B es una matriz de p x n de entrada
   // C es la de dimensión m x n de salida (por referencia). Se asume
   inicializada en 0.
-  
+
   // Inicializar la matriz de resultados C en cero
   PARA i DESDE 0 HASTA m - 1
     PARA j DESDE 0 HASTA n - 1
@@ -896,12 +896,12 @@ resultado_matriz_t validar_multiplicacion(size_t filas_a, size_t columnas_a,
 
 :::{warning} Responsabilidad del programador
 
-En C, la validación de límites es responsabilidad del programador. El lenguaje 
-no proporciona verificaciones automáticas, por lo que debés implementar estas 
-validaciones de forma explícita. El no hacerlo puede resultar en comportamiento 
+En C, la validación de límites es responsabilidad del programador. El lenguaje
+no proporciona verificaciones automáticas, por lo que debés implementar estas
+validaciones de forma explícita. El no hacerlo puede resultar en comportamiento
 indefinido, violando la regla de estilo {ref}`0x0001h` sobre claridad y
 prolijidad
-del código. 
+del código.
 
 :::
 <!-- {warning} Responsabilidad del programador -->
@@ -1689,7 +1689,7 @@ void transponer_matriz(size_t filas_a, size_t cols_a,
 
 :::{glossary}
 
-memoria caché 
+memoria caché
 : Una **memoria caché** (del francés _cacher_,
   "esconder") es un componente de hardware o software que almacena datos para
   que
@@ -1698,7 +1698,7 @@ memoria caché
   entre la unidad central de procesamiento (CPU) y la memoria de acceso
   aleatorio
   (RAM).
-  
+
   El objetivo principal de una caché es **acelerar el acceso a los datos** que
   se
   utilizan con mayor frecuencia. Cuando la CPU necesita leer o escribir datos,
@@ -1708,19 +1708,19 @@ memoria caché
   datos no están en la caché (**fallo de caché** o _cache miss_), se deben
   recuperar de la RAM y, por lo general, se copian en la caché para futuros
   accesos.
-  
+
   Existen diferentes **niveles de caché** (L1, L2, L3), que se diferencian por
   su
   tamaño, velocidad y proximidad a los núcleos de la CPU. La caché L1 es la más
   pequeña y rápida, mientras que la L3 es la más grande y lenta de las tres.
-  
+
   ¿Pero por que no todo es memoria caché? La relación costo capacidad. Las
   memorias mas cercanas al procesador y las mas rápidas, son las mas caras,
   tengan
   en cuenta que una computadora moderna tiene algunos kilobytes de memoria L1 y
   unos pocos megabytes en L3.
 
-localidad espacial 
+localidad espacial
 : Un principio fundamental en el diseño de sistemas de
 memoria que establece que si un programa accede a una ubicación de memoria, es
 muy probable que también acceda a ubicaciones cercanas en un futuro próximo.
@@ -1729,46 +1729,46 @@ Este principio es especialmente relevante para las matrices almacenadas en
 Al acceder secuencialmente por filas, se aprovecha esta localidad y se optimiza
 el uso de la caché.
 
-localidad temporal 
+localidad temporal
 : Principio que indica que si un programa accede a una
 ubicación de memoria, es probable que vuelva a acceder a la misma ubicación en
 un futuro cercano. En el contexto de matrices, esto se aprovecha cuando se
 realizan múltiples operaciones sobre los mismos elementos o cuando se recorren
 matrices varias veces con diferentes propósitos.
 
-row-major order 
+row-major order
 : Método de almacenamiento de matrices en memoria donde los
 elementos se disponen fila por fila de forma consecutiva. En una matriz de 3×4,
 los elementos se almacenan como: [matriz[0][0], matriz[0][1], matriz[0][2],
 matriz[0][3], matriz[1][0], ...]. Este es el orden usado por C, C++, Python
 (NumPy) y Java, entre otros.
 
-column-major order 
+column-major order
 : Método alternativo de almacenamiento donde los elementos se
 almacenan columna por columna. Usado por lenguajes como Fortran y MATLAB. En una
 matriz de 3×4, el orden sería: [matriz[0][0], matriz[1][0], matriz[2][0],
 matriz[0][1], ...]. Es importante conocer este concepto al interoperar con
 código de otros lenguajes.
 
-matriz singular 
+matriz singular
 : Una matriz cuadrada cuyo determinante es igual a cero. Las
 matrices singulares no tienen inversa y representan transformaciones que
 "colapsan" el espacio, reduciendo su dimensionalidad. En términos geométricos,
 una matriz singular proyecta vectores de dimensión n en un subespacio de menor
 dimensión.
 
-determinante 
+determinante
 : Un valor escalar que se puede calcular para cualquier matriz
 cuadrada. Proporciona información importante sobre las propiedades de la matriz:
 si es cero, la matriz es singular; si es positivo o negativo, indica
 orientación; y su magnitud representa el factor de escalamiento del volumen en
 transformaciones lineales.
 
-matriz identidad 
+matriz identidad
 : Una matriz cuadrada especial donde todos los elementos de la
 diagonal principal son 1 y todos los demás elementos son 0. Actúa como el
 elemento neutro en la multiplicación de matrices: A × I = I × A = A. Es
-fundamental en operaciones como la inversión de matrices. 
+fundamental en operaciones como la inversión de matrices.
 
 :::
 <!-- {glossary} -->

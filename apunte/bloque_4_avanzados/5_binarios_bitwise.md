@@ -390,7 +390,7 @@ se convierte en `1` y `1` en `0`.
 
 Crear una Máscara para Apagar Escribí una expresión que cree una
 máscara para apagar el 2do bit (posición 1) de un `char`, sin afectar a los
-demás. 
+demás.
 
 :::
 <!-- {exercise} mask -->
@@ -547,7 +547,7 @@ void clear_bit(int *numero, int n)
 
 Implementar una función que cuente el número de bits que están en
 `1` en la representación binaria de un número, usando el algoritmo de Brian
-Kernighan. 
+Kernighan.
 
 :::
 <!-- {exercise} kernighan -->

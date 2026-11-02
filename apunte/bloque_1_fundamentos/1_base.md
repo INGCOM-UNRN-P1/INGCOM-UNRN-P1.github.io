@@ -24,11 +24,11 @@ en el pensamiento lógico antes de abordar la sintaxis formal de C.
 
 ::::{important}
 
-Esta parte del apunte es un **prerrequisito** para el resto de los temas de la 
+Esta parte del apunte es un **prerrequisito** para el resto de los temas de la
 cátedra, y es un repaso de los temas vistos en el Curso de Ingreso y en
 Introducción
 a la Ingeniería en Computación. Asegurate de comprender estos conceptos antes de
-avanzar, ya que forman la base de todo lo que veremos posteriormente. 
+avanzar, ya que forman la base de todo lo que veremos posteriormente.
 
 ::::
 <!-- {important} -->
@@ -62,7 +62,7 @@ de los seres humanos, una computadora:
 ::::{note}
 
 La computadora hará **exactamente** lo que le pidamos, incluso si está
-mal. De ahí la importancia de diseñar y escribir algoritmos correctos. 
+mal. De ahí la importancia de diseñar y escribir algoritmos correctos.
 
 ::::
 <!-- {note} -->
@@ -105,10 +105,10 @@ persistente), y los dispositivos de entrada/salida.
 
 ::::{tip} ¿Por qué necesitamos RAM y almacenamiento permanente?
 
-La RAM es extremadamente rápida pero volátil y costosa. El disco es más lento 
+La RAM es extremadamente rápida pero volátil y costosa. El disco es más lento
 pero persistente y económico. Esta combinación nos da lo mejor de ambos mundos:
 velocidad para ejecutar programas en memoria activa y persistencia para guardar
-nuestros archivos a largo plazo. 
+nuestros archivos a largo plazo.
 
 ::::
 <!-- {tip} ¿Por qué necesitamos RAM y almacenamiento permanente? -->
@@ -225,7 +225,7 @@ solución.
 
 Un algoritmo es **independiente** del lenguaje de programación.
 El mismo algoritmo lógico puede implementarse en C, Python, Java o incluso
-traducirse a un circuito físico de hardware. 
+traducirse a un circuito físico de hardware.
 
 ::::
 <!-- {important} -->
@@ -240,7 +240,7 @@ Un algoritmo efectivo debe cumplir con los siguientes vectores de diseño:
 :::{grid-item-card}
 
 1. **Finito**: Debe finalizar en algún momento, después de un
-número determinado de pasos ejecutados. 
+número determinado de pasos ejecutados.
 
 :::
 <!-- {grid-item-card} -->
@@ -248,7 +248,7 @@ número determinado de pasos ejecutados.
 :::{grid-item-card}
 
 2. **Bien definido**: Cada paso debe ser unívoco, claro y libre
-de toda ambigüedad en su interpretación. 
+de toda ambigüedad en su interpretación.
 
 :::
 <!-- {grid-item-card} -->
@@ -256,7 +256,7 @@ de toda ambigüedad en su interpretación.
 :::{grid-item-card}
 
 3. **Con entrada** (opcional): Puede recibir cero o más datos
-iniciales del entorno para procesar. 
+iniciales del entorno para procesar.
 
 :::
 <!-- {grid-item-card} -->
@@ -264,7 +264,7 @@ iniciales del entorno para procesar.
 :::{grid-item-card}
 
 4. **Con salida**: Debe retornar o producir al menos un resultado
-o cambio de estado visible. 
+o cambio de estado visible.
 
 :::
 <!-- {grid-item-card} -->
@@ -272,7 +272,7 @@ o cambio de estado visible.
 :::{grid-item-card}
 
 5. **Efectivo**: Cada paso debe ser realizable y computable en un
-tiempo finito utilizando recursos de memoria finitos. 
+tiempo finito utilizando recursos de memoria finitos.
 
 :::
 <!-- {grid-item-card} -->
@@ -280,7 +280,7 @@ tiempo finito utilizando recursos de memoria finitos.
 :::{grid-item-card}
 
 6. **Determinista**: Dado el mismo conjunto de datos de entrada,
-debe producir siempre exactamente el mismo resultado de salida. 
+debe producir siempre exactamente el mismo resultado de salida.
 
 :::
 <!-- {grid-item-card} -->
@@ -441,7 +441,7 @@ y valores lógicos.
 2.  **Decimales / Punto Flotante (`float` / `double`)**: Representan
     aproximaciones numéricas finitas de números racionales bajo el estándar
     internacional IEEE 754.
-  
+
     :::{warning} Limitación Física
     Un tipo `float` no representa números reales matemáticos con precisión
     infinita. Es un modelo con precisión limitada por el hardware. Dos
@@ -451,7 +451,7 @@ y valores lógicos.
     :::
 3.  **Carácter (`char`)**: Representa un único símbolo físico (letra, dígito,
     signo de puntuación) que ocupa exactamente 1 byte de memoria RAM.
-  
+
     :::{important} Cadenas en C
     En el lenguaje C, las secuencias de texto (cadenas de caracteres) se
     representan mediante arreglos de caracteres contiguos que finalizan con un
@@ -514,7 +514,7 @@ En lenguajes de alto nivel como Python, la memoria ocupada por
 las variables se libera de forma automática mediante un recolector de basura
 (_garbage collector_). Sin embargo, en C la gestión de la memoria es explícita:
 la memoria de las variables locales (en la pila o _stack_) se libera
-automáticamente al salir de su ámbito de visibilidad. Más adelante se estudiará 
+automáticamente al salir de su ámbito de visibilidad. Más adelante se estudiará
 el uso de memoria asignada de forma dinámica y manual.
 
 ::::
@@ -1009,7 +1009,7 @@ Sino
 ### Ejercicio 4: Integradores
 
 ::::{exercise}
-:label: ex-integrador-1 
+:label: ex-integrador-1
 
 Analizá el siguiente pseudocódigo estructurado y respondé las consignas:
 
@@ -1104,7 +1104,7 @@ algoritmo de forma cercana a un lenguaje de programación.
 
 Diagrama de flujo
 : Modelado gráfico y estandarizado del flujo lógico de un
-algoritmo. 
+algoritmo.
 
 :::
 <!-- {glossary} -->

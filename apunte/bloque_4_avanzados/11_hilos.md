@@ -1453,7 +1453,7 @@ un **thread pool**.
 
 ### 2. Granularidad vs. Overhead
 
-Muy poca concurrencia → no aprovechás todos los núcleos  
+Muy poca concurrencia → no aprovechás todos los núcleos
 Demasiada concurrencia → overhead de sincronización domina
 
 **Regla práctica:** Número de hilos ≈ número de núcleos disponibles para tareas
@@ -1746,13 +1746,13 @@ Compilar con: `gcc -fopenmp programa.c`
 
 ### Libros Recomendados
 
-- **"Programming with POSIX Threads"** - David R. Butenhof  
+- **"Programming with POSIX Threads"** - David R. Butenhof
   La referencia definitiva sobre pthreads.
 
-- **"The Art of Multiprocessor Programming"** - Maurice Herlihy & Nir Shavit  
+- **"The Art of Multiprocessor Programming"** - Maurice Herlihy & Nir Shavit
   Teoría profunda sobre programación concurrente.
 
-- **"C Programming: A Modern Approach"** - K. N. King  
+- **"C Programming: A Modern Approach"** - K. N. King
   Capítulos sobre pthreads con enfoque práctico.
 
 ### Documentación Online

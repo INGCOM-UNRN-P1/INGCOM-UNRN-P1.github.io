@@ -1970,7 +1970,7 @@ garantías teóricas esenciales para el diseño de software robusto y escalable.
 
 - **{cite:t}`cormen_introduction_2009`**. Capítulos 3 y 4: Growth of Functions y
   Divide-and-Conquer.
-  
+
 - **{cite:t}`sedgewick_algorithms_2011`**. Tratamiento exhaustivo del análisis
   de algoritmos y estructuras básicas.
 

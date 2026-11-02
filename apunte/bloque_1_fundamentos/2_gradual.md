@@ -24,9 +24,9 @@ problemas.
 :::{note} Prerrequisito: Fundamentos de Algoritmos
 
 Este capítulo asume que ya comprendés los conceptos fundamentales de algoritmos,
-variables, tipos de datos, estructuras de control (`if`, `while`, `for`) y 
-funciones que se presentaron en el [](1_base). Si necesitás repasar estos 
-conceptos, consultá ese capítulo primero para entender la lógica antes de 
+variables, tipos de datos, estructuras de control (`if`, `while`, `for`) y
+funciones que se presentaron en el [](1_base). Si necesitás repasar estos
+conceptos, consultá ese capítulo primero para entender la lógica antes de
 enfocarte en la sintaxis de C.
 
 :::
@@ -391,9 +391,9 @@ su función y la cantidad de operandos que requieren:
     verdadero.
     * Mayor que (`>`)
     * Menor que (`<`)
-    * Mayor o igual (`>=`) 
+    * Mayor o igual (`>=`)
     * Menor o igual (`<=`)
-    * Igualdad (`==`) 
+    * Igualdad (`==`)
     * Diferencia (`!=`)
 * **Lógicos (Booleanos):** Permiten combinar o negar condiciones lógicas.
     *   Conjunción (`&&`): Verdadero si ambos operandos son verdaderos (AND).
@@ -632,14 +632,14 @@ int y = 20;
 x = 50;    // VÁLIDO: 'x' es un L-value (ubicación modificable).
 y = x + 5; // VÁLIDO: 'y' es un L-value, 'x + 5' evalúa a un R-value.
 // Asignaciones inválidas que causan ERROR DE COMPILACIÓN:
-// 100 = x;      // ERROR: el literal '100' es un R-value, 
+// 100 = x;      // ERROR: el literal '100' es un R-value,
                  //     no podés asignarle nada.
-    // (x + y) = 15; // ERROR: la expresión 'x + y' es un R-value temporal 
+    // (x + y) = 15; // ERROR: la expresión 'x + y' es un R-value temporal
                      //      sin dirección física
-        . 
-    // &x = &y;      // ERROR: la expresión de la izquierda 
+        .
+    // &x = &y;      // ERROR: la expresión de la izquierda
                      //      no es un L-value asignable.
-    // &(x + 5);     // ERROR: el operador de dirección (&) 
+    // &(x + 5);     // ERROR: el operador de dirección (&)
                      //      requiere un L-value.
 
 :::

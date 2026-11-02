@@ -1074,7 +1074,7 @@ El código idiomático en C está profundamente influenciado por:
 2. **Proyectos de referencia**: El kernel de Linux, GNU Coreutils, y otros
    proyectos establecen estándares de facto.
 
-3. **Guías de estilo influyentes**: 
+3. **Guías de estilo influyentes**:
    - Linux Kernel Coding Style
    - GNU Coding Standards
    - MISRA C (para sistemas embebidos críticos)

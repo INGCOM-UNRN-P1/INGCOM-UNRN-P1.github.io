@@ -643,7 +643,7 @@ rendimiento.
 | **Memoria** | Contigua, eficiente caché | Dispersa, overhead de punteros |
 | **Tamaño** | Fijo o costoso redimensionar | Dinámico, crece según necesidad |
 
-* Si el arreglo está lleno, requiere $O(n)$ para redimensionar.  
+* Si el arreglo está lleno, requiere $O(n)$ para redimensionar.
 ** $O(1)$ si se mantiene puntero al final, $O(n)$ si no.
 
 :::{tip} Complejidad Asintótica
@@ -1397,7 +1397,7 @@ compararlas directamente:
 | `buscar(dato)` | $O(n)$ | $O(n)$ |
 | `eliminar(dato)` | $O(n)$ | $O(n)$ |
 
-* $O(1)$ en promedio, pero ocasionalmente $O(n)$ cuando se redimensiona.  
+* $O(1)$ en promedio, pero ocasionalmente $O(n)$ cuando se redimensiona.
 ** $O(1)$ si se mantiene puntero al final, $O(n)$ si no.
 
 :::{note} Análisis de Complejidad

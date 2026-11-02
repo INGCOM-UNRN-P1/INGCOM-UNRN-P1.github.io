@@ -226,7 +226,7 @@ Parnas [@parnas1972] llamó *information hiding* (ocultamiento de información):
 el principio de que los módulos deben revelar lo mínimo indispensable sobre su
 funcionamiento interno.
 
-- **En el archivo de cabecera (`mi_libreria.h`):** 
+- **En el archivo de cabecera (`mi_libreria.h`):**
   :::{code-block} c
   // 1. Declaración adelantada (forward declaration) de la estructura.
   // El compilador sabe que "struct mi_tipo" es un tipo, pero no conoce su
@@ -239,7 +239,7 @@ funcionamiento interno.
   int mi_tipo_obtener_valor(const mi_tipo_t *objeto);
   :::
 
-- **En el archivo de implementación (`mi_libreria.c`):** 
+- **En el archivo de implementación (`mi_libreria.c`):**
   :::{code-block} c
   #include "mi_libreria.h"
   #include <stdlib.h>

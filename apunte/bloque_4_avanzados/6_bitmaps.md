@@ -107,7 +107,7 @@ directivas `#pragma pack`.
 Acá utilizamos `typedef` para crear alias de nuestras
 estructuras con el sufijo `_t`, siguiendo la regla {ref}`0x3004h`. También
 usamos tipos de ancho fijo como `uint16_t` de `<stdint.h>` para garantizar la
-portabilidad y el tamaño exacto de los campos. 
+portabilidad y el tamaño exacto de los campos.
 
 :::
 <!-- {tip} Estilo -->
@@ -182,12 +182,12 @@ Los datos de los píxeles se escriben en el archivo de una manera muy específic
     Si este valor no es múltiplo de 4, se deben inyectar entre 1 y 3 bytes de
     relleno (*padding*) con valor cero al final de la fila antes de comenzar a
     escribir la fila siguiente.
-    
+
     La fórmula matemática física para calcular dinámicamente este padding para
     cada fila del bitmap es:
-    
+
     $$\text{padding} = (4 - (\text{ancho} \times 3) \bmod 4) \bmod 4$$
-    
+
     Al leer un archivo BMP, es fundamental calcular dinámicamente este padding y
     omitir esos bytes de relleno (por ejemplo, usando `fseek` o leyendo bytes
     vacíos) al final de cada fila para no corromper la lectura del primer píxel

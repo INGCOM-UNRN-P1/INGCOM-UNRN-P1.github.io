@@ -79,7 +79,7 @@ socket(AF_INET, SOCK_DGRAM, 0); // UDP
 
 :::{important}
 
-TCP es como una llamada telefónica: establecés conexión, conversás, y colgás.  
+TCP es como una llamada telefónica: establecés conexión, conversás, y colgás.
 UDP es como enviar postales: mandás el mensaje sin garantía de que llegue o en
 qué orden.
 
@@ -1863,13 +1863,13 @@ SSL_free(ssl);
 
 ### Libros
 
-- **"Unix Network Programming"** - W. Richard Stevens  
+- **"Unix Network Programming"** - W. Richard Stevens
   La biblia de programación de red en Unix.
 
-- **"TCP/IP Illustrated"** - W. Richard Stevens  
+- **"TCP/IP Illustrated"** - W. Richard Stevens
   Explicación detallada de protocolos.
 
-- **"Beej's Guide to Network Programming"**  
+- **"Beej's Guide to Network Programming"**
   Tutorial gratuito y excelente para principiantes.
 
 ### Páginas Man

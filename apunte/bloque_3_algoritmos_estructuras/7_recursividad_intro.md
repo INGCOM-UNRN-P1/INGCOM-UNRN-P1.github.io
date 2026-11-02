@@ -54,10 +54,10 @@ Un ejemplo clásico es la función factorial, $n!$, que se define de la siguient
 manera:
 
 $$
-n! = \begin{cases} 
+n! = \begin{cases}
 1 & \text{si } n = 0 \text{ (Caso Base)} \\
 n \times (n-1)! & \text{si } n > 0 \text{ (Paso Recursivo)}
-\end{cases} 
+\end{cases}
 $$
 
 Esta definición establece que el factorial de 0 es 1 (caso base) y que el
@@ -227,7 +227,7 @@ devolverá valores matemáticamente erróneos para $n \geq 21$. Sin embargo, par
 provocar un *stack overflow* físico en una pila de 8 MB con marcos de 32 bytes,
 se requerirían aproximadamente:
 
-$$\frac{8 \times 10^6 \text{ bytes}}{32 \text{ bytes/marco}} \approx 250.000 
+$$\frac{8 \times 10^6 \text{ bytes}}{32 \text{ bytes/marco}} \approx 250.000
 \text{ llamadas recursivas}$$
 
 Esto significa que **el desbordamiento aritmético ocurre en $n=21$, mucho antes
@@ -259,11 +259,11 @@ La sucesión de Fibonacci $F(n)$ para un entero $n \geq 0$ se define
 matemáticamente como:
 
 $$
-F(n) = \begin{cases} 
+F(n) = \begin{cases}
 0 & \text{si } n = 0 \text{ (Caso Base 1)} \\
 1 & \text{si } n = 1 \text{ (Caso Base 2)} \\
 F(n-1) + F(n-2) & \text{si } n > 1 \text{ (Paso Recursivo)}
-\end{cases} 
+\end{cases}
 $$
 
 Esta definición es recursiva porque el valor de la función para un caso $n > 1$
@@ -289,10 +289,10 @@ La multiplicación $a \times b$ se puede definir de manera recursiva acumulando
 sumas del primer término $a$ y decrementando el segundo término $b$:
 
 $$
-a \times b = \begin{cases} 
+a \times b = \begin{cases}
 0 & \text{si } b = 0 \text{ (Caso Base)} \\
 a + a \times (b-1) & \text{si } b > 0 \text{ (Paso Recursivo)}
-\end{cases} 
+\end{cases}
 $$
 
 En cada paso recursivo se acumula $a$ y se reduce el multiplicador $b$ en una
@@ -316,10 +316,10 @@ La cantidad de dígitos $D(n)$ de un entero $n > 0$ se define de forma recursiva
 como:
 
 $$
-D(n) = \begin{cases} 
+D(n) = \begin{cases}
 1 & \text{si } n < 10 \text{ (Caso Base)} \\
 1 + D(\lfloor n / 10 \rfloor) & \text{si } n \geq 10 \text{ (Paso Recursivo)}
-\end{cases} 
+\end{cases}
 $$
 
 Cada paso recursivo realiza la división entera por 10 (eliminando el último
