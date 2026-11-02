@@ -233,12 +233,49 @@ const char *obtener_nombre_estado(estado_e estado)
         return "Completado";
     default:
         // Switch defensivo para atrapar desbordamientos
-            fprintf(stderr, "Error: estado inválido %d
-", estado);
-            return "Desconocido";
+        fprintf(stderr, "Error: estado inválido %d\n", estado);
+        return "Desconocido";
     }
 }
 
+```
+<!-- {code-block} c -->
+
+#### Serialización Robusta y Persistencia de Enumeraciones
+
+Al persistir estructuras en disco o enviarlas a través de una red, el volcado crudo (`fwrite`) de una variable de tipo `enum` es un antipatrón crítico:
+1. El compilador es libre de elegir el tipo entero subyacente según el rango de valores declarados.
+2. Si en una versión posterior se reordenan las constantes o se inserta un nuevo miembro, los índices enteros cambian y los archivos previamente guardados quedan corruptos.
+
+**Patrón idiomático**: Asignar valores fijos numéricos y desacoplar el tipo enum interno del protocolo de serialización:
+
+```{code-block} c
+:caption: Serialización y deserialización estable de enums
+:linenos:
+typedef enum {
+    PROTO_V1 = 100, // Valores numéricos fijos garantizados
+    PROTO_V2 = 200,
+    PROTO_V3 = 300
+} version_proto_e;
+
+uint32_t version_a_protocolo(version_proto_e v) {
+    switch (v) {
+        case PROTO_V1: return 100U;
+        case PROTO_V2: return 200U;
+        case PROTO_V3: return 300U;
+        default:       return 0U; // Código de error explícito
+    }
+}
+
+bool protocolo_a_version(uint32_t cod, version_proto_e *dest) {
+    if (dest == NULL) return false;
+    switch (cod) {
+        case 100U: *dest = PROTO_V1; return true;
+        case 200U: *dest = PROTO_V2; return true;
+        case 300U: *dest = PROTO_V3; return true;
+        default:   return false;
+    }
+}
 ```
 <!-- {code-block} c -->
 

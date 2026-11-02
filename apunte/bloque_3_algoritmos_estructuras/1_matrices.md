@@ -15,11 +15,9 @@ subtitle: "The matrix has you..."
 >
 > **Comprobación de salida**: trazá los índices visitados por dos lazos anidados y determiná cuál recorre una fila completa.
 
-:::{note} Puente con memoria dinámica
+:::{note} Representación de matrices en memoria
 
-La representación y liberación de matrices dinámicas se introduce en
-[`1A_matrices_dinamicas.md`](1A_matrices_dinamicas.md). Este capítulo se enfoca
-en declaración, recorridos, operaciones y localidad.
+En este capítulo se abordan integralmente tanto las matrices bidimensionales en el marco de pila (*stack*) como los dos modelos fundamentales de matrices dinámicas en el montículo (*heap*): el bloque contiguo unidimensional indexado manualmente ($O(1)$ reservas, máxima localidad de caché) y el arreglo de punteros a filas independientes.
 
 :::
 

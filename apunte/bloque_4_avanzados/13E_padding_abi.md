@@ -257,6 +257,55 @@ struct EstadoDispositivo {
 }; // El compilador empaqueta los 12 bits dentro de una sola palabra entera (4 bytes)
 ```
 
+### Uniones (`union`) y variantes etiquetadas (*tagged unions*)
+
+Una unión en C (`union`) es un tipo compuesto donde **todos sus miembros comparten la misma región de memoria inicial**. A diferencia de un `struct` (cuyo tamaño es la suma de los tamaños de sus miembros más el *padding*), el tamaño de un `union` es igual al tamaño de su miembro más grande, redondeado al múltiplo de su requisito de alineamiento más restrictivo:
+
+```c
+union RegistroHardware {
+    uint32_t palabra_completa; // 4 bytes (offset 0)
+    uint16_t mitades[2];       // 4 bytes (offset 0 y 2)
+    uint8_t  bytes[4];         // 4 bytes (offset 0, 1, 2 y 3)
+};
+```
+
+#### Variantes etiquetadas (*Tagged Unions*)
+
+En sistemas de software idiomáticos en C, las uniones se utilizan predominantemente para construir tipos suma algebraicos mediante una estructura que encapsula un discriminador (`enum`) junto con la unión de las variantes:
+
+```c
+typedef enum {
+    VALOR_ENTERO,
+    VALOR_FLOTANTE,
+    VALOR_CADENA
+} TipoValor;
+
+typedef struct {
+    TipoValor tipo; // Discriminador o etiqueta
+    union {
+        int64_t     entero;
+        double      flotante;
+        const char *cadena;
+    } contenido;
+} DatoPolimorfico;
+
+void procesar_dato(const DatoPolimorfico *d) {
+    switch (d->tipo) {
+        case VALOR_ENTERO:
+            printf("Entero: %ld\n", d->contenido.entero);
+            break;
+        case VALOR_FLOTANTE:
+            printf("Flotante: %lf\n", d->contenido.flotante);
+            break;
+        case VALOR_CADENA:
+            printf("Cadena: %s\n", d->contenido.cadena);
+            break;
+    }
+}
+```
+
+> **Advertencia de portabilidad**: En C11 estándar, leer un miembro de la unión distinto al último escrito (*type-punning*) está permitido por la especificación para inspección de representación de bits, pero sus resultados dependen del *endianness* y la representación binaria subyacente de la plataforma. Para serialización o intercambio entre máquinas heterogéneas, la unión debe desarmarse campo a campo con tipos de ancho fijo.
+
 ---
 
 ## ABI y portabilidad

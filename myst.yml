@@ -87,7 +87,6 @@ project:
             - title: "Unidad 7: Memoria dinámica"
               children:
                 - file: apunte/bloque_2_memoria/5_memoria_dinamica.md
-                - file: apunte/bloque_3_algoritmos_estructuras/1A_matrices_dinamicas.md
             - title: "Unidad 8: Persistencia (archivos de texto y binarios)"
               children:
                 - file: apunte/bloque_2_memoria/4_archivos_texto.md
@@ -100,7 +99,6 @@ project:
                 - file: apunte/bloque_1_fundamentos/8A_compilacion_separada.md
                 - file: apunte/bloque_3_algoritmos_estructuras/2_tad.md
                 - file: apunte/bloque_4_avanzados/3_opacos.md
-                - file: apunte/bloque_3_algoritmos_estructuras/2A_ownership_tads.md
             - title: "Unidad 10: Recursividad"
               children:
                 - file: apunte/bloque_3_algoritmos_estructuras/7_recursividad_intro.md
@@ -112,7 +110,6 @@ project:
         - title: "Bloque A: Tipos y representación"
           children:
             - file: apunte/bloque_2_memoria/9_casts.md
-            - file: apunte/bloque_3_algoritmos_estructuras/6A_localidad_representacion.md
         - title: "Bloque B: Estructuras de datos lineales y pruebas"
           children:
             - file: apunte/bloque_3_algoritmos_estructuras/3_tad_pilas_colas.md

@@ -17,11 +17,12 @@ subtitle: Estructuras de datos dinámicas y especializadas
 >
 > **Comprobación de salida**: proponé una prueba de caja negra que siga siendo válida al cambiar la representación interna.
 
-:::{note} Puente con memoria dinámica
+:::{note} Propiedad de memoria (Ownership) y ciclo de vida en TADs
 
-Los patrones de ownership, destructor con doble puntero y estructuras opacas se
-concentran en [`2A_ownership_tads.md`](2A_ownership_tads.md). Este capítulo los
-aplica al diseño de un TAD y a sus implementaciones.
+En un Tipo de Dato Abstracto en C no basta con reservar memoria con `malloc`: la interfaz pública debe declarar inequívocamente las responsabilidades de propiedad:
+1. **Quién posee cada recurso**: Si el TAD toma posesión de los elementos que el cliente inserta o si únicamente conserva referencias a ellos.
+2. **Transferencia de propiedad**: Cuándo un objeto pasa a ser responsabilidad del llamador (por ejemplo, al desencolar o extraer un elemento).
+3. **Destrucción y anulación segura**: Para evitar punteros colgantes (*dangling pointers*) y dobles liberaciones (*double-free*), una firma defensiva de destrucción puede recibir un puntero a puntero (`void secuencia_destruir(Secuencia **secuencia);`), liberando la memoria interna y asignando `*secuencia = NULL` de forma atómica antes de retornar.
 
 :::
 

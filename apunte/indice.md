@@ -128,7 +128,7 @@ recursos. Se evalúa en el segundo parcial (semana 11).
 ### Unidad 7: Memoria dinámica
 
 *   **[Memoria dinámica](bloque_2_memoria/5_memoria_dinamica.md)**: `malloc`, `calloc`, `realloc` y `free`; propiedad, fugas, *use-after-free* y *sanitizers*.
-*   **[Matrices dinámicas](bloque_3_algoritmos_estructuras/1A_matrices_dinamicas.md)**: estructuras de tamaño variable con ciclo de vida explícito.
+*   **[Matrices dinámicas y contigüidad](bloque_3_algoritmos_estructuras/1_matrices.md#matrices-dinamicas-en-el-heap)**: bloque continuo vs arreglo de punteros y ciclo de vida.
 
 ### Unidad 8: Persistencia (archivos de texto y binarios)
 
@@ -147,10 +147,9 @@ defensa (semanas 15 y 16).
 ### Unidad 9: Modularización avanzada
 
 *   **[Makefiles](bloque_1_fundamentos/8_makefiles.md)**: compilación incremental y dependencias.
-*   **[Compilación separada y bibliotecas](bloque_1_fundamentos/8A_compilacion_separada.md)** *(en construcción)*: unidades de traducción, cabeceras y bibliotecas estáticas propias.
-*   **[Tipos de datos abstractos](bloque_3_algoritmos_estructuras/2_tad.md)**: interfaz (`.h`) e implementación (`.c`).
+*   **[Compilación separada y bibliotecas](bloque_1_fundamentos/8A_compilacion_separada.md)**: unidades de traducción, cabeceras y bibliotecas estáticas propias.
+*   **[Tipos de datos abstractos](bloque_3_algoritmos_estructuras/2_tad.md)**: interfaz (`.h`), implementación (`.c`) y disciplina de propiedad (*ownership*).
 *   **[Tipos opacos y encapsulamiento](bloque_4_avanzados/3_opacos.md)**: ocultamiento de información con tipos incompletos.
-*   **[Ownership y TADs](bloque_3_algoritmos_estructuras/2A_ownership_tads.md)**: quién reserva y quién libera en una interfaz.
 
 ### Unidad 10: Recursividad
 
@@ -160,7 +159,7 @@ defensa (semanas 15 y 16).
 ### Unidad 11: Nociones de análisis de algoritmos
 
 *   **[Complejidad algorítmica](bloque_3_algoritmos_estructuras/6_complejidad.md)**: notación O y complejidades típicas.
-*   **[Búsqueda, ordenamiento y medición empírica](bloque_3_algoritmos_estructuras/6B_busqueda_ordenamiento.md)** *(en construcción)*: algoritmos canónicos, contadores y *benchmarking*.
+*   **[Búsqueda, ordenamiento y medición empírica](bloque_3_algoritmos_estructuras/6B_busqueda_ordenamiento.md)**: algoritmos canónicos, contadores y *benchmarking*.
 
 ---
 
@@ -170,7 +169,6 @@ defensa (semanas 15 y 16).
 ### Bloque A: Tipos y representación
 
 *   **[Conversión de tipos (casts)](bloque_2_memoria/9_casts.md)**: promoción entera y conversiones implícitas y explícitas.
-*   **[Localidad, AoS/SoA y representación](bloque_3_algoritmos_estructuras/6A_localidad_representacion.md)**: cómo la disposición de los datos cambia el rendimiento.
 
 ### Bloque B: Estructuras de datos lineales y pruebas
 
