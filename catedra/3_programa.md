@@ -1,296 +1,516 @@
 ---
-title: Programación 1
+title: Programación Estructurada
 short_title: 3 - Programa
-subtitle: ICOMP 2021 - B6003 - UNRN Andina
+subtitle: Programa analítico · Ingeniería en Computación · UNRN Sede Andina
 ---
 
-# Programa Analítico de la Asignatura
-
-Programación I - B6003 es una materia de la carrera de Ingeniería en
-Computación, dictada en la Escuela de Producción y Tecnología de la Sede Andina,
-en San Carlos de Bariloche. La asignatura forma parte del plan de estudios ICOMP
-2021-V7 y se sitúa como una de las primeras materias de formación específica en
-el área de la programación.
+# Programa Analítico de Programación Estructurada
 
 ## Información General
 
-**Sede:** Sede Andina  
-**Localidad:** Bariloche  
-**Escuela:** Escuela de Producción y Tecnología  
+**Sede:** Andina  
+**Localidad:** San Carlos de Bariloche  
+**Escuela de Docencia:** Escuela de Producción, Tecnología y Medio Ambiente  
 **Carrera:** Ingeniería en Computación  
-**Código Guaraní:** B6003  
-**Plan de estudio:** ICOMP 2021 - V9  
-**Ubicación en el plan:** 1º año - 2º Cuatrimestre  
-**Ciclo lectivo:** 2024  
-**Régimen de cursada:** Cuatrimestral  
-**Período de dictado:** 2º Cuatrimestre  
+**Ciclo lectivo:** 2028  
+**Régimen de cursada:** Híbrido síncrono  
 
-**Correlativas vigentes:**  
-- Para cursar: Introducción a Ingeniería en Computación (B6001)  
-- Para rendir: Introducción a Ingeniería en Computación (B6001)
+**Correlativas según plan de estudios:**  
+- Para cursar: Fundamentos de la Ingeniería en Computación (cursada aprobada)  
+- Para aprobar: Fundamentos de la Ingeniería en Computación (materia aprobada)
 
+**Carga horaria semanal:** 6 horas  
 **Carga horaria total:** 96 horas  
 - Teóricas: 48 h  
 - Prácticas: 48 h  
-- Virtuales: 0 h  
-- Estudio extra clase recomendado: 20 h  
+- Estudio extra clase recomendado: 6 h semanales  
 
-**Profesor responsable:** Martín René Vilugrón  
-**Equipo docente:** Miguel Mariguin, Mauro Alejandro Fermín, Daniel Eduardo
-Teira
+**Días y horarios de cursado:** dos encuentros por semana de 3 h cada uno.  
+**Tutorías y consultas:** por email al docente o en el espacio compartido.
 
-### Ubicación en el Plan de Estudios y Correlatividades
-
-Esta materia se cursa en el segundo cuatrimestre del primer año de la carrera.
-Para poder inscribirse y cursarla, es requisito tener la cursada aprobada de
-Introducción a la Ingeniería en Computación (B6001). Para rendir el examen final
-de Programación I, es necesario tener aprobada la materia correlativa mencionada
-anteriormente.
+**Profesor a cargo:** Martín René Vilugrón  
+**Equipo de docencia:** Mauro Alejandro Fermín, Daniel Eduardo Teira, Diego Díaz
 
 ---
 
 ## Fundamentación
 
-La asignatura constituye un pilar fundamental en nuestra carrera universitaria.
-Nuestro objetivo principal es capacitar al estudiante en la adquisición de
-habilidades sólidas en programación, con un enfoque en la correctitud y
-eficiencia en el desarrollo de software de alta calidad desde los primeros pasos
-en la programación.
+La asignatura **Programación Estructurada** constituye un espacio formativo
+medular para el desarrollo del razonamiento algorítmico riguroso y la
+construcción de software con énfasis en la correctitud, la modularidad y la
+calidad. En este nivel, la programación trasciende la mera codificación
+sintáctica para consolidarse como una disciplina de modelado formal de
+soluciones, anclada en el paradigma estructurado y en el análisis de algoritmos.
 
-Esta materia se ha diseñado de manera incremental para garantizar una
-comprensión efectiva de la programación estructurada. Reconocemos que la
-programación es esencial tanto para el desarrollo de software como para la
-implementación de sistemas de hardware. Un diseño apropiado, una implementación
-precisa y la posterior optimización de sistemas son los cimientos de un
-desarrollo exitoso.
+La adopción del lenguaje C proporciona el marco técnico necesario para articular
+conceptos algorítmicos abstractos con el modelo de ejecución subyacente de la
+arquitectura. A través de este entorno, se profundiza en la modularización
+procedimental y recursiva —haciendo explícito el comportamiento del marco de
+pila (*stack frame*)—, en la definición de tipos heterogéneos de datos y en la
+manipulación precisa de memoria mediante indirección y aritmética de punteros.
+Asimismo, la administración controlada de la memoria dinámica en el *heap* y el
+tratamiento de la persistencia mediante flujos de entrada/salida secuencial y de
+acceso aleatorio instruyen al estudiante en la gestión responsable y segura de
+los recursos del sistema.
 
-A través de esta asignatura, preparamos al estudiante para el diseño e
-implementación de soluciones a diversos problemas mediante la definición de
-algoritmos. Además, se abordan los conceptos fundamentales de programación, así
-como las estructuras de datos esenciales. Se introducen tipos simples, tipos
-definidos por el usuario y tipos de datos lineales y no lineales, que permiten
-abordar una amplia variedad de problemas a través de su combinación y variación.
+Para garantizar la robustez del software desarrollado, la asignatura integra de
+manera transversal la calidad de código, la trazabilidad de estados y las
+técnicas instrumentales de depuración e inspección estática y dinámica. De este
+modo, Programación Estructurada dota al estudiante de una base conceptual y
+técnica sólida para diagnosticar comportamientos en tiempo de ejecución, razonar
+sobre la complejidad espacial y temporal de sus soluciones y afrontar el diseño
+de sistemas de software de creciente escala y complejidad.
 
-Nuestro enfoque principal en esta asignatura es el lenguaje de programación C,
-que brinda una base sólida para el desarrollo de software eficiente y de alta
-calidad. Con Programación 1, sentamos las bases para el éxito de nuestros
-estudiantes en su futura trayectoria en el mundo de la programación y la
-informática.
+### Que el alumno logre
+
+- Diseñar arquitecturas modulares mediante procedimientos y funciones, dominando
+  el pasaje de parámetros y la gestión del marco de pila (*stack frame*) en la
+  ejecución de algoritmos recursivos.
+- Modelar tipos de datos estructurados heterogéneos (`struct`) y arreglos
+  multidimensionales, optimizando el alineamiento y el empaquetado espacial en
+  memoria.
+- Manipular direcciones de memoria mediante indirección y aritmética de
+  punteros. Administrar explícitamente el *heap* (alocación y liberación),
+  asegurando la integridad de los recursos y mitigando fugas de memoria
+  (*memory leaks*) o violaciones de segmento.
+- Desarrollar mecanismos de almacenamiento permanente operando sobre
+  descriptores de archivos, ejecutando operaciones de entrada/salida (*streams*)
+  de naturaleza secuencial y de acceso aleatorio a nivel de bytes.
+- Aplicar técnicas instrumentales de *debugging* para la trazabilidad de estado,
+  y determinar la eficiencia asintótica preliminar de los algoritmos
+  desarrollados.
 
 ---
 
 ## Propósitos de la Asignatura
 
-Se ha optado por enmarcar la cátedra en un enfoque actual y moderno que aborda
-tanto técnicas teóricas como prácticas para el desarrollo de habilidades sólidas
-en programación.
+La cátedra se propone:
 
-Nuestro objetivo es que los estudiantes adquieran competencias en programación
-estructurada y sean capaces de aplicar métodos de vanguardia en el campo de la
-informática.
-
-Durante el curso, los estudiantes explorarán y dominarán el manejo de
-estructuras de datos en memoria estática y dinámica, lo que incluye el uso de
-arreglos de una o varias dimensiones y punteros. Estos conceptos son esenciales
-en la programación moderna y se promoverá su aplicación en situaciones reales.
-
-Además, se fomentará el desarrollo de capacidades analíticas, técnicas e
-intuitivas en los estudiantes para que puedan diseñar y analizar la complejidad
-de algoritmos de manera efectiva. Se promoverá la generación de algoritmos
-recursivos como una herramienta fundamental para abordar una variedad de
-problemas. Los estudiantes también aprenderán a utilizar herramientas de
-depuración de algoritmos, lo que es esencial para el desarrollo de software
-robusto.
-
-- Desarrollar competencias en **programación estructurada**.  
-- Aplicar **métodos modernos** en informática.  
-- Dominar el manejo de **estructuras de datos** en memoria estática y dinámica.
-- Fomentar la **capacidad analítica y técnica** para el diseño de algoritmos.  
-- Comprender y aplicar **recursión y depuración** de programas.  
+- **Articular** los fundamentos del paradigma de programación estructurada con
+  el modelo de ejecución en bajo nivel, facilitando la comprensión del mapeo
+  directo entre las estructuras de control abstractas y las operaciones de la
+  máquina.
+- **Instruir** en el diseño modular riguroso y en la modelización de estructuras
+  de datos en memoria estática y dinámica, enfatizando el control estricto sobre
+  el ciclo de vida de los recursos del sistema (*stack* y *heap*), la
+  indirección mediante punteros y la organización interna de tipos compuestos y
+  arreglos multidimensionales.
+- **Capacitar** en la implementación de esquemas de almacenamiento persistente,
+  brindando los fundamentos operativos para la gestión de flujos de
+  entrada/salida de datos de forma secuencial y de acceso aleatorio.
+- **Promover** metodologías sistemáticas de ingeniería y calidad de software,
+  integrando el uso de herramientas instrumentales de depuración (*debugging*),
+  análisis estático/dinámico y control de invariantes para el diagnóstico de
+  fallos en tiempo de ejecución.
+- **Fomentar** el razonamiento algorítmico formal, dotando al estudiante de
+  criterios analíticos para examinar la correctitud lógica, la recursividad y la
+  estimación asintótica preliminar de la eficiencia temporal y espacial de las
+  soluciones implementadas.
 
 ---
 
-## Contenidos Mínimos (según plan de estudio)
+## Contenidos Mínimos (según plan de estudios)
 
-Que los/as estudiantes:
-
-- Adquieran habilidades teóricas y prácticas en la programación estructurada
-- Operen estructuras de datos en memoria estática y dinámica (incluyendo
-  arreglos de una o varias dimensiones) y punteros
-- Adquieran las capacidades analíticas, técnicas e intuitivas para realizar
-  diseños y análisis de la complejidad de los algoritmos. Se propiciará que
-  pueda generar algoritmos recursivos para diferentes problemas y la utilización
-  de herramientas de depuración de algoritmos.
-- Se mostrarán diversos algoritmos de búsqueda y de ordenación, analizando en
-  cada uno su diseño y su complejidad algorítmica a fin de que puedan aplicar su
-  propio análisis y evaluación de los mismos
-
-### Tópicos principales
-
-- Estructuras de control: secuencia, condiciones, iteradores, funciones y
-  parámetros.
-- Entrada y salida estándar.  
-- Tipos definidos por el usuario: registros, vectores, matrices, arreglos
-  n-dimensionales.
-- Punteros y referencias.  
-- Memoria estática y dinámica.  
-- Recursión.  
-- Algoritmos de búsqueda y ordenamiento.  
-- Complejidad, notación O(), depuración.
+Programación estructurada en lenguaje C. Profundización en funciones y
+recursión. Tipos de datos de usuario: registros y arreglos multidimensionales.
+Punteros y referencias. Calidad de Software. Gestión de memoria dinámica:
+alocación y liberación de recursos. Persistencia: entrada/salida de información
+por archivos secuenciales y de acceso aleatorio. Técnicas de depuración de
+código. Nociones de análisis de algoritmos. Estructuras discretas.
 
 ---
 
 ## Propuesta Metodológica
 
-La asignatura consistirá de clases teóricas y clases prácticas.
+La metodología de la asignatura combina el marco conceptual expositivo con una
+dinámica intensiva de laboratorio técnico, concebida para articular la
+formalización algorítmica con la verificación empírica sobre el modelo de
+ejecución en bajo nivel.
 
-En las clases teóricas se desarrollarán los temas del programa de la asignatura,
-incluyendo múltiples ejemplos que faciliten la asimilación de los contenidos
-conceptuales. Mediante ejemplos prácticos se relacionarán cada uno de los temas
-vistos. Se fomentará la interacción del alumno con el objetivo de que logre una
-actitud activa para, a través de su propio razonamiento, logre crear soluciones
-creativas a problemas planteados durante las clases.
+- **Clases teóricas y de conceptualización.** Se orientan a la exposición
+  dialogada de los fundamentos del paradigma estructurado, la descomposición
+  modular, la mecánica del marco de pila (*stack frame*), el modelo de memoria y
+  el análisis asintótico de algoritmos. Se analizan fragmentos de código
+  canónicos e invariantes lógicas, promoviendo el razonamiento deductivo del
+  estudiante para evaluar la correctitud temporal y espacial de las soluciones
+  antes de su implementación.
+- **Clases prácticas y laboratorios de implementación.** Se desarrollan bajo la
+  modalidad de aula-taller, centrada en la resolución de problemas de ingeniería
+  algorítmica en lenguaje C. Las actividades demandan modelar datos
+  heterogéneos, estructurar flujos persistentes de entrada/salida y gestionar de
+  forma segura el ciclo de vida de los recursos en memoria dinámica (*heap*). El
+  trabajo de laboratorio integra de manera obligatoria metodologías sistemáticas
+  de inspección: sesiones guiadas de depuración instrumental (*debugging*),
+  análisis estático de código y verificación de fugas de memoria o accesos
+  inválidos.
+- **Entorno de trabajo, flujo de desarrollo y mediación pedagógica.** La
+  entrega, el seguimiento y la devolución técnica de las prácticas se articulan
+  mediante sistemas de control de versiones distribuido y repositorios en
+  plataformas colaborativas de desarrollo de software. Este flujo promueve
+  prácticas profesionales de trazabilidad, integración y revisión continua de
+  código. Para complementar la presencialidad, se dispondrá de un entorno
+  virtual de aprendizaje que canalizará las discusiones asincrónicas y
+  centralizará el material didáctico, guías de ejercitación y recursos
+  audiovisuales de apoyo.
 
-Mientras que en las clases practicas, se propondrán distintas prácticas para
-favorecer la asimilación de los conceptos vistos en la materia. Al inicio de
-cada práctica el profesor hará una breve explicación de práctica donde se
-propondrán ejemplos similares a los ejercicios propuestos en la práctica.
+### Modalidad virtual y accesibilidad
 
-La distribución de los ejercicios, así como su revisión esta pensado para
-utilizar la herramienta git junto al servicio GitHub. Así como la utilización de
-un espacio de discusión sobre la plataforma para facilitar las comunicaciones de
-manera asíncrona.
+No requiere extensión áulica: las clases son transmitidas en vivo desde el aula
+y también son grabadas para su uso asíncrono.
 
-Para facilitar el cursado de los alumnos, se grabaran todas las clases para que
-estas puedan ser seguidas en cualquier momento.
-
-- **Clases teóricas:** desarrollo de contenidos con ejemplos, fomentando la
-  participación activa.
-- **Clases prácticas:** ejercicios guiados y revisión mediante Git/GitHub.  
-- Grabación de todas las clases para acceso asincrónico.  
-- Espacio de discusión virtual.  
-
-### Accesibilidad
-
-La UNRN implementa políticas de accesibilidad académica, incluyendo
-acompañamiento docente y configuraciones de apoyo específicas.
+La grabación de las clases se hace con un micrófono dedicado y los materiales
+digitales de la cátedra admiten el uso de herramientas especializadas de
+accesibilidad. La cátedra está abierta a los ajustes necesarios a cada caso
+específico, en la medida en que los recursos necesarios estén disponibles.
 
 ---
 
-## Unidades de Aprendizaje
+## Cronograma
 
-### Unidad 1: Lenguaje C base  
-**Semanas:** 1–2  
-**Contenidos:** Introducción al lenguaje C, compilación, tipos de datos, control
-de flujo, funciones y documentación.
-**Prácticas:** Repositorios 1 y 2.  
-**Bibliografía:** Kernighan & Ritchie (1991).  
+| Semana | Práctica | Contenidos |
+| :---: | :---: | --- |
+| 1 | TP 1 | Puesta en marcha y entorno: compilación, toolchain en C, tipos primitivos, operadores (estructuras discretas) y control de flujo. |
+| 2 | TP 2 | Modularidad y pila: funciones, contratos de interfaz, gestión del marco de pila (*stack frame*), pasaje por valor e introducción a técnicas de depuración (*debugging* instrumental y trazabilidad de estado). |
+| 3 | TP 3 | Punteros e indirección: direccionamiento de memoria, operadores `&` y `*`, pasaje por referencia, aritmética básica de punteros y verificación de punteros nulos/inválidos. |
+| 4 | TP 4 | Contigüidad espacial y cadenas: arreglos unidimensionales, decaimiento a punteros (*array-pointer decay*), cadenas de caracteres y aritmética de punteros avanzada. |
+| 5 | TP 5 | Arreglos multidimensionales y calidad de software: matrices, direccionamiento bidimensional, análisis estático de código, estándares de codificación y aserciones. |
+| 6 | Parcial I | Repaso y Evaluación Parcial I (revisión conceptual y prueba práctica en máquina). |
+| 7 | TP 6 | Tipos definidos por usuario (`struct`): registros, uniones, enumeraciones, empaquetado (*packing*), alineamiento de memoria y composición de tipos heterogéneos. |
+| 8 | TP 7 | Gestión de memoria dinámica: asignación y liberación en el *heap* (`malloc`, `calloc`, `realloc`, `free`), mitigación de *memory leaks* y violaciones de segmento. Detección instrumental de fugas. |
+| 9 | TP 8 | Persistencia I (flujos secuenciales): descriptores de archivos, operaciones sobre *streams* a nivel de caracteres y líneas (`fopen`, `fclose`, búferes de E/S). |
+| 10 | TP 9 | Persistencia II (acceso aleatorio y binario): serialización de `struct` a bajo nivel, manipulación de bloques de bytes (`fread`, `fwrite`) y posicionamiento aleatorio (`fseek`, `ftell`). |
+| 11 | Parcial II | Repaso y Evaluación Parcial II (gestión de memoria, registros, punteros y persistencia en bajo nivel). Introducción al TPI. |
+| 12 | TP 10 | Modularización avanzada y proyectos: compilación separada, cabeceras (`.h`), bibliotecas, ocultamiento de información y arquitectura del TPI. |
+| 13 | TP 11 | Recursividad y marco de pila: algoritmos recursivos, condición de parada, consumo espacial en *stack frame*, recursión de cola y derivación inductiva. |
+| 14 | TP 12 | Análisis de algoritmos: nociones de eficiencia asintótica preliminar (notación O), comparación de algoritmos canónicos de búsqueda y ordenamiento elemental. |
+| 15 | Taller TPI | Taller de integración y calidad de software: auditoría de código del TPI, perfilado de memoria, control de fugas residuales y cierre técnico. |
+| 16 | TPI y cierre final | Evaluación final: coloquio / defensa del Trabajo Práctico Integrador y exámenes recuperatorios. |
 
-### Unidad 2: Arreglos y cadenas  
-**Semanas:** 3  
-**Contenidos:** Arreglos unidimensionales, cadenas, modelo de memoria y uso en
-funciones.
-**Práctica:** Repositorio 3.  
-**Bibliografía:** Kernighan & Ritchie (1991); Schildt (2004).  
+---
 
-### Unidad 3: Punteros  
-**Semanas:** 4  
-**Contenidos:** Concepto, aritmética de punteros, relación con arreglos,
-punteros a función.
-**Práctica:** Repositorio 4.  
-**Bibliografía:** Kernighan & Ritchie (1991); Schildt (2004).  
+## Unidades
 
-### Unidad 4: Repaso general #1  
-**Semana:** 5  
-**Contenidos:** Repaso de unidades previas y correcciones.  
-**Práctica:** Revisión de prácticas 1–4.  
+El [apunte](../apunte/indice.md) sigue estas unidades, agrupadas en un bloque por
+instancia de evaluación.
 
-### Unidad 5: Matrices y estructuras  
-**Semana:** 6  
-**Contenidos:** Declaración, inicialización y operaciones con matrices.
-Estructuras (`struct`, `typedef`).
-**Práctica:** Repositorio 5.  
+### Unidad 1: Puesta en marcha, entorno de desarrollo y fundamentos del lenguaje C
 
-### Unidad 6: Archivos  
-**Semana:** 7  
-**Contenidos:** Archivos de texto, lectura, escritura, errores, argumentos del
-programa.
-**Práctica:** Repositorio 6.  
+**Contenidos.** Toolchain de compilación (preprocesador, compilador, ensamblador,
+enlazador). Estructura canónica de un programa en C. Tipos de datos primitivos,
+modificadores de tipo y representación binaria. Operadores lógicos, relacionales
+y operaciones a nivel de bits (máscaras, desplazamientos, estructuras discretas
+booleanas). Estructuras de control de flujo condicional e iterativo.
 
-### Unidad 7: Memoria dinámica  
-**Semana:** 8  
-**Contenidos:** Regiones de memoria, `malloc`, `realloc`, `free`, punteros
-`void*`, ALV.
-**Práctica:** Repositorio 7.  
+**Actividades prácticas.** Configuración del entorno de trabajo en terminal y
+compilación dirigida por línea de comandos utilizando banderas de advertencia
+estrictas (`-Wall`, `-Wextra`, `-pedantic`). Resolución de ejercicios de
+codificación que aplican operadores a nivel de bits para manipulación de
+registros lógicos y emulación de compuertas, combinados con estructuras de
+control para implementar algoritmos numéricos deterministas.
 
-### Unidad 8: Repaso general #2  
-**Semana:** 9  
-**Contenidos:** Repaso previo al segundo parcial.  
-**Práctica:** Revisión prácticas 5–7.  
+### Unidad 2: Modularidad procedimental, funciones y gestión del marco de pila (*stack frame*)
 
-### Unidad 9: Estructuras basadas en nodos  
-**Semana:** 10  
-**Contenidos:** Listas enlazadas, pilas y colas. Uso dinámico de estructuras.  
-**Práctica:** Repositorio 8.  
+**Contenidos.** Principio de descomposición modular. Funciones y procedimientos:
+prototipos, contratos de interfaz, precondiciones y poscondiciones. Mecánica del
+pasaje de parámetros por valor. Alcance (*scope*), visibilidad y tiempo de vida
+de variables (automáticas vs. estáticas). Anatomía del segmento de memoria:
+organización del marco de pila (*stack frame*), variables locales y dirección de
+retorno. Introducción a la depuración instrumental con inspección de registros.
 
-### Unidad 10: Algoritmos recursivos  
-**Semana:** 11  
-**Contenidos:** Recursión, condiciones base, divide y conquista.  
-**Práctica:** Repositorio 9.  
+**Actividades prácticas.** Refactorización de código monolítico en componentes
+modulares independientes bajo contratos funcionales formales. Prácticas de
+laboratorio guiadas con depurador instrumental (`gdb`) para fijar puntos de
+interrupción (*breakpoints*), ejecutar paso a paso e inspeccionar la creación,
+evolución y destrucción de marcos de pila durante llamadas sucesivas a funciones.
 
-### Unidad 11: Análisis y diseño de algoritmos  
-**Semanas:** 12–13  
-**Contenidos:** Complejidad, eficiencia, notación O(), análisis de casos.  
-**Práctica:** Repositorio 10.  
+### Unidad 3: Punteros, direccionamiento de memoria e indirección
 
-### Unidad 12: Algoritmos de búsqueda y ordenamiento  
-**Semanas:** 14–15  
-**Contenidos:** Búsqueda secuencial y binaria, ordenamientos clásicos (burbuja,
-inserción, selección, merge, quick, bogosort).
-**Práctica:** Trabajo integrador final.  
+**Contenidos.** Modelo de direccionamiento de la memoria. Operadores
+fundamentales de indirección y dirección (`*` y `&`). Pasaje de parámetros por
+referencia en C mediante punteros. Punteros nulos, punteros salvajes e
+inicialización defensiva. Aritmética básica de punteros: desplazamientos,
+incrementos y diferencias entre direcciones contiguas. Calificadores de tipo
+aplicados a punteros (`const`).
 
-### Unidad 13: Recuperatorios y cierre  
-**Semana:** 16  
-**Contenidos:** Exposiciones finales y examen recuperatorio.  
+**Actividades prácticas.** Implementación de funciones con múltiples valores de
+retorno efectivos mediante punteros pasados como argumentos de salida. Escritura
+de rutinas de intercambio (*swap*) y mutación de estado externo. Diagnóstico
+deliberado de fallas de segmentación (*segmentation fault*) provocadas por
+desreferencia de punteros nulos o no inicializados, verificando el fallo
+mediante trazas de depuración.
+
+### Unidad 4: Contigüidad espacial, decaimiento de arreglos y cadenas de caracteres
+
+**Contenidos.** Arreglos unidimensionales en memoria: contigüidad espacial,
+cálculo de direcciones base y desplazamientos. Equivalencia operacional entre
+indexación y aritmética de punteros. Decaimiento de arreglos a punteros
+(*array-pointer decay*) en pasaje a funciones. Cadenas de caracteres:
+representación en bajo nivel con terminador nulo (`\0`), literales de cadena en
+segmentos de solo lectura vs. arreglos mutables. Funciones canónicas de
+manipulación de cadenas y riesgos de desbordamiento de búfer.
+
+**Actividades prácticas.** Construcción de funciones de procesamiento y búsqueda
+sobre arreglos unidimensionales empleando sintaxis exclusiva de punteros sin el
+operador de subíndice `[]`. Implementación manual de rutinas seguras para
+copiado, concatenación, longitud y comparación de cadenas de caracteres,
+controlando explícitamente los límites de los búferes receptores para evitar
+escrituras fuera de rango.
+
+### Unidad 5: Arreglos y aseguramiento de la calidad de software
+
+**Contenidos.** Matrices y arreglos multidimensionales: disposición en memoria
+por filas (*row-major order*), cálculo de saltos de desplazamiento (*strides*) y
+direccionamiento bidimensional mediante punteros. Calidad de software: análisis
+estático de código, estándares de estilo y codificación limpia. Verificación
+formal en tiempo de ejecución: aserciones lógicas (`assert.h`) e invariantes de
+bucle.
+
+**Actividades prácticas.** Desarrollo de algoritmos de álgebra matricial
+(multiplicación, transposición y transformaciones geométricas) manipulando
+bloques continuos de memoria y punteros con saltos ponderados por dimensión.
+Instrumentación de aserciones defensivas para validación de precondiciones en
+todas las interfaces de función e integración de herramientas de análisis
+estático en el flujo de compilación para auditar la calidad del código.
+
+### Unidad 6: Tipos de datos definidos por el usuario
+
+**Contenidos.** Registros (`struct`), uniones y enumeraciones. Composición de
+tipos heterogéneos. Alineamiento de memoria y empaquetado (*packing*).
+
+:::{note}
+El programa analítico de origen repite en esta unidad el texto de la Unidad 5;
+los contenidos de arriba salen del cronograma (semana 7) y de los objetivos.
+:::
+
+### Unidad 7: Memoria dinámica
+
+**Contenidos.** Arquitectura del segmento *heap*. Primitivas de reserva y
+desasignación dinámica de memoria: `malloc`, `calloc`, `realloc` y `free`. Ciclo
+de vida y propiedad de los recursos. Manejo defensivo: verificación obligatoria
+del puntero de retorno contra `NULL`. Patologías críticas de memoria: fugas
+(*memory leaks*), uso tras liberación (*use-after-free*), doble liberación
+(*double-free*) y fragmentación. Instrumentación de perfiladores dinámicos
+(*sanitizers*, herramientas de análisis dinámico de memoria).
+
+**Actividades prácticas.** Implementación de estructuras dinámicas de tamaño
+variable (arreglos auto-redimensionables de registros) con gestión explícita del
+ciclo de vida de la memoria. Ejecución obligatoria de suites de análisis
+dinámico sobre los binarios generados para identificar, aislar y corregir fugas
+de memoria y accesos inválidos provocados por mala liberación de bloques en el
+*heap*.
+
+### Unidad 8: Persistencia I: archivos de texto
+
+**Contenidos.** Concepto de flujo (*stream*) y tipos de búfer de E/S.
+Descriptores y tipos de archivo de la biblioteca estándar (`FILE*`). Ciclo de
+vida de un archivo: apertura (`fopen`), modos de acceso (`r`, `w`, `a`), cierre
+(`fclose`) y vaciado de búferes (`fflush`). Detección de fin de archivo (`feof`)
+y control de errores del canal (`ferror`). Operaciones orientadas a caracteres y
+a líneas (`fgetc`, `fputc`, `fgets`, `fputs`).
+
+**Actividades prácticas.** Construcción de filtros y utilitarios de línea de
+comandos que leen, transforman y generan archivos de texto en forma secuencial y
+por bloques de líneas. Programación rigurosa de control de fallas para gestionar
+escenarios donde los recursos no existen, carecen de permisos de lectura o
+presentan truncamientos abruptos durante el procesamiento del flujo.
+
+### Unidad 8: Persistencia II: archivos binarios
+
+**Contenidos.** Archivos en formato binario frente a formato de texto.
+Operaciones de lectura y escritura de bloques contiguos de bytes (`fread`,
+`fwrite`). Serialización y deserialización de estructuras heterogéneas
+(`struct`) a disco. Posicionamiento arbitrario sobre el flujo: manipulación del
+puntero de lectura/escritura (`fseek`, `ftell`, `rewind`). Modos binarios (`rb`,
+`wb`, `r+b`).
+
+**Actividades prácticas.** Implementación de un gestor de base de datos
+elemental basado en un archivo binario de registros de longitud fija. Los
+estudiantes codifican rutinas de alta, baja lógica, consulta y modificación
+directa sobre el archivo sin volcarlo por completo a memoria RAM, utilizando
+saltos relativos con `fseek` y cálculo de desplazamientos por bloque de bytes.
+
+### Unidad 9: Modularización avanzada
+
+**Contenidos.** Compilación separada, cabeceras (`.h`), bibliotecas,
+ocultamiento de información y arquitectura de un proyecto.
+
+:::{note}
+El programa analítico de origen deja esta unidad sin texto; los contenidos de
+arriba salen del cronograma (semana 12).
+:::
+
+### Unidad 10: Recursividad
+
+**Contenidos.** Paradigma de resolución por recursión: caso base (condición de
+parada) y caso inductivo. Recursión lineal, múltiple y recursión de cola (*tail
+recursion*). Mecánica y consumo de recursos en la pila de llamadas (*call
+stack*): acumulación de marcos de pila y riesgo de desbordamiento (*stack
+overflow*). Comparación de costos espaciales y temporales entre soluciones
+iterativas y recursivas.
+
+**Actividades prácticas.** Codificación de algoritmos canónicos de divide y
+vencerás sobre secuencias y números enteros. Inspección paso a paso en el
+depurador instrumental (`gdb`) para visualizar el crecimiento volumétrico de la
+pila de llamadas durante la fase de despliegue recursivo y su liberación durante
+el retorno, calculando empíricamente la profundidad máxima tolerada antes del
+colapso del segmento de memoria.
+
+### Unidad 11: Nociones de análisis de algoritmos
+
+**Contenidos.** Medición de desempeño algorítmico: tiempo de ejecución frente a
+orden de crecimiento asintótico. Notación formal *O* grande: caracterización de
+complejidades típicas ($O(1)$, $O(\log n)$, $O(n)$, $O(n \log n)$, $O(n^2)$).
+Algoritmos canónicos de búsqueda (secuencial y binaria sobre datos ordenados).
+Algoritmos canónicos de ordenamiento cuadrático (inserción, selección, burbuja).
+
+**Actividades prácticas.** Implementación y *benchmarking* de algoritmos de
+búsqueda y ordenamiento sobre conjuntos de datos sintéticos generados en memoria
+dinámica de tamaño variable. Medición del tiempo real de CPU e instrumentación de
+contadores de operaciones críticas (comparaciones e intercambios) para
+confrontar los resultados empíricos con las cotas asintóticas teóricas deducidas
+analíticamente.
+
+---
+
+## Bibliografía
+
+- Vilugrón, M. R. (2026). *Programación estructurada y gestión de recursos en
+  lenguaje C: De los fundamentos algorítmicos al modelo de ejecución*. Cátedra de
+  Programación Estructurada, Escuela de Producción, Tecnología y Medio Ambiente,
+  Universidad Nacional de Río Negro. <https://ingcom-unrn-p1.github.io/>
+
+### Bibliografía complementaria
+
+- Aho, A. V., Hopcroft, J. E., & Ullman, J. D. (1988). *Estructuras de datos y
+  algoritmos*. Addison-Wesley Iberoamericana.
+- Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022).
+  *Introduction to algorithms* (4.ª ed.). MIT Press.
+- Kernighan, B. W., & Ritchie, D. M. (1991). *El lenguaje de programación C*
+  (2.ª ed.). Prentice Hall Hispanoamericana.
+- King, K. N. (2008). *C programming: A modern approach* (2.ª ed.). W. W. Norton
+  & Company.
+- Seacord, R. C. (2020). *Effective C: An introduction to professional C
+  programming*. No Starch Press.
+- Sedgewick, R. (1998). *Algorithms in C, parts 1-4: Fundamentals, data
+  structures, sorting, searching* (3.ª ed.). Addison-Wesley Professional.
 
 ---
 
 ## Evaluación
 
-### Evaluación Formativa
-- Trabajos Prácticos (TP) semanales.  
-- Calificación cualitativa: *OK*, *A corregir* o *Rechazado*.  
-- Uso de herramientas de análisis de código automatizadas.  
+El régimen de evaluación contempla instancias formativas continuas y sumativas
+de acreditación individual, estructuradas en:
 
-### Evaluación Sumativa
-- Dos exámenes escritos.  
-- Contribuyen a la nota final.  
+1. **Evaluaciones parciales individuales (2):** pruebas prácticas sincrónicas en
+   laboratorio sobre máquina, orientadas a la resolución de problemas
+   algorítmicos en lenguaje C, bajo un entorno controlado sin acceso a redes de
+   asistencia ni herramientas de generación automática.
+2. **Trabajos prácticos de laboratorio (TP1 a TP12):** guías de ejercitación
+   semanales obligatorias, entregadas mediante sistemas de control de versiones,
+   destinadas al afianzamiento progresivo de los núcleos temáticos y a la
+   evaluación formativa continua.
+3. **Trabajo Práctico Integrador (TPI):** proyecto de desarrollo de software
+   modular en lenguaje C que sintetiza el dominio de tipos heterogéneos, gestión
+   explícita del *heap*, persistencia en bajo nivel y compilación separada. La
+   acreditación del TPI exige la superación de análisis estático/dinámico
+   automatizado y la aprobación de una **defensa técnica individual sincrónica**
+   (coloquio en máquina con trazabilidad de memoria e implementación de
+   modificaciones en vivo).
+4. **Instancias de recuperación:** exámenes recuperatorios al cierre del período
+   lectivo para quienes no alcancen la calificación mínima en los parciales o
+   deban regularizar la asignatura.
 
 ### Promoción
-- Escala: Promoción 7 - Promoción.  
-- Se permite 1 TP pendiente de corrección.  
 
-### Modalidad Libre
-1. Resolver ejercicio base en C indicado por la cátedra.  
-2. Desarrollar y justificar el código en examen oral.  
+La asignatura puede promocionarse sin examen final. El estudiante accede a la
+promoción directa al cumplir la totalidad de las siguientes condiciones:
 
-### Requisitos de Aprobación
-- Entregar todos los TP dentro del plazo.  
-- Ambos parciales en la misma condición.  
+- Registrar una asistencia no inferior al **75 %** en las clases
+  teórico-prácticas presenciales.
+- Obtener una calificación igual o superior a **siete (7)** puntos en cada una
+  de las dos evaluaciones parciales en su primera instancia (sin computar
+  recuperatorios para la vía de promoción directa).
+- Aprobar el **100 % de los trabajos prácticos de laboratorio (TP1 a TP12)** en
+  tiempo y forma según el cronograma de cátedra.
+- Aprobar el **Trabajo Práctico Integrador (TPI)** con una calificación igual o
+  superior a **siete (7)** puntos, habiendo superado satisfactoriamente la
+  defensa individual sincrónica en máquina y las pruebas automatizadas de
+  integridad de memoria.
 
-### Fechas Tentativas
-- Parcial 1: semana 5  
-- Parcial 2: semana 10  
-- Evaluación final o proyecto: semana 15  
-- Recuperatorio: semana 16  
+La calificación final de promoción se calcula mediante el promedio ponderado de
+los hitos evaluativos:
+
+$$
+\text{Calificación final} = 0{,}35 \cdot \text{Parcial I} + 0{,}35 \cdot \text{Parcial II} + 0{,}30 \cdot \text{Defensa TPI}
+$$
+
+Si el estudiante no alcanza los 7 puntos en la defensa del TPI pero demuestra
+autoría básica (nota entre 4 y 6), no promociona: retiene su condición de alumno
+regular y deberá rendir el examen final ordinario en un turno posterior.
+
+### Requisitos de acreditación (regularidad)
+
+El estudiante obtiene la condición de **regular** si cumple los siguientes
+requisitos:
+
+- Registrar una asistencia no inferior al **75 %** a las clases presenciales
+  teórico-prácticas.
+- Obtener una calificación mínima de **cuatro (4)** puntos en cada una de las dos
+  evaluaciones parciales (semana 6 y semana 11), o en sus respectivas instancias
+  de recuperatorio (semana 16).
+- Contar con al menos el **80 %** de los trabajos prácticos de laboratorio (TP1
+  a TP12) aprobados en tiempo y forma.
+- **Entrega formal del Trabajo Práctico Integrador (TPI):** remitir el
+  repositorio del proyecto con la especificación funcional completa, compilación
+  libre de advertencias (`-Wall -Wextra`) y verificación limpia ante pruebas de
+  análisis dinámico (`-fsanitize=address,undefined` / suites automatizadas de
+  cátedra).
+
+*Régimen para estudiantes regulares:* el estudiante regular **no rinde la
+defensa del TPI durante el cuatrimestre**. Esto se hará en un turno ordinario de
+examen final; en dicho examen se podrá tomar algún tipo de evaluación
+complementaria, escrita u oral, de ser necesario.
+
+### Fechas tentativas de evaluaciones
+
+El cronograma de evaluaciones se estructura por semanas lectivas respecto del
+calendario académico cuatrimestral vigente:
+
+- **Evaluación Parcial I:** semana 6.
+- **Evaluación Parcial II:** semana 11.
+- **Lanzamiento y especificación del TPI:** semana 11.
+- **Taller de integración y primer turno de defensas del TPI:** semana 15.
+- **Exámenes recuperatorios (Parcial I y II) y defensas finales del TPI:**
+  semana 16.
+- **Entregas de trabajos prácticos semanales:** frecuencia semanal continua, con
+  fecha límite fijada al finalizar la clase práctica de la semana siguiente.
 
 ---
 
-## Bibliografía General
+## Política sobre el uso de herramientas generativas e inteligencia artificial (LLMs)
 
-- **Obligatoria:**  
-  - *El lenguaje de programación C*, 2ª Ed. – B. W. Kernighan, D. M. Ritchie
-    (1991).
-  - *C Manual de referencia*, 4ª Ed. – H. Schildt (2004).  
+La resolución autónoma de problemas algorítmicos y el control explícito sobre el
+modelo de ejecución constituyen requisitos formativos indispensables de la
+asignatura. La programación en bajo nivel demanda internalizar modelos mentales
+que solo se consolidan mediante la práctica deliberada, la depuración
+sistemática y el error propio; prescindir de este proceso anula la adquisición
+de las competencias fijadas en el plan de estudios.
 
-- **Complementaria:** No aplica.  
+No obstante, la cátedra reconoce la relevancia contemporánea de estas
+herramientas en el ejercicio profesional. Por ello, se admite su consulta como
+soporte pedagógico complementario bajo un estricto principio de transparencia
+(*disclosure*): todo uso de asistentes generativos debe declararse de forma
+explícita, detallando el propósito y el alcance de la interacción (por ejemplo,
+clarificación conceptual o análisis de errores). Esta trazabilidad permite al
+equipo docente identificar bloqueos cognitivos y calibrar las intervenciones
+didácticas.
+
+Bajo ninguna circunstancia el *disclosure* convalida la delegación en la autoría
+del código fuente, el cual debe ser producido íntegramente por el estudiante. El
+uso no declarado, así como la delegación de soluciones en evaluaciones parciales
+o en el Trabajo Práctico Integrador (TPI), se encuentra terminantemente
+prohibido.
+
+Los lineamientos operativos detallados, los protocolos de auditoría técnica
+forense, los criterios de verificación sincrónica y las penalidades aplicables
+se rigen de manera vinculante por el [Acuerdo de Cursada](2_pacto.md).
