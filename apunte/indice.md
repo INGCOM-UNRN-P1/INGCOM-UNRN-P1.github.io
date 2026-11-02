@@ -1,10 +1,17 @@
 ---
 title: Índice del Apunte
 short_title: Índice
-subtitle: Índice estructurado del material didáctico por bloques conceptuales
+subtitle: Programación estructurada y gestión de recursos en lenguaje C. De los fundamentos algorítmicos al modelo de ejecución
 ---
 
 # Índice Temático del Apunte
+
+**Programación estructurada y gestión de recursos en lenguaje C: De los fundamentos algorítmicos al modelo de ejecución.** Cátedra de Programación Estructurada.
+
+El hilo del apunte va de los fundamentos algorítmicos (secuencia, selección,
+iteración y descomposición en funciones) al modelo de ejecución de un programa
+en C: cómo viven sus datos en la pila y en el heap, quién es dueño de cada
+recurso (memoria, archivos) y cuándo se libera.
 
 > **Prerrequisitos**: Una computadora con Windows o GNU/Linux y disposición para compilar ejemplos en Linux/WSL2.
 >

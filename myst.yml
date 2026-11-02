@@ -1,7 +1,7 @@
 version: 1
 
 site:
-  title: Programación 1 - UNRN Andina
+  title: Programación estructurada y gestión de recursos en lenguaje C
   template: book-theme
   options:
     logo: ./images/unrn-p1_big.svg
@@ -11,8 +11,10 @@ site:
     footer: footer.md
 project:
   github: https://github.com/INGCOM-UNRN-P1/INGCOM-UNRN-P1.github.io
-  title: Programación 1
-  description: Sitio de la cátedra B6003 de Ingeniería en Computación
+  title: "Programación estructurada y gestión de recursos en lenguaje C: De los fundamentos algorítmicos al modelo de ejecución"
+  short_title: Programación estructurada en C
+  subtitle: Cátedra de Programación Estructurada
+  description: "Programación estructurada y gestión de recursos en lenguaje C: De los fundamentos algorítmicos al modelo de ejecución. Cátedra de Programación Estructurada (B6003, Ingeniería en Computación, UNRN Sede Andina)."
   authors:
     - name: Martín René Vilugrón
       email: mrvilugron@unrn.edu.ar
@@ -32,7 +34,7 @@ project:
   exports:
     - format: pdf
       template: plain_latex_book
-      output: programacion1-apunte.pdf
+      output: programacion-estructurada-c.pdf
   toc:
     - file: readme.md
     - title: Cátedra
