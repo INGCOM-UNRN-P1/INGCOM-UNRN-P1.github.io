@@ -154,6 +154,38 @@ Es una práctica habitual en C que las funciones que devuelven punteros retornen
 comprobar si un puntero es `NULL` antes de intentar desreferenciarlo (usar el
 operador `*` sobre él).
 
+::::{grid} 1 1 2 2
+:::{card} ❌ Antipatrón: Puntero salvaje o desreferencia ciega
+```c
+int *ptr; // Basura en stack (puntero salvaje)
+
+// PELIGRO: Desreferencia de dirección arbitraria
+// Escribe en memoria no mapeada -> Segfault o corrupción
+*ptr = 100;
+
+int *origen = NULL;
+// PELIGRO: Desreferencia sin verificar nulidad
+*origen = 42; // Fallo de página asegurado
+```
+:::
+
+:::{card} ✅ Idiomático: Inicialización defensiva y guarda de nulidad
+```c
+int variable = 100;
+int *ptr = &variable; // Dirección válida comprobada
+
+int *origen = NULL; // Estado nulo explícito y seguro
+
+// Guarda defensiva antes de desreferenciar
+if (origen != NULL) {
+    *origen = 42;
+} else {
+    fprintf(stderr, "Aviso: puntero nulo recibido.\n");
+}
+```
+:::
+::::
+
 :::{figure} 2/punteros_null.svg
 :label: fig-punteros-null
 :align: center

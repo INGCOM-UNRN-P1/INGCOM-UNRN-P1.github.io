@@ -991,6 +991,32 @@ vulnerabilidades de seguridad, como la **ejecución de código arbitrario**, si 
 atacante diseña la `entrada_maliciosa` para sobrescribir la dirección de retorno
 de la función con la dirección de su propio código malicioso.
 
+::::{grid} 1 1 2 2
+:::{card} ❌ Antipatrón: `strcpy` sin acotación de capacidad
+```c
+char destino[16];
+const char *origen = "Cadena excesivamente larga para el buffer";
+
+// DESBORDAMIENTO: strcpy no recibe la capacidad del búfer.
+// Sobrescribe bytes adyacentes en el stack frame -> UB o segfault.
+strcpy(destino, origen);
+```
+:::
+
+:::{card} ✅ Idiomático: Copia acotada con `snprintf` en C11
+```c
+char destino[16];
+const char *origen = "Cadena excesivamente larga para el buffer";
+
+// SEGURO: snprintf respeta el límite físico y GARANTIZA el terminador '\0'.
+int escritos = snprintf(destino, sizeof(destino), "%s", origen);
+if (escritos < 0 || (size_t)escritos >= sizeof(destino)) {
+    // Manejar el truncamiento de forma explícita y controlada
+}
+```
+:::
+::::
+
 (cadenas-seguras-la-solucion-del-tamano-explicito)=
 ### Cadenas Seguras: La Solución del Tamaño Explícito
 

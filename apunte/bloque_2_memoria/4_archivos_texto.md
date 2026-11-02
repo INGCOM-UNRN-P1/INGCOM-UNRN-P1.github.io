@@ -168,6 +168,41 @@ no) , o algún fallo en el medio de almacenamiento en sí.
 :::
 <!-- {important} ¡La verificación con `NULL` es obligatoria! -->
 
+::::{grid} 1 1 2 2
+:::{card} ❌ Antipatrón: Apertura ciega y fuga de descriptor
+```c
+// PELIGRO: Uso de stream sin validar NULL y sin invocar fclose
+FILE *f = fopen("datos.txt", "r");
+char linea[128];
+
+// Si el archivo no existe, f es NULL: Provoca Segmentation Fault
+fgets(linea, sizeof(linea), f);
+
+// El descriptor y búfer quedan abiertos en el kernel (Resource Leak)
+```
+:::
+
+:::{card} ✅ Idiomático: Guarda temprana y liberación garantizada
+```c
+FILE *f = fopen("datos.txt", "r");
+if (f == NULL) {
+    perror("Error al abrir datos.txt");
+    return 1;
+}
+
+char linea[128];
+if (fgets(linea, sizeof(linea), f) != NULL) {
+    printf("Primera línea: %s", linea);
+}
+
+// Cierre garantizado del recurso y verificación de flush
+if (fclose(f) != 0) {
+    perror("Error al cerrar archivo");
+}
+```
+:::
+::::
+
 La sintaxis, definida en `<stdio.h>`, es la siguiente:
 
 :::{code-block}c

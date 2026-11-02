@@ -758,6 +758,37 @@ scanf(" %c", &inicial); // El espacio antes de %c limpia el buffer de stdin
 :::
 <!-- {code-block} c -->
 
+##### Pares contrastados: Errores comunes con `scanf`
+
+A diferencia de funciones de entrada en lenguajes de más alto nivel, `scanf` no recibe valores sino direcciones de memoria donde escribir, y devuelve la cantidad de conversiones asignadas con éxito. Omitir el operador `&` o ignorar el retorno de `scanf` constituye una de las fuentes principales de fallos en programas iniciales en C:
+
+::::{grid} 1 1 2 2
+:::{card} ❌ Antipatrón: Omisión de `&` y lectura ciega
+```c
+int valor;
+// ERROR: pasa el valor indeterminado de 'valor' como dirección.
+// Provoca violación de segmento (Segmentation Fault) o corrupción.
+scanf("%d", valor);
+
+// ERROR: no valida si el usuario ingresó letras en lugar de números.
+printf("Leído: %d\n", valor);
+```
+:::
+
+:::{card} ✅ Idiomático: Paso de dirección y validación de retorno
+```c
+int valor = 0;
+// CORRECTO: &valor pasa la dirección de memoria exacta.
+// Se valida que scanf haya concretado exactamente 1 conversión.
+if (scanf("%d", &valor) != 1) {
+    fprintf(stderr, "Error: entrada no numérica o fin de archivo.\n");
+    return 1;
+}
+printf("Leído exitosamente: %d\n", valor);
+```
+:::
+::::
+
 ---
 
 ## Ejercicios de Autoevaluación

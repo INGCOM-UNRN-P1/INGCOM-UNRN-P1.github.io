@@ -112,6 +112,36 @@ else
 :::
 <!-- {code-block} c -->
 
+##### Pares contrastados: Asignación accidental frente a igualdad relacional
+
+Uno de los errores más insidiosos en C consiste en utilizar el operador de asignación simple (`=`) en lugar del operador de comparación de igualdad (`==`) dentro de la expresión de guarda:
+
+::::{grid} 1 1 2 2
+:::{card} ❌ Antipatrón: Asignación en la guarda (`=`)
+```c
+int estado = 5;
+
+// ERROR: Asigna 0 a estado. La expresión completa evalúa a 0 (falso).
+// La rama verdadera NUNCA se ejecutará y el valor original se destruye.
+if (estado = 0) {
+    printf("El estado es inactivo\n");
+}
+```
+:::
+
+:::{card} ✅ Idiomático: Comparación relacional explícita (`==`)
+```c
+int estado = 5;
+
+// CORRECTO: Evalúa la igualdad lógica sin mutar la variable.
+// El compilador con -Wall emite advertencia si detecta '=' dentro de if.
+if (estado == 0) {
+    printf("El estado es inactivo\n");
+}
+```
+:::
+::::
+
 (bifurcacion-multiple-con-switch)=
 #### Bifurcación Múltiple con `switch`
 
