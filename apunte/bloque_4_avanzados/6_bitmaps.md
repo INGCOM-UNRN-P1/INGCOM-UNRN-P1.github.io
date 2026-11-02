@@ -504,3 +504,44 @@ las especificaciones del formato al pie de la letra. Afortunadamente, el formato
 BMP utiliza el orden little-endian, el mismo que usan las arquitecturas x86 y
 ARM modernas, por lo que generalmente no necesitamos preocuparnos por la
 conversión del orden de bytes.
+
+## Ejercicios de Autoevaluación
+
+### Ejercicio 1: Cálculo del relleno de fila (*Stride Padding*)
+En el formato BMP de 24 bits (RGB), cada fila de píxeles debe redondearse hacia arriba para que su ancho en bytes sea múltiplo exacto de 4.
+Calculá el tamaño en bytes de una fila y el relleno requerido para una imagen de 10 píxeles de ancho.
+
+#### Solución comentada
+Cada píxel en 24 bits ocupa 3 bytes (BGR).
+- Ancho en bytes sin relleno: $10 \times 3 = 30$ bytes.
+- El múltiplo de 4 superior más próximo a 30 es 32 ($32 = 8 \times 4$).
+- Relleno requerido (*padding*): $32 - 30 = 2$ bytes nulos al final de cada fila.
+- En código C, la fórmula estándar es:
+  `int padding = (4 - (ancho * 3) % 4) % 4;`
+  Para `ancho = 10`: `(4 - 30 % 4) % 4 = (4 - 2) % 4 = 2`.
+
+### Ejercicio 2: Inversión vertical de coordenadas en BMP
+¿Por qué en los archivos BMP con altura positiva (`biHeight > 0`) la primera fila escrita en el archivo corresponde a la parte inferior de la imagen?
+
+#### Solución comentada
+Históricamente, el formato BMP almacena las imágenes en orden *bottom-up* (desde la esquina inferior izquierda hacia la superior derecha). Si `biHeight` es un entero positivo, la fila 0 del arreglo de bytes es la línea basal inferior de la pantalla. Para trabajar en orden natural *top-down*, la especificación permite definir un valor negativo para la altura (`biHeight < 0`), indicando que los píxeles inician en la esquina superior izquierda.
+
+## Glosario
+
+:::{glossary}
+BMP
+: Formato estándar de mapa de bits de Windows (*Bitmap Picture*) para almacenamiento raster sin pérdida de imágenes digitales.
+
+Cabecera DIB (*Device-Independent Bitmap*)
+: Bloque de metadatos de un archivo BMP que describe las dimensiones espaciales, el espacio de color y la profundidad de bits de la imagen.
+
+Stride Padding
+: Relleno de bytes alineadores introducido al final de cada fila de píxeles para garantizar que el desplazamiento de cada línea sea múltiplo de 4 bytes.
+
+BGR
+: Convención de ordenamiento de canales de color en BMP (Azul, Verde, Rojo), en contraste con el estándar web habitual RGB.
+:::
+
+## Síntesis y Resumen
+
+El procesamiento de mapas de bits BMP consolida el dominio de la manipulación binaria en C: exige empaquetar cabeceras con alineamiento riguroso de 2 y 4 bytes, gestionar dinámicamente la memoria para arreglos bidimensionales de píxeles y calcular el relleno de alineamiento de fila para satisfacer las restricciones impuestas por la especificación del formato.

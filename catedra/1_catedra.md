@@ -1,5 +1,5 @@
 ---
-title: Introducción a Programación 1
+title: Introducción a Programación Estructurada
 short_title: 1 - Introduccion
 subtitle: Los terminos, condiciones y temas del cuatrimestre.
 ---

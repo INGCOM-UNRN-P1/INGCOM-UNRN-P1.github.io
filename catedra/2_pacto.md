@@ -4,9 +4,9 @@ short_title: 2 - Pacto
 subtitle: Los terminos y condiciones aceptados.
 ---
 
-# Contrato de Cursada - Programación 1
+# Contrato de Cursada - Programación Estructurada
 
-Yo, [Nombre del Alumno], al iniciar la cursada de Programación 1, entiendo y me
+Yo, [Nombre del Alumno], al iniciar la cursada de Programación Estructurada, entiendo y me
 comprometo a cumplir con los siguientes términos y condiciones establecidos por
 la cátedra.
 
@@ -63,7 +63,7 @@ la cátedra.
 ---
 
 Al aceptar este contrato, confirmo que he leído y comprendido las expectativas y
-responsabilidades para la cursada de Programación 1.
+responsabilidades para la cursada de Programación Estructurada.
 
 **Firma:**
 

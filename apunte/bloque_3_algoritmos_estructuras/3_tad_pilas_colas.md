@@ -1970,6 +1970,29 @@ tempranamente.
 :::
 <!-- {tip} -->
 
+## Glosario
+
+:::{glossary}
+Pila (*Stack*)
+: Estructura de datos lineal con disciplina de acceso LIFO (*Last In, First Out*), donde las inserciones y extracciones ocurren exclusivamente en el extremo superior (*top*).
+
+Cola (*Queue*)
+: Estructura de datos lineal con disciplina de acceso FIFO (*First In, First Out*), donde los elementos ingresan por el extremo posterior (*rear*) y se extraen por el frente (*front*).
+
+Búfer circular (*Ring Buffer*)
+: Arreglo de tamaño fijo cuyos índices avanzan de forma modular mediante el operador resto (`%`), optimizando la implementación de colas acotadas sin reubicación de memoria ($O(1)$ inserción y extracción).
+
+Cola de doble extremo (*Deque*)
+: Estructura lineal generalizada que permite operaciones eficientes de inserción y extracción en ambos extremos (*front* y *rear*).
+
+Subdesbordamiento (*Underflow*)
+: Condición de error producida al intentar extraer o consultar un elemento de una pila o cola vacía.
+:::
+
+## Síntesis y Resumen
+
+Las pilas y colas ejemplifican la separación entre contrato abstracto e implementación concreta. Mientras que la interfaz pública provee operaciones atómicas de costo amortizado $O(1)$, la representación interna puede resolverse mediante arreglos dinámicos contiguos con realocación geométrica o nodos enlazados dispersos, seleccionando la estrategia idónea según la frecuencia de acceso, el consumo de memoria y la localidad temporal.
+
 % deckard export apunte: inicio (generado: no editar a mano)
 :::{seealso} Ejercicios para practicar
 - **[Estructuras de Datos Dinámicas](https://ingcom-unrn-p1.github.io/enunciados/tema-estructuras-datos)**: 6 ejercicios en el banco de enunciados.

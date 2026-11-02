@@ -429,6 +429,80 @@ tipos multibyte a un formato estándar, como el orden de bytes de red
 :::
 <!-- {warning} Cuestiones Críticas de Portabilidad -->
 
+## Ejercicios de Autoevaluación
+
+### Ejercicio 1: Navegación y actualización in-place con `fseek`
+Un archivo binario contiene registros homogéneos contiguos del tipo `struct Sensor { uint32_t id; float calibracion; };`. Escribí una función que reciba el flujo de archivo y modifique la calibración del registro ubicado en la posición `n` (con base 0), retornando `true` si la operación se concretó con éxito.
+
+#### Solución comentada
+```c
+#include <stdio.h>
+#include <stdint.h>
+#include <stdbool.h>
+
+struct Sensor {
+    uint32_t id;
+    float calibracion;
+};
+
+bool actualizar_calibracion(FILE *archivo, long n, float nueva_calib) {
+    if (archivo == NULL || n < 0) return false;
+
+    // Desplazamiento exacto al inicio del registro n
+    long offset = n * (long)sizeof(struct Sensor);
+    if (fseek(archivo, offset, SEEK_SET) != 0) return false;
+
+    struct Sensor s;
+    if (fread(&s, sizeof(struct Sensor), 1, archivo) != 1) return false;
+
+    s.calibracion = nueva_calib;
+
+    // Regresar el puntero de archivo al inicio del registro para sobrescribirlo
+    if (fseek(archivo, offset, SEEK_SET) != 0) return false;
+
+    if (fwrite(&s, sizeof(struct Sensor), 1, archivo) != 1) return false;
+
+    return true;
+}
+```
+
+### Ejercicio 2: El peligro del volcado crudo con punteros internos
+Explicá por qué la siguiente estructura no puede serializarse en un archivo binario mediante una única invocación a `fwrite(&emp, sizeof(Empleado), 1, f);`:
+
+```c
+typedef struct {
+    uint32_t id;
+    char *nombre; // Puntero a bloque en el heap
+} Empleado;
+```
+
+#### Solución comentada
+`fwrite` escribe los bytes físicos tal cual residen en la estructura en memoria. En el caso de `char *nombre`, se guardará el valor de la dirección virtual en memoria donde residen los caracteres en la máquina actual (un entero de 8 bytes como `0x55aa1240`).
+Al volver a abrir el archivo en otra ejecución o en otra máquina, esa dirección apuntará a memoria no mapeada o a datos arbitrarios, produciendo punteros colgantes y accesos inválidos. Para persistir datos dinámicos es obligatorio realizar una **serialización profunda**: escribir la longitud de la cadena y luego sus bytes componentes, restaurando el bloque mediante `malloc` al deserializar.
+
+## Glosario
+
+:::{glossary}
+`fread`
+: Función de biblioteca estándar de C que lee bloques contiguos de bytes crudos desde un flujo `FILE *` a un búfer de memoria.
+
+`fwrite`
+: Función de biblioteca estándar que transfiere una cantidad fija de bytes crudos desde la memoria principal hacia un flujo de archivo.
+
+`fseek`
+: Reposiciona el cursor o puntero de posición de un flujo `FILE *` sumando un desplazamiento relativo a `SEEK_SET`, `SEEK_CUR` o `SEEK_END`.
+
+`ftell`
+: Retorna la posición actual (offset en bytes desde el inicio) del cursor dentro del flujo de archivo.
+
+Endianness
+: Ordenamiento de los bytes que componen una palabra numérica multibyte en la arquitectura del microprocesador (Little-endian vs Big-endian).
+:::
+
+## Síntesis y Resumen
+
+La persistencia binaria permite el almacenamiento compacto y el acceso aleatorio de alto rendimiento mediante `fseek` y `ftell`. No obstante, el volcado crudo de memoria impone riesgos críticos de compatibilidad vinculados al alineamiento de estructuras (*padding*), el *endianness* de la CPU y la invalidez de punteros virtuales fuera del proceso emisor. Los formatos binarios de ingeniería deben desacoplar la representación interna en C del protocolo de almacenamiento en disco.
+
 % deckard export apunte: inicio (generado: no editar a mano)
 :::{seealso} Ejercicios para practicar
 - **[Compresión de Datos](https://ingcom-unrn-p1.github.io/enunciados/tema-compresion-datos)**: 20 ejercicios en el banco de enunciados.

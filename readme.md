@@ -1,5 +1,5 @@
 ---
-title: Bienvenida a Programación 1
+title: Bienvenida a Programación Estructurada
 authors:
   - name: Martín René Vilugrón
     linkedin: https://www.linkedin.com/in/martinvilu/
@@ -13,9 +13,9 @@ affiliations:
 
 ---
 
-# Bienvenidos a Programación 1
+# Bienvenidos a Programación Estructurada
 
-Les damos la bienvenida a la cursada de Programación 1, una materia fundamental
+Les damos la bienvenida a la cursada de Programación Estructurada, una materia fundamental
 del primer año de la carrera de Ingeniería en Computación de la [Universidad
 Nacional de Río Negro](https://www.unrn.edu.ar).
 
