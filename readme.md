@@ -181,3 +181,7 @@ mejoras visuales también!
 
 - A [gonmolina](https://github.com/gonmolina) por la ayuda inicial con MyST
   Markdown.
+
+## Contacto
+
+Martín René Vilugrón - mrvilugron@unrn.edu.ar - Ingeniería en Computación UNRN Andina
