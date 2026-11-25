@@ -82,6 +82,157 @@ while (i < n)
 :::
 <!-- {code-block}c -->
 
+(idiomatico-recorrido-inverso)=
+##### Recorrido hacia atrás
+
+Recorrer un arreglo desde el último elemento hasta el primero parece la versión
+espejada del lazo anterior, pero con un índice `size_t` la simetría engaña. El
+ejemplo es una función que busca la **última** aparición de un valor, adaptada
+de {cite:t}`priver_iterating_2026`:
+
+:::{code-block}c
+:linenos:
+bool buscar_ultimo(size_t n, const int *valores, int buscado,
+                   size_t *posicion);
+
+:::
+<!-- {code-block}c -->
+
+**Incorrecto: invertir el lazo hacia adelante.**
+:::{code-block}c
+:linenos:
+for (size_t i = n - 1; i >= 0; i--)
+{
+    // Buscar en valores[i]
+}
+
+:::
+<!-- {code-block}c -->
+
+La condición `i >= 0` es **siempre verdadera** para un tipo sin signo; GCC lo
+advierte con `-Wextra`: `comparison of unsigned expression in '>= 0' is always
+true [-Wtype-limits]`. Cuando `i` llega a 0, `i--` lo lleva a `SIZE_MAX` y el
+lazo sigue, leyendo fuera del arreglo. Si `n` vale 0, el problema aparece antes:
+`n - 1` ya es `SIZE_MAX` en la inicialización.
+
+**Incorrecto: pasar a un índice con signo.**
+:::{code-block}c
+:linenos:
+for (ssize_t i = n - 1; i >= 0; i--)
+{
+    // Buscar en valores[i]
+}
+
+:::
+<!-- {code-block}c -->
+
+Funciona en la práctica, pero trae problemas propios:
+
+- El índice con signo se mezcla con `size_t` en las expresiones, y las
+  conversiones aritméticas usuales lo convierten a sin signo: una comparación
+  como `i < n` deja de significar lo que parece cuando `i` es negativo.
+- `ssize_t` es de POSIX, no de ISO C: en Windows no existe y hay que definirlo.
+- Con un índice `int` de 32 bits, un `n` grande no entra y se trunca.
+- Cada vez que aparece, hay que revisar con cuidado la inicialización y la
+  condición.
+
+**Idiomático: postdecremento en la condición.**
+:::{code-block}c
+:linenos:
+bool buscar_ultimo(size_t n, const int *valores, int buscado,
+                   size_t *posicion)
+{
+    // Invariante: los elementos de [i, n) ya se revisaron y no son buscado.
+    for (size_t i = n; i-- > 0;)
+    {
+        if (valores[i] == buscado)
+        {
+            *posicion = i;
+            return true;
+        }
+    }
+    return false;
+}
+
+:::
+<!-- {code-block}c -->
+
+La clave es el **postdecremento**: `i--` decrementa `i`, pero la expresión vale
+lo que `i` valía *antes*. La condición pregunta entonces si quedaba algún
+elemento por revisar, y el cuerpo ya ve el índice decrementado. Como `i`
+empieza en `n`, dentro del cuerpo vale como máximo `n - 1`; cuando la condición
+encuentra `i` en 0, el lazo termina. Al salir, `i` queda en `SIZE_MAX`, pero ese
+valor no se usa, y el desborde de un entero **sin signo** está definido en C
+(C11 §6.2.5 p9): no es comportamiento indefinido. Con `n` en 0, la primera
+evaluación ya es falsa y el cuerpo no se ejecuta nunca.
+
+:::{dibu}
+:label: fig-recorrido-inverso
+:caption: Recorrido hacia atrás con `for (size_t i = n; i-- > 0;)` buscando un valor que no está: el cuerpo ve los índices 3, 2, 1 y 0, y el lazo termina cuando la condición encuentra `i` en 0.
+
+- type: array
+  title: "valores, con n = 4: la primera vuelta revisa valores[3]"
+  values: [4, 7, 4, 9]
+  pointers: "i:3"
+- type: trace_table
+  title: "Traza de buscar_ultimo(4, valores, 5, &posicion)"
+  columns: ["vuelta", "i antes", "i-- > 0", "i después", "valores[i]"]
+  rows:
+    - [1, 4, "verdadero", 3, 9]
+    - [2, 3, "verdadero", 2, 4]
+    - [3, 2, "verdadero", 1, 7]
+    - [4, 1, "verdadero", 0, 4]
+    - ["fin", 0, "falso", "SIZE_MAX (no se usa)", "—"]
+:::
+<!-- {dibu} -->
+
+Comparado con las dos versiones incorrectas, este lazo no necesita un índice con
+signo y se reconoce de un vistazo: si el recorrido hacia atrás está escrito así,
+es correcto. El artículo original escribe la condición como `i--` a secas; acá
+la comparamos explícitamente contra `0`, como pide {ref}`0x1005h`.
+
+:::{admonition} Relación con las reglas de estilo
+:class: tip
+
+Igual que la copia de cadenas, este modismo **modifica el índice dentro de la
+condición**, lo que contradice {ref}`0x1012h` (asignaciones embebidas en el
+control) y el espíritu de {ref}`0x3003h` (no mezclar modificación y
+comparación). Es una **excepción reconocida** porque es la forma más corta
+de escribir el recorrido sin errores y, además, la que cualquier programador de
+C identifica en el acto.
+
+En los trabajos de la cátedra, donde se evalúan las reglas, usá la versión
+conforme: el `for` recorre de `n` a `1` con una sola cota ({ref}`0x100Dh`) y
+el índice del elemento se calcula aparte.
+
+```{code-block} c
+:linenos:
+bool buscar_ultimo(size_t n, const int *valores, int buscado,
+                   size_t *posicion)
+{
+    // Invariante: los elementos de [i, n) ya se revisaron y no son buscado.
+    for (size_t i = n; i > 0; i--)
+    {
+        size_t actual = i - 1;
+        if (valores[actual] == buscado)
+        {
+            *posicion = actual;
+            return true;
+        }
+    }
+    return false;
+}
+
+```
+<!-- {code-block} c -->
+
+**Recomendación pedagógica**: reconocé el modismo cuando lo leas y preferí la
+versión conforme al escribir. Las dos evitan el índice con signo y funcionan
+con `n` en 0.
+
+:::
+<!-- {admonition} Relación con las reglas de estilo -->
+
 #### 2. Manejo de memoria con validación inmediata
 
 **Idiomático:**
@@ -180,6 +331,57 @@ representar el tamaño de cualquier objeto en memoria.
 
 :::
 <!-- {solution} ej-idio-iteracion-size -->
+
+:::{exercise}
+:label: ej-idio-recorrido-inverso
+El siguiente lazo intenta imprimir un arreglo de atrás para adelante. Explicá qué
+ocurre cuando `n` vale 3 y cuando vale 0, y corregilo de las dos formas vistas
+en {ref}`idiomatico-recorrido-inverso`: la idiomática y la conforme a las
+reglas de la cátedra.
+
+```{code-block} c
+:linenos:
+for (size_t i = n - 1; i >= 0; i--)
+{
+    printf("%d\n", valores[i]);
+}
+
+```
+<!-- {code-block} c -->
+
+:::
+<!-- {exercise} -->
+
+:::{solution} ej-idio-recorrido-inverso
+:class: dropdown
+Como `i` es `size_t`, la condición `i >= 0` nunca es falsa. Con `n` en 3 se
+imprimen `valores[2]`, `valores[1]` y `valores[0]`; después `i--` lleva `i` a
+`SIZE_MAX` y el lazo sigue leyendo fuera del arreglo, hasta que el programa
+falla o imprime basura. Con `n` en 0, `n - 1` ya vale `SIZE_MAX` en la
+inicialización: el primer acceso ya está fuera del arreglo.
+
+Las dos correcciones funcionan para cualquier `n`, incluido 0:
+
+```{code-block} c
+:linenos:
+// Idiomática: el postdecremento en la condición.
+for (size_t i = n; i-- > 0;)
+{
+    printf("%d\n", valores[i]);
+}
+
+// Conforme a las reglas: una sola cota y el índice calculado aparte.
+for (size_t i = n; i > 0; i--)
+{
+    size_t actual = i - 1;
+    printf("%d\n", valores[actual]);
+}
+
+```
+<!-- {code-block} c -->
+
+:::
+<!-- {solution} ej-idio-recorrido-inverso -->
 
 :::{exercise}
 :label: ej-idio-malloc-inmediato
