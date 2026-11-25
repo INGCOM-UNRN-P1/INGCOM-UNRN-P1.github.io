@@ -11,6 +11,10 @@ site:
     footer: footer.md
 project:
   github: https://github.com/INGCOM-UNRN-P1/INGCOM-UNRN-P1.github.io
+  plugins:
+    # dibu: dibuja los bloques ```estructura``` / ```statics``` y la directiva {dibu}
+    # https://github.com/INGCOM-UNRN/dibu-myst
+    - plugins/dibu-myst.mjs
   title: "Programación estructurada y gestión de recursos en lenguaje C: De los fundamentos algorítmicos al modelo de ejecución"
   short_title: Programación estructurada en C
   subtitle: Cátedra de Programación Estructurada
