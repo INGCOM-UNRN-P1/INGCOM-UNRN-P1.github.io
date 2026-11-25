@@ -15,6 +15,9 @@ project:
     # dibu: dibuja los bloques ```estructura``` / ```statics``` y la directiva {dibu}
     # https://github.com/INGCOM-UNRN/dibu-myst
     - plugins/dibu-myst.mjs
+    # PlantUML: dibuja los bloques ```plantuml``` / ```puml``` y la directiva {plantuml}
+    # https://github.com/INGCOM-UNRN/plantuml-myst
+    - plugins/plantuml-myst.mjs
   title: "Programación estructurada y gestión de recursos en lenguaje C: De los fundamentos algorítmicos al modelo de ejecución"
   short_title: Programación estructurada en C
   subtitle: Cátedra de Programación Estructurada

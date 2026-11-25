@@ -37,6 +37,12 @@ jobs:
           node-version: '24'
       - name: get repository name 
         run: echo "REPOSITORY_NAME=${GITHUB_REPOSITORY#*/}" >> $GITHUB_ENV
+      # PlantUML (Java, Graphviz y el .jar) para el plugin plantuml-myst; dibuja de antemano
+      # los diagramas, con caché entre builds.
+      - name: PlantUML
+        uses: INGCOM-UNRN/plantuml-myst@main
+        with:
+          proyecto: .
       - name: Install MyST Markdown
         run: npm install -g mystmd
       - name: Build HTML Assets
