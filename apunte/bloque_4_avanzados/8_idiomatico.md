@@ -88,7 +88,7 @@ while (i < n)
 Recorrer un arreglo desde el último elemento hasta el primero parece la versión
 espejada del lazo anterior, pero con un índice `size_t` la simetría engaña. El
 ejemplo es una función que busca la **última** aparición de un valor, adaptada
-de {cite:t}`priver_iterating_2026`:
+de {cite:t}`priver_iterating_2026` ([artículo original](https://www.davidpriver.com/Iterating-backwards-in-C.html)):
 
 :::{code-block}c
 :linenos:
