@@ -639,6 +639,17 @@ fundamentales necesarios para trabajar con punteros de forma segura.
 :::
 <!-- {note} Errores Básicos de Punteros -->
 
+Todos los errores de esta sección pueden leerse como transiciones indebidas en el ciclo de vida de un bloque reservado:
+
+:::{plantuml} ../uml/ciclo_vida_bloque.puml
+:label: fig-ciclo-vida-bloque
+:align: center
+:width: 80%
+:caption: Ciclo de vida de un bloque del heap. Las transiciones que terminan en rojo son los errores que se describen en esta sección.
+:::
+<!-- {plantuml} ../uml/ciclo_vida_bloque.puml -->
+
+
 (memory-leak-fuga-de-memoria)=
 #### Memory Leak (Fuga de Memoria)
 

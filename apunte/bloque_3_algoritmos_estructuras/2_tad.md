@@ -1233,6 +1233,21 @@ typedef struct secuencia_arreglo
 :::
 <!-- {note} Campos de la Estructura -->
 
+La diferencia entre `tamanio` y `capacidad` se ve claramente en memoria:
+
+:::{dibu}
+:label: fig-secuencia-arreglo
+:caption: Una secuencia con cuatro elementos sobre un arreglo de capacidad 10: `tamanio` indica la primera celda libre, donde se insertará el próximo elemento sin necesidad de `realloc`.
+
+type: array
+title: "secuencia_arreglo_t con tamanio = 4 y capacidad = 10"
+values: [7, 3, 9, 4]
+capacity: 10
+pointers: "elementos:0, tamanio:4"
+:::
+<!-- {dibu} fig-secuencia-arreglo -->
+
+
 ##### Creación de una Secuencia con Arreglo
 
 :::{code-block} c

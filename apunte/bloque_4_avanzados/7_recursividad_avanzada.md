@@ -57,6 +57,35 @@ long int factorial_tail_rec(int n, long int acumulador)
 ```
 <!-- {code-block} c -->
 
+Sin optimización, la versión con acumulador sigue apilando un marco por llamada; la diferencia es que ningún marco tiene trabajo pendiente al retornar:
+
+:::{dibu}
+:label: fig-pila-recursion-cola
+:caption: Pila de llamadas de `factorial_tail_rec(3, 1)`. El resultado ya está en `acumulador` antes del caso base, por eso cada marco devuelve el valor sin operar: esos marcos son los que la TCO elimina.
+
+type: call_stack
+title: "factorial_tail_rec(3, 1): el acumulador lleva el resultado parcial"
+steps:
+  - label: "1ª llamada"
+    frames:
+      - {function: main, vars: {r: "?"}}
+      - {function: factorial_tail_rec, params: [{name: n, value: 3}, {name: acumulador, value: 1}]}
+  - label: "3ª llamada"
+    frames:
+      - {function: main, vars: {r: "?"}}
+      - {function: factorial_tail_rec, params: [{name: n, value: 3}, {name: acumulador, value: 1}]}
+      - {function: factorial_tail_rec, params: [{name: n, value: 2}, {name: acumulador, value: 3}]}
+      - {function: factorial_tail_rec, params: [{name: n, value: 1}, {name: acumulador, value: 6}]}
+  - label: "caso base"
+    frames:
+      - {function: main, vars: {r: "?"}}
+      - {function: factorial_tail_rec, params: [{name: n, value: 3}, {name: acumulador, value: 1}]}
+      - {function: factorial_tail_rec, params: [{name: n, value: 2}, {name: acumulador, value: 3}]}
+      - {function: factorial_tail_rec, params: [{name: n, value: 1}, {name: acumulador, value: 6}]}
+      - {function: factorial_tail_rec, params: [{name: n, value: 0}, {name: acumulador, value: 6}], returns: 6, popped: true}
+:::
+<!-- {dibu} fig-pila-recursion-cola -->
+
 #### Optimización por parte del compilador (TCO)
 
 Cuando una llamada es recursiva de cola, los compiladores modernos pueden

@@ -1,0 +1,22 @@
+@startuml
+!include estilo.iuml
+title qsort invoca al callback que le pasa el cliente
+
+participant "main()" as m
+participant "qsort()\n<stdlib.h>" as q
+participant "comparar_enteros()" as cmp
+
+m -> q : qsort(numeros, n, sizeof(int), comparar_enteros)
+activate q
+note right of q : qsort no conoce el tipo:\nsólo maneja void * y size
+loop por cada comparación que necesita el algoritmo
+  q -> cmp : comparar(&v[i], &v[j])
+  activate cmp
+  cmp -> cmp : castea const void * a const int *
+  cmp --> q : < 0 · 0 · > 0
+  deactivate cmp
+  q -> q : intercambia size bytes\nsi hace falta
+end
+q --> m : arreglo ordenado in situ
+deactivate q
+@enduml

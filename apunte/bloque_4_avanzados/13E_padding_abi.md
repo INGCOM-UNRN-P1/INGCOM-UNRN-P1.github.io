@@ -194,6 +194,23 @@ struct SensorEficiente {
 };
 ```
 
+La disposición que calcula gcc para cada versión muestra dónde va cada byte de relleno:
+
+:::{dibu}
+:label: fig-padding-reordenamiento
+:caption: Disposición en x86-64 de las dos versiones del sensor: los mismos 15 bytes útiles ocupan 32 bytes en el orden original y 16 al ordenar por alineamiento decreciente.
+
+- type: struct
+  title: "Campos en el orden declarado: 17 bytes de relleno"
+  name: struct SensorDesperdicio
+  fields: ["char tipo", "double lectura", "char activo", "int identificador", "char alerta"]
+- type: struct
+  title: "Campos por alineamiento decreciente: 1 byte de relleno"
+  name: struct SensorEficiente
+  fields: ["double lectura", "int identificador", "char tipo", "char activo", "char alerta"]
+:::
+<!-- {dibu} fig-padding-reordenamiento -->
+
 ¡Simplemente reordenando miembros, la estructura pasó de 32 bytes a 16 bytes, reduciendo el consumo de memoria en un 50%! En una colección de 10 millones de lecturas de sensores, esta refactorización ahorra 160 MB de memoria RAM y mejora drásticamente el rendimiento de la memoria caché.
 
 ---

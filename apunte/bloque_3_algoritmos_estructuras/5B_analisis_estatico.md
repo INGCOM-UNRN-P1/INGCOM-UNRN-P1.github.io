@@ -319,6 +319,17 @@ Con solo ejecutar `make lint` en la terminal, el desarrollador valida en segundo
 
 En plataformas como GitHub o GitLab, cada `git push` o *Pull Request* debe activar un flujo de integración continua (*GitHub Actions*) que ejecute `make lint`. Si algún archivo introduce advertencias o desobedece el estándar de estilo, el pipeline falla de forma automática, protegiendo la rama principal del repositorio de regresiones de calidad.
 
+El flujo resultante funciona como una serie de barreras sucesivas:
+
+:::{plantuml} ../uml/analisis_estatico_pipeline.puml
+:label: fig-pipeline-lint
+:align: center
+:width: 55%
+:caption: Barreras de `make check`: cada herramienta puede detener el pipeline, y sólo un cambio que las supera todas llega a la rama principal.
+:::
+<!-- {plantuml} ../uml/analisis_estatico_pipeline.puml -->
+
+
 ---
 
 ## Ejercicios de Autoevaluación

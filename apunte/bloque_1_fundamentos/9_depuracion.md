@@ -164,6 +164,17 @@ Una vez detenido el programa en un punto de interrupción, disponés de comandos
 * `continue` (o `c`): Reanuda la ejecución continua hasta encontrar el próximo breakpoint o la finalización del programa.
 * `until <linea>`: Reanuda la ejecución hasta alcanzar la línea indicada, muy útil para salir rápidamente de bucles cerrados.
 
+Todos estos comandos sólo tienen sentido en ciertos estados del programa: por ejemplo, `next` requiere que esté detenido. El diagrama resume las transiciones:
+
+:::{plantuml} ../uml/gdb_estados.puml
+:label: fig-gdb-estados
+:align: center
+:width: 80%
+:caption: Estados por los que pasa un programa durante una sesión de GDB y los comandos que producen cada transición.
+:::
+<!-- {plantuml} ../uml/gdb_estados.puml -->
+
+
 ---
 
 ## Inspeccionar el estado
@@ -273,6 +284,31 @@ La línea `#0` representa el marco actual en ejecución. Podés cambiar el foco 
 * `info locals`: Muestra las variables locales correspondientes al marco seleccionado.
 * `info args`: Muestra los argumentos recibidos por la función del marco seleccionado.
 * `up` y `down`: Suben o bajan un nivel en la jerarquía de la pila.
+
+Cada línea de `bt` corresponde a un marco de la pila. Dibujada, la salida anterior queda así:
+
+:::{dibu}
+:label: fig-gdb-backtrace
+:caption: La pila de llamadas que lista `bt`: el marco `#0` (`dividir`) está en el tope y `main` en la base. `frame 1` mueve el foco a `procesar_datos`.
+:width: 70%
+
+type: call_stack
+title: "Marcos que reconstruye bt al detenerse en dividir"
+showTypes: true
+frames:
+  - function: main
+    vars: ["resultado = ?"]
+  - function: procesar_datos
+    returnTo: main
+    vars: ["total = 10"]
+  - function: dividir
+    returnTo: procesar_datos
+    params:
+      - {name: a, value: 10, type: int}
+      - {name: b, value: 0, type: int}
+:::
+<!-- {dibu} fig-gdb-backtrace -->
+
 
 ### Diagnóstico de recursión infinita y desbordamiento de pila (*stack overflow*)
 

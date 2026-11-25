@@ -1,0 +1,31 @@
+@startuml
+!include estilo.iuml
+title contador++ sin y con mutex
+
+participant "Hilo 1" as h1
+participant "contador\n(memoria)" as mem
+participant "Hilo 2" as h2
+
+== Sin sincronización: se pierde un incremento ==
+h1 -> mem : leer (5)
+h2 -> mem : leer (5)
+h1 -> h1 : registro = 5 + 1
+h2 -> h2 : registro = 5 + 1
+h1 -> mem : escribir 6
+h2 -> mem : escribir 6
+note over mem #FDECEA : Dos incrementos,\npero vale 6 y no 7
+
+== Con pthread_mutex_lock / unlock ==
+h1 -> mem : lock(&mutex)
+activate h1
+h2 -> mem : lock(&mutex)
+note right of h2 : bloqueado hasta\nque Hilo 1 libere
+h1 -> mem : leer (5) · escribir 6
+h1 -> mem : unlock(&mutex)
+deactivate h1
+activate h2
+h2 -> mem : leer (6) · escribir 7
+h2 -> mem : unlock(&mutex)
+deactivate h2
+note over mem #E6F4EA : Sección crítica\nserializada: vale 7
+@enduml

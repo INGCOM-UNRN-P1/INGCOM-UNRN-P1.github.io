@@ -370,6 +370,17 @@ instrucciones, causando que incrementos se pierdan.
 :::
 <!-- {important} ¿Por Qué Falla? -->
 
+El siguiente diagrama de secuencia muestra un entrelazado concreto que pierde un incremento y cómo lo evita el mutex que se presenta a continuación:
+
+:::{plantuml} ../uml/carrera_contador.puml
+:label: fig-carrera-contador
+:align: center
+:width: 70%
+:caption: Arriba, un entrelazado posible de dos `contador++` concurrentes que pierde un incremento. Abajo, el mismo par de operaciones protegido con un mutex: el segundo hilo espera y la sección crítica se ejecuta de a un hilo por vez.
+:::
+<!-- {plantuml} ../uml/carrera_contador.puml -->
+
+
 ::::{admonition} Microactividad
 :class: tip
 
@@ -994,6 +1005,16 @@ void *hilo2_func(void *arg)
 
 ```
 <!-- {code-block} c -->
+
+Si los dos hilos llegan a su primer `lock` antes que el otro llegue al segundo, ocurre lo siguiente:
+
+:::{plantuml} ../uml/deadlock.puml
+:label: fig-deadlock
+:align: center
+:width: 75%
+:caption: Cada hilo retiene un mutex y espera el que tiene el otro: una espera circular que no se resuelve nunca.
+:::
+<!-- {plantuml} ../uml/deadlock.puml -->
 
 ### Condiciones para Deadlock
 

@@ -1,0 +1,25 @@
+' Estilo común de los diagramas PlantUML del apunte.
+' Se incluye con: !include estilo.iuml
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam backgroundColor transparent
+skinparam ArrowColor #333333
+skinparam roundCorner 8
+skinparam ActivityBackgroundColor #F4F7FB
+skinparam ActivityBorderColor #3B5B8C
+skinparam ActivityDiamondBackgroundColor #FFF6E0
+skinparam ActivityDiamondBorderColor #B07D12
+skinparam StateBackgroundColor #F4F7FB
+skinparam StateBorderColor #3B5B8C
+skinparam ComponentBackgroundColor #F4F7FB
+skinparam ComponentBorderColor #3B5B8C
+skinparam ArtifactBackgroundColor #FFFFFF
+skinparam ArtifactBorderColor #3B5B8C
+skinparam NoteBackgroundColor #FFFBE6
+skinparam NoteBorderColor #B07D12
+skinparam SequenceLifeLineBorderColor #7A8FB0
+skinparam SequenceParticipantBackgroundColor #F4F7FB
+skinparam SequenceParticipantBorderColor #3B5B8C
+skinparam SequenceGroupBackgroundColor #EEF2F8
+skinparam ParticipantPadding 12

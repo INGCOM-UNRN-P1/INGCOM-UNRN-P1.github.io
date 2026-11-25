@@ -273,6 +273,39 @@ se expresa en términos de la misma función evaluada en instancias menores ($n-
 y $n-2$). Los dos casos base garantizan que el desglose de llamadas finalice y
 retorne valores conocidos y definidos de manera directa.
 
+Al trazar la definición para $n = 4$ aparece un detalle importante: los mismos subproblemas se resuelven varias veces.
+
+```{dibu}
+:label: fig-arbol-fibonacci
+:caption: Árbol de llamadas de $F(4)$ numerado en orden de ejecución: `F(2)` se calcula dos veces y `F(1)` tres, lo que explica el crecimiento exponencial de la versión con recursión doble.
+
+type: call_tree
+title: "Árbol de llamadas de F(4)"
+subtitle: "Los subproblemas resaltados se calculan más de una vez"
+showOrder: true
+highlight: ["F(2)", "F(1)", "F(0)"]
+root:
+  call: "F(4)"
+  returns: 3
+  children:
+    - call: "F(3)"
+      returns: 2
+      children:
+        - call: "F(2)"
+          returns: 1
+          children:
+            - {call: "F(1)", returns: 1}
+            - {call: "F(0)", returns: 0}
+        - {call: "F(1)", returns: 1}
+    - call: "F(2)"
+      returns: 1
+      children:
+        - {call: "F(1)", returns: 1}
+        - {call: "F(0)", returns: 0}
+```
+<!-- {dibu} fig-arbol-fibonacci -->
+
+
 :::
 <!-- {solution} ej-def-mat-fibonacci -->
 

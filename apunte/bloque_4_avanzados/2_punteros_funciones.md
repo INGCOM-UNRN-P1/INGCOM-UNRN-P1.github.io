@@ -163,6 +163,16 @@ Para ordenar un arreglo, le proveemos a `qsort`:
    * 0 si son iguales.
    * Mayor a 0 si el primer elemento es mayor al segundo.
 
+La inversión de control queda clara en un diagrama de secuencia: `main` no llama a `comparar_enteros`, lo hace `qsort` por él:
+
+:::{plantuml} ../uml/qsort_callback.puml
+:label: fig-qsort-callback
+:align: center
+:width: 85%
+:caption: `qsort` invoca al callback cada vez que necesita comparar dos elementos; el callback es el único que conoce el tipo real de los datos.
+:::
+<!-- {plantuml} ../uml/qsort_callback.puml -->
+
 ##### Implementación Completa con qsort()
 
 ```{code-block} c

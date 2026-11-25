@@ -121,6 +121,23 @@ Para simplificar condiciones y razonar sobre invariantes de control, aplicamos l
   $$\neg(A \land B) = \neg A \lor \neg B$$
   $$\neg(A \lor B) = \neg A \land \neg B$$
 
+Una forma directa de convencerse de que una ley vale es comparar las columnas de su tabla de verdad. Las columnas intermedias muestran cada subexpresión:
+
+:::{dibu}
+:label: fig-de-morgan-tabla
+:caption: Tabla de verdad que verifica la primera ley de De Morgan: las dos últimas columnas coinciden en las cuatro combinaciones.
+
+type: truth_table
+title: "Ley de De Morgan: ¬(A ∧ B) = ¬A ∨ ¬B"
+outputs:
+  - { name: "¬(A·B)", expr: "!(A·B)" }
+  - { name: "¬A+¬B", expr: "!A + !B" }
+steps: true
+index: false
+notation: neg
+:::
+<!-- {dibu} fig-de-morgan-tabla -->
+
 ### Simplificación de condiciones en `if` y `while`
 
 Las leyes de De Morgan son críticas para refactorizar sentencias condicionales confusas o negadas en la práctica.

@@ -232,6 +232,16 @@ struct addrinfo
 
 ## API de Sockets: Funciones Fundamentales
 
+Antes de ver cada función por separado, conviene tener presente en qué orden las llama cada extremo de una conexión TCP:
+
+:::{plantuml} ../uml/sockets_tcp.puml
+:label: fig-sockets-tcp
+:align: center
+:width: 80%
+:caption: Orden de las llamadas en una conexión TCP: el servidor prepara el socket y se bloquea en `accept()`; el cliente se conecta, intercambian datos y `recv()` devuelve 0 cuando el otro extremo cierra.
+:::
+<!-- {plantuml} ../uml/sockets_tcp.puml -->
+
 ### 1. Crear un Socket: `socket()`
 
 ``` c

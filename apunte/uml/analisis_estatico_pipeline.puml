@@ -1,0 +1,33 @@
+@startuml
+!include estilo.iuml
+title make check: barreras de calidad antes de integrar
+
+start
+:git push / Pull Request;
+partition "make lint" {
+  if (gcc -Wall -Wextra -pedantic\n-fanalyzer -Werror -fsyntax-only) then (advertencias)
+    #FDECEA:Pipeline falla;
+    stop
+  else (sin hallazgos)
+  endif
+  if (gaff check src/\n(estilo de la cátedra)) then (violaciones)
+    #FDECEA:Pipeline falla;
+    stop
+  else (sin hallazgos)
+  endif
+  if (cppcheck --error-exitcode=1) then (hallazgos)
+    #FDECEA:Pipeline falla;
+    stop
+  else (sin hallazgos)
+  endif
+}
+partition "make test" {
+  if (pruebas unitarias) then (alguna falla)
+    #FDECEA:Pipeline falla;
+    stop
+  else (sin hallazgos)
+  endif
+}
+#E6F4EA:Cambio apto para integrarse\na la rama principal;
+stop
+@enduml

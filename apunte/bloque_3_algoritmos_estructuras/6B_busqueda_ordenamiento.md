@@ -111,6 +111,27 @@ Aplica la técnica de división y conquista sobre un conjunto de datos **estrict
 * **Invariante de bucle**: Si el objetivo está en el arreglo, debe pertenecer al subrango $[izq, der]$.
 * **Complejidad**: $\mathcal{O}(\log_2 n)$. Con $n = 1.000.000$, la búsqueda secuencial realiza hasta un millón de comparaciones; la binaria resuelve la búsqueda en a lo sumo **20 comparaciones**.
 
+La traza muestra cómo el rango $[izq, der]$ se reduce a la mitad en cada vuelta, preservando el invariante:
+
+:::{dibu}
+:label: fig-busqueda-binaria
+:caption: Búsqueda binaria de 23 en diez elementos: el arreglo con el estado inicial de los índices y la traza completa, que termina en tres comparaciones.
+
+- type: array
+  title: "Búsqueda binaria de 23 en un arreglo ordenado"
+  values: [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]
+  pointers: "izq:0, medio:4, der:9"
+- type: trace_table
+  title: "Traza: cada vuelta descarta la mitad del rango"
+  columns: ["izq", "der", "medio", "v[medio]", "decisión"]
+  rows:
+    - [0, 9, 4, 16, "16 < 23 → izq = 5"]
+    - [5, 9, 7, 56, "56 > 23 → der = 6"]
+    - [5, 6, 5, 23, "encontrado → 5"]
+:::
+<!-- {dibu} fig-busqueda-binaria -->
+
+
 ### Errores clásicos de implementación en búsqueda binaria
 
 A pesar de su aparente simplicidad, la búsqueda binaria es célebre por errores sutiles:

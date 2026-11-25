@@ -1,0 +1,33 @@
+@startuml
+!include estilo.iuml
+title Secuencia de llamadas de un servidor y un cliente TCP
+
+participant "Servidor" as s
+participant "Kernel / red" as k
+participant "Cliente" as c
+
+s -> k : socket(AF_INET, SOCK_STREAM, 0)
+s -> k : bind(puerto 8080)
+s -> k : listen(backlog)
+s -> k : accept()
+activate s #EEF2F8
+note left of s : bloqueado hasta\nque llegue un cliente
+
+c -> k : socket(AF_INET, SOCK_STREAM, 0)
+c -> k : connect(servidor:8080)
+k <-> k : handshake de 3 vías\n(SYN, SYN-ACK, ACK)
+k --> s : nuevo descriptor (cliente_fd)
+deactivate s
+
+loop mientras haya datos
+  c -> k : send("hola")
+  k --> s : recv(cliente_fd) = 4
+  s -> k : send(cliente_fd, "hola")
+  k --> c : recv() = 4
+end
+
+c -> k : close()
+k --> s : recv(cliente_fd) = 0\n(el cliente cerró)
+s -> k : close(cliente_fd)
+note left of s : vuelve a accept()\npara el siguiente cliente
+@enduml

@@ -188,6 +188,20 @@ Dado que un `float` reserva únicamente 23 bits para la mantisa, esta secuencia
 se corta físicamente en memoria, almacenando la aproximación:
 $$0.100000001490116119384765625$$
 
+Descompuesto campo por campo, el `float` que guarda $0.1$ es:
+
+:::{dibu}
+:label: fig-ieee754-01
+:caption: Los 32 bits de `0.1f`: signo, exponente sesgado y mantisa truncada. El valor almacenado difiere del decimal en aproximadamente $1{,}49 \times 10^{-9}$.
+
+type: ieee754
+title: "0,1 en un float (IEEE 754, precisión simple)"
+value: 0.1
+format: single
+:::
+<!-- {dibu} fig-ieee754-01 -->
+
+
 #### Comparación Segura mediante Épsilon
 
 Debido a esta imprecisión acumulada, nunca debés comparar dos números reales

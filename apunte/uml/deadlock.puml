@@ -1,0 +1,21 @@
+@startuml
+!include estilo.iuml
+title Espera circular: el abrazo mortal
+
+participant "Hilo 1" as h1
+participant "mutex_a" as a
+participant "mutex_b" as b
+participant "Hilo 2" as h2
+
+h1 -> a : lock ✔
+h2 -> b : lock ✔
+h1 -> b : lock …
+note left of h1 : espera a b,\nque tiene Hilo 2
+h2 -> a : lock …
+note right of h2 : espera a a,\nque tiene Hilo 1
+note over a, b #FDECEA
+  Ninguno libera lo que retiene:
+  se cumplen las cuatro condiciones de Coffman.
+  Solución: adquirir siempre en el mismo orden (a, luego b).
+end note
+@enduml

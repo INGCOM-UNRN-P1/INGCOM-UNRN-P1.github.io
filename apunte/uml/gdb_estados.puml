@@ -1,0 +1,27 @@
+@startuml
+!include estilo.iuml
+title Estados de un programa bajo GDB
+
+hide empty description
+state "Cargado\n(gdb ./programa)" as cargado
+state "En ejecución" as corriendo
+state "Detenido" as detenido {
+  state "En una línea" as linea
+  linea --> linea : next (paso sobre)\nstep (paso dentro)\nfinish (paso fuera)
+}
+state "Terminado" as fin
+note left of detenido
+  Inspección sin avanzar:
+  print, info locals,
+  info args, bt
+end note
+
+[*] --> cargado
+cargado --> corriendo : run
+corriendo --> detenido : breakpoint alcanzado\no señal (SIGSEGV)
+detenido --> corriendo : continue / until
+corriendo --> fin : return de main\no exit()
+detenido --> fin : kill
+fin --> corriendo : run (reinicia)
+fin --> [*] : quit
+@enduml

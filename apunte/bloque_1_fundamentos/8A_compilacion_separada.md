@@ -326,6 +326,16 @@ gcc -std=c11 -Iinclude src/main.c -Llib -lutilidades -o bin/app
 * `-Llib`: Directorio donde el enlazador debe buscar bibliotecas.
 * `-lutilidades`: Instruye al enlazador para que busque un archivo llamado exactamente `libutilidades.a` (o `libutilidades.so`). El prefijo `lib` y la extensión `.a` son implícitos.
 
+El siguiente diagrama reúne las dos fases y la biblioteca estática en un único recorrido, desde las cabeceras hasta el ejecutable:
+
+:::{plantuml} ../uml/compilacion_separada.puml
+:label: fig-compilacion-separada
+:align: center
+:width: 100%
+:caption: Recorrido completo de la compilación separada: cada `.c` se compila por su lado a un `.o`, los objetos reutilizables se empaquetan en `libutilidades.a` y el enlazador une `main.o` con la biblioteca para producir el ejecutable.
+:::
+<!-- {plantuml} ../uml/compilacion_separada.puml -->
+
 ### Estructura canónica de un proyecto profesional
 
 ```text

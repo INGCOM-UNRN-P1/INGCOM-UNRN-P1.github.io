@@ -1,0 +1,23 @@
+@startuml
+!include estilo.iuml
+title Ciclo de vida de un bloque del heap
+
+hide empty description
+state "Sin reservar" as libre
+state "Reservado\n(referenciado)" as vivo
+state "Liberado" as liberado
+state "Fuga de memoria\n(memory leak)" as fuga #FDECEA
+state "Comportamiento indefinido" as ub #FDECEA
+
+[*] --> libre
+libre --> vivo : p = malloc(n)\n[p != NULL]
+libre --> libre : malloc devuelve NULL\n(hay que verificarlo)
+vivo --> vivo : uso a través de p\n(dentro de los n bytes)
+vivo --> liberado : free(p);\np = NULL;
+vivo --> fuga : se pierde la última\nreferencia a p
+liberado --> ub : acceso con *p\n(use after free)
+liberado --> ub : free(p) otra vez\n(double free)
+vivo --> ub : acceso fuera de rango\n(buffer overflow)
+liberado --> [*]
+fuga --> [*] : recién al terminar\nel proceso
+@enduml

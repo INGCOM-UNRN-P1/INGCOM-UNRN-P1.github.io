@@ -1193,6 +1193,21 @@ j]`.
 - La sintaxis de indexación es manual (`matriz[i * columnas + j]`) y puede ser
   menos intuitiva que `matriz[i][j]`.
 
+En memoria, la matriz es una sola fila larga y la fórmula `i * columnas + j` traduce cada par (fila, columna) a una posición del bloque:
+
+:::{dibu}
+:label: fig-matriz-contigua
+:caption: Un único bloque de 12 enteros. La celda resaltada es `m[1 * 4 + 2]`, que en la vista lógica corresponde a la posición (1, 2).
+
+type: matrix
+title: "Matriz de 3 × 4 en un único bloque contiguo"
+variant: flat
+values: [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]
+showLogical: true
+highlight: [[1, 2]]
+:::
+<!-- {dibu} fig-matriz-contigua -->
+
 Ejemplo de implementación:
 
 :::{code-block} c
@@ -1249,6 +1264,21 @@ tamaño $C$). Esto permite la sintaxis nativa `matriz[i][j]`.
   introduce un alto overhead de metadatos en el Heap.
 - **Complejidad de liberación:** Se requiere un lazo para liberar cada fila
   individualmente antes de liberar el arreglo de punteros.
+
+Comparala con la figura anterior: ahora hay $F + 1$ bloques independientes en el heap, que no tienen por qué estar contiguos entre sí:
+
+:::{dibu}
+:label: fig-matriz-punteros
+:caption: Matriz como arreglo de punteros: `matriz` (en el stack) apunta a un arreglo de tres punteros en el heap, y cada uno a una fila reservada por separado.
+
+type: matrix
+title: "Matriz de 3 × 4 como arreglo de punteros a filas"
+variant: dynamic
+name: matriz
+values: [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]
+zones: true
+:::
+<!-- {dibu} fig-matriz-punteros -->
 
 Ejemplo de implementación:
 
