@@ -43,7 +43,7 @@ jobs:
         # Siempre desde el repositorio (no se publica en PyPI). gcc viene en el runner y es lo que
         # usa check-c-snippets.
         run: |
-          uv tool install "git+https://github.com/martinvilu/mystmd-tools"
+          uv tool install "git+https://github.com/INGCOM-UNRN/mystmd-tools"
           myst-tools --version
 
       - name: Correr los chequeos
