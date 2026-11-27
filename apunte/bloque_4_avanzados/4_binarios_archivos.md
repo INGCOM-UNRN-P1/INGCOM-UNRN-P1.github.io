@@ -40,6 +40,28 @@ fundamental. Optás por el formato binario por las siguientes razones de peso:
     ahorro masivo de espacio y en operaciones de E/S mucho más rápidas, ya que
     se transfiere menos información.
 
+    :::{dibu}
+    :label: fig-texto-vs-binario-bytes
+    :caption: Comparación en disco para el entero `16843009`: como texto ASCII ocupa 8 bytes (un carácter por dígito), mientras en binario ocupa los 4 bytes exactos de un `int`.
+
+    - type: byte_layout
+      title: 'Texto ASCII: "16843009" (8 bytes)'
+      fields:
+        - { name: "'1'", size: 1, value: 49 }
+        - { name: "'6'", size: 1, value: 54 }
+        - { name: "'8'", size: 1, value: 56 }
+        - { name: "'4'", size: 1, value: 52 }
+        - { name: "'3'", size: 1, value: 51 }
+        - { name: "'0'", size: 1, value: 48 }
+        - { name: "'0'", size: 1, value: 48 }
+        - { name: "'9'", size: 1, value: 57 }
+    - type: byte_layout
+      title: "Binario: int 16843009 = 0x01010101 (4 bytes)"
+      fields:
+        - { name: "valor", size: 4, value: 16843009 }
+    :::
+    <!-- {dibu} fig-texto-vs-binario-bytes -->
+
 2.  **Precisión Numérica Absoluta**: Los números de punto flotante (`float`,
     `double`) son susceptibles a errores de redondeo cuando se convierten a
     texto. Por ejemplo, `0.1` no tiene una representación finita en binario,

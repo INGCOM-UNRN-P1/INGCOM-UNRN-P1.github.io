@@ -206,14 +206,16 @@ rendimiento, ahorrar memoria e interactuar con hardware.
 Todos los tipos de datos en C se almacenan como una secuencia de bits. Un
 `unsigned char` (1 byte) que representa el número 200, en binario es `11001000`.
 
-``` text
-Bit:      7   6   5   4   3   2   1   0
-Valor:  128  64  32  16   8   4   2   1
------------------------------------------
-Binario:  1   1   0   0   1   0   0   0
-Suma:   128 + 64+ 0 + 0 + 8 + 0 + 0 + 0 = 200
-```
-<!-- text -->
+:::{dibu}
+:label: fig-byte-200-binario
+:caption: Descomposición binaria de `200` (`0xC8`) en un byte sin signo: la suma de los bits encendidos ($128 + 64 + 8$) reconstruye el valor.
+
+type: byte_layout
+title: "unsigned char 200 (0xC8 = 11001000₂)"
+fields:
+  - { name: "byte", size: 1, value: 200 }
+:::
+<!-- {dibu} fig-byte-200-binario -->
 
 (endianness)=
 ### Endianness
@@ -238,6 +240,27 @@ redes o al trabajar con formatos de archivo binarios.
 | `0x101` | `3C` | `2B` |
 | `0x102` | `2B` | `3C` |
 | `0x103` | `1A` | `4D` |
+
+:::{dibu}
+:label: fig-endianness-0x1a2b3c4d
+:caption: Ordenamiento en memoria de `0x1A2B3C4D` desde la dirección `0x100` hasta `0x103` en Little-endian y Big-endian.
+
+- type: byte_layout
+  title: "Little-endian (x86 / ARM64): LSB primero"
+  fields:
+    - { name: "0x100", size: 1, value: 0x4D }
+    - { name: "0x101", size: 1, value: 0x3C }
+    - { name: "0x102", size: 1, value: 0x2B }
+    - { name: "0x103", size: 1, value: 0x1A }
+- type: byte_layout
+  title: "Big-endian (red): MSB primero"
+  fields:
+    - { name: "0x100", size: 1, value: 0x1A }
+    - { name: "0x101", size: 1, value: 0x2B }
+    - { name: "0x102", size: 1, value: 0x3C }
+    - { name: "0x103", size: 1, value: 0x4D }
+:::
+<!-- {dibu} fig-endianness-0x1a2b3c4d -->
 
 **¿Por qué es importante?**
 

@@ -85,6 +85,17 @@ Por ejemplo, nuestra `cabecera_archivo_bmp_t` tiene un `uint16_t` seguido de un
 Esto haría que la estructura tuviera 16 bytes en memoria en lugar de los 14 que
 especifica el formato BMP.
 
+:::{dibu}
+:label: fig-bmp-cabecera-padding
+:caption: Disposición en memoria de la cabecera BMP sin empaquetar: los 2 bytes de relleno tras `tipo` desalinean la estructura respecto de los 14 bytes del formato.
+
+type: struct
+title: "Cabecera BMP sin #pragma pack: 2 bytes de relleno tras tipo"
+name: struct CabeceraConPadding
+fields: ["uint16_t tipo", "uint32_t tamano_archivo", "uint16_t reservado1", "uint16_t reservado2", "uint32_t offset_datos"]
+:::
+<!-- {dibu} fig-bmp-cabecera-padding -->
+
 ### La Solución: `#pragma pack`
 
 Para solucionar esto, usamos la directiva de preprocesador `#pragma pack`. Esta
