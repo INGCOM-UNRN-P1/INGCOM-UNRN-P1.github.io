@@ -48,15 +48,15 @@ Operaciones de apilado (push) and desapilado (pop) en una Pila.
 (implementacion-con-lista-enlazada)=
 #### Implementación con Lista Enlazada
 
-:::{figure} 3/pila_lista_enlazada.svg
+:::{dibu}
 :label: fig-pila-lista-enlazada
-:align: center
+:caption: Estructura de una Pila (LIFO) implementada dinámicamente mediante nodos enlazados en el heap.
 
-Estructura de una Pila implementada dinámicamente mediante nodos enlazados en el
-heap.
-
+type: stack
+title: "Pila (LIFO): apilar y desapilar por el tope"
+values: [10, 20, 30]
 :::
-<!-- {figure} 3/pila_lista_enlazada.svg -->
+<!-- {dibu} fig-pila-lista-enlazada -->
 
 ##### Estructura de Datos
 
@@ -234,16 +234,17 @@ liberando cada nodo antes de liberar la estructura de la pila.
 Una alternativa es implementar la pila usando un arreglo, donde el tope es el
 último elemento ocupado.
 
-:::{figure} 3/pila_arreglo.svg
+:::{dibu}
 :label: fig-pila-arreglo
-:align: center
+:caption: Estructura de una Pila implementada mediante un arreglo dinámico y un índice de tope.
 
-Estructura de una Pila implementada estáticamente mediante un arreglo y un
-índice de tope.
-
+type: array
+title: "Pila sobre arreglo dinámico"
+name: elementos
+values: [10, 20, 30, "", ""]
+pointers: "tope:3"
 :::
-<!-- {figure} 3/pila_arreglo.svg -->
-<!-- {figure} 4/pila_arreglo.svg -->
+<!-- {dibu} fig-pila-arreglo -->
 
 ##### Estructura de Datos
 
@@ -461,16 +462,15 @@ Una **cola** es una estructura de datos lineal que sigue el principio **FIFO**
 (*First In, First Out*): el primer elemento en entrar es el primero en salir. Es
 análogo a una fila de personas donde quien llega primero es atendido primero.
 
-:::{figure} 3/cola_lista_enlazada.svg
+:::{dibu}
 :label: fig-cola-lista-enlazada
-:align: center
+:caption: Estructura de una Cola (FIFO) con frente y fin definidos.
 
-Estructura de una Cola implementada dinámicamente mediante nodos enlazados en el
-heap con punteros a inicio y fin.
-
+type: queue
+title: "Cola (FIFO): frente y fin"
+values: [10, 20, 30]
 :::
-<!-- {figure} 3/cola_lista_enlazada.svg -->
-<!-- {figure} 4/cola_lista_enlazada.svg -->
+<!-- {dibu} fig-cola-lista-enlazada -->
 
 #### Implementación con Lista Enlazada
 
@@ -664,16 +664,17 @@ void cola_destruir(cola_t *cola, destruir_dato_fn destruir_dato)
 Una implementación eficiente de cola con arreglo usa la técnica de **arreglo
 circular**, donde los índices "dan la vuelta" al final del arreglo.
 
-:::{figure} 3/cola_circular.svg
+:::{dibu}
 :label: fig-cola-circular
-:align: center
+:caption: Implementación de Cola sobre un arreglo circular con índices `frente` y `fin` para evitar desplazamientos costosos.
 
-Implementación eficiente de Cola sobre un arreglo circular para evitar el
-desplazamiento costoso de elementos.
-
+type: array
+title: "Cola circular sobre arreglo de capacidad 6"
+name: datos
+values: ["", 15, 27, 41, 56, ""]
+pointers: "frente:1, fin:5"
 :::
-<!-- {figure} 3/cola_circular.svg -->
-<!-- {figure} 4/cola_circular.svg -->
+<!-- {dibu} fig-cola-circular -->
 
 ##### Estructura de Datos
 

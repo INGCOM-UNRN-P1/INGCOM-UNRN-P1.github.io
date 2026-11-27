@@ -171,18 +171,26 @@ memoria del *Call Stack* durante el cálculo recursivo de `factorial(3)` hasta
 alcanzar el caso base, ilustrando las direcciones físicas de memoria en la pila
 y las direcciones lógicas de retorno de código:
 
-:::{figure} 7/pila_factorial.svg
+:::{dibu}
 :label: fig-pila-factorial-stack
-:align: center
-:width: 85%
+:caption: Crecimiento de los marcos de pila en la recursión de `factorial(3)`. Cada llamada apila un nuevo marco con su propio parámetro `n`.
 
-Crecimiento y colapso de los marcos de pila en la recursión de `factorial(3)`.
-Cada llamada apila un nuevo marco temporal consumiendo espacio físico de memoria
-RAM.
-
+type: call_stack
+title: "Call Stack en factorial(3)"
+frames:
+  - function: main
+    vars: ["res = ?"]
+  - function: factorial
+    returnTo: main
+    params: [{ name: n, value: 3, type: int }]
+  - function: factorial
+    returnTo: factorial(3)
+    params: [{ name: n, value: 2, type: int }]
+  - function: factorial
+    returnTo: factorial(2)
+    params: [{ name: n, value: 1, type: int }]
 :::
-<!-- {figure} 7/pila_factorial.svg -->
-<!-- {figure} 6/pila_factorial.svg -->
+<!-- {dibu} fig-pila-factorial-stack -->
 
 Como se observa en el diagrama, cada llamada suspendida (`factorial(3)` y
 `factorial(2)`) mantiene su estado completo en una dirección de memoria

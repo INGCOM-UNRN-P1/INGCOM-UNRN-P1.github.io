@@ -271,17 +271,15 @@ Las notaciones asintóticas tienen propiedades útiles:
 ### Jerarquía de Complejidades
 
 
-:::{figure} 6/complexity_hierarchy.svg
+:::{dibu}
 :label: fig-hierarchy
-:align: center
-:width: 100%
+:caption: Jerarquía de las clases de complejidad más comunes, ordenadas de más eficiente a menos eficiente.
 
-Jerarquía de las clases de complejidad más comunes, ordenadas de más eficiente a
-menos eficiente.
-
+type: complexity
+title: "Jerarquía de clases de complejidad"
+maxN: 20
 :::
-<!-- {figure} 6/complexity_hierarchy.svg -->
-<!-- {figure} 7/complexity_hierarchy.svg -->
+<!-- {dibu} fig-hierarchy -->
 
 (clasificacion-detallada)=
 #### Clasificación Detallada
@@ -578,17 +576,15 @@ void generar_permutaciones(int arr[], int inicio, int fin)
 :::
 <!-- {code-block} c -->
 
-:::{figure} 6/growth_comparison.svg
+:::{dibu}
 :label: fig-growth
-:align: center
-:width: 100%
+:caption: Comparación del crecimiento de diferentes funciones de complejidad para valores de $n$ hasta 100.
 
-Comparación del crecimiento de diferentes funciones de complejidad para valores
-de $n$ hasta 100.
-
+type: complexity
+title: "Comparación de crecimiento asintótico"
+maxN: 100
 :::
-<!-- {figure} 6/growth_comparison.svg -->
-<!-- {figure} 7/growth_comparison.svg -->
+<!-- {dibu} fig-growth -->
 
 (tabla-comparativa-de-crecimiento)=
 #### Tabla Comparativa de Crecimiento

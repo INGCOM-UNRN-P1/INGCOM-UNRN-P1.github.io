@@ -136,17 +136,21 @@ cómo se almacenan o manipulan los datos. Al mismo tiempo, el implementador tien
 la libertad de optimizar o modificar la representación interna sin afectar al
 código que utiliza el TAD, siempre que mantenga la misma interfaz pública.
 
-:::{figure} 2/tad_concepto.svg
+:::{dibu}
 :label: fig-tad-concepto
-:align: center
-:width: 80%
+:caption: Concepto de Tipo de Dato Abstracto (TAD) como barrera de abstracción. El cliente opera únicamente a través de la interfaz pública, desconociendo la representación física.
 
-Concepto de Tipo de Dato Abstracto (TAD) como barrera de abstracción. El cliente
-opera únicamente a través de la interfaz pública, desconociendo la
-representación física.
-
+type: adt
+title: "Anatomía de un Tipo de Dato Abstracto"
+name: TAD
+operations:
+  - "crear() -> TAD*"
+  - "operacion(TAD*, args)"
+  - "consultar(const TAD*) -> valor"
+  - "destruir(TAD**)"
+state: ["datos privados", "invariantes"]
 :::
-<!-- {figure} 2/tad_concepto.svg -->
+<!-- {dibu} fig-tad-concepto -->
 
 (caracteristicas-de-un-tad)=
 #### Características de un TAD
@@ -719,16 +723,15 @@ la operación abstracta de la secuencia.
 En una lista enlazada simple, cada nodo apunta únicamente al siguiente nodo de
 la secuencia. El último nodo apunta a `NULL`, indicando el final de la lista.
 
-:::{figure} 2/lista_enlazada_simple.svg
+:::{dibu}
 :label: fig-lista-enlazada-simple
-:align: center
-:width: 85%
+:caption: Estructura física de una Lista Enlazada Simple en el heap.
 
-Estructura física de una Lista Enlazada Simple en el heap.
-
+type: linked_list
+title: "Lista Enlazada Simple"
+values: [42, 17, 99]
 :::
-<!-- {figure} 2/lista_enlazada_simple.svg -->
-<!-- {figure} 3/lista_enlazada_simple.svg -->
+<!-- {dibu} fig-lista-enlazada-simple -->
 
 ##### Estructura de un Nodo
 
@@ -1064,17 +1067,16 @@ Una lista doblemente enlazada extiende la lista simple agregando un puntero
 adicional en cada nodo que apunta al nodo anterior. Esto permite el recorrido
 bidireccional de la lista.
 
-:::{figure} 2/lista_enlazada_doble.svg
+:::{dibu}
 :label: fig-lista-enlazada-doble
-:align: center
-:width: 85%
+:caption: Estructura física de una Lista Doblemente Enlazada. Cada nodo almacena punteros a su predecesor y a su sucesor.
 
-Estructura física de una Lista Doblemente Enlazada. Cada nodo almacena punteros
-a su predecesor y a su sucesor.
-
+type: linked_list
+title: "Lista Doblemente Enlazada"
+doubly: true
+values: [42, 17, 99]
 :::
-<!-- {figure} 2/lista_enlazada_doble.svg -->
-<!-- {figure} 3/lista_enlazada_doble.svg -->
+<!-- {dibu} fig-lista-enlazada-doble -->
 
 ##### Estructura
 

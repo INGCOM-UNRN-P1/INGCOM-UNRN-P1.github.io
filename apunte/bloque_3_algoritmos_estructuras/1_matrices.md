@@ -125,15 +125,17 @@ secuencia, como un arreglo: `[f0c0, f0c1, f0c2, f0c3, f1c0, f1c1, ...]`.
 :::
 <!-- {note} Almacenamiento en memoria -->
 
-:::{figure} 1/matriz_2d_memoria.svg
+:::{dibu}
 :label: fig-matriz-2d-memoria
-:align: center
-:width: 85%
+:caption: Disposición física contigua de una matriz 2D en memoria RAM (*Row-Major order*).
 
-Disposición física contigua de una matriz 2D en memoria RAM (*Row-Major order*).
-
+type: matrix
+title: "Matriz 2D en memoria (Row-Major)"
+variant: flat
+values: [[1, 2, 3], [4, 5, 6]]
+showLogical: true
 :::
-<!-- {figure} 1/matriz_2d_memoria.svg -->
+<!-- {dibu} fig-matriz-2d-memoria -->
 
 
 ---
@@ -332,16 +334,20 @@ for (size_t j = 0; j < COLUMNAS; j++)
 :::
 <!-- {code-block} c -->
 
-:::{figure} 1/recorrido_filas_columnas.svg
+:::{dibu}
 :label: fig-recorrido-filas-columnas
-:align: center
-:width: 80%
+:caption: Recorrido por filas (accesos contiguos en memoria) frente a recorrido por columnas (saltos de fila).
 
-Recorrido por filas vs. recorrido por columnas.
-
+- type: matrix
+  title: "Recorrido por filas (contiguo)"
+  values: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+  highlight: [[0, 0], [0, 1], [0, 2]]
+- type: matrix
+  title: "Recorrido por columnas (saltos de fila)"
+  values: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+  highlight: [[0, 0], [1, 0], [2, 0]]
 :::
-<!-- {figure} 1/recorrido_filas_columnas.svg -->
-<!-- {figure} 3/recorrido_filas_columnas.svg -->
+<!-- {dibu} fig-recorrido-filas-columnas -->
 
 :::{figure} 1/cache_localidad.svg
 :label: fig-cache-localidad
