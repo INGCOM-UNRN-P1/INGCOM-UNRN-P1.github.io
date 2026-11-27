@@ -101,6 +101,21 @@ char chico =
 ```
 <!-- c -->
 
+:::{dibu}
+:label: fig-truncamiento-int-char
+:caption: Democión de `int` (4 bytes) a `char` (1 byte): se conserva únicamente el byte menos significativo (`0x2C`, que vale `44`).
+
+- type: byte_layout
+  title: "int grande = 300 (4 bytes, 0x0000012C)"
+  fields:
+    - { name: "grande", size: 4, value: 300 }
+- type: byte_layout
+  title: "char chico = (char)grande (1 byte, 0x2C = 44)"
+  fields:
+    - { name: "chico", size: 1, value: 44 }
+:::
+<!-- {dibu} fig-truncamiento-int-char -->
+
 ### Conversiones Explícitas (El Operador Cast)
 
 Un **cast** (o conversión explícita) es una instrucción directa del programador

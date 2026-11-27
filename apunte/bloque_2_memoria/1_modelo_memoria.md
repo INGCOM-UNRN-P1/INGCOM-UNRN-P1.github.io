@@ -23,23 +23,15 @@ description: 'Mapeo de memoria virtual, segmento de código, datos, stack, heap 
 La disposición exacta depende del sistema, compilador y ASLR, pero este modelo
 es útil para razonar sobre la duración y propiedad de los datos:
 
-```text
-Direcciones altas
-+---------------------------+
-| Stack: llamadas, locales  |  crece habitualmente hacia abajo
-+---------------------------+
-| ... espacio no mapeado ...|
-+---------------------------+
-| Heap: malloc/calloc       |  crece habitualmente hacia arriba
-+---------------------------+
-| BSS: globales sin valor   |  int contador;
-+---------------------------+
-| Data: globales con valor  |  int limite = 10;
-+---------------------------+
-| Text: instrucciones       |  código ejecutable (normalmente lectura)
-+---------------------------+
-Direcciones bajas
-```
+:::{dibu}
+:label: fig-mapa-segmentos-minimo
+:caption: Disposición conceptual de los segmentos de memoria de un proceso, desde direcciones bajas (`Text`) hasta direcciones altas (`Stack`).
+
+type: stack
+title: "Mapa de segmentos de un proceso (direcciones bajas → altas)"
+values: ["Text (código)", "Data (inicializadas)", "BSS (sin valor)", "Heap ↑ (malloc)", "... libre ...", "↓ Stack (locales)"]
+:::
+<!-- {dibu} fig-mapa-segmentos-minimo -->
 
 Probá el tamaño de las secciones con este archivo y comando:
 
@@ -696,12 +688,26 @@ cada `return` lo destruye antes de volver al llamador. Alcanza con trazar la
 profundidad para estimar cuántos marcos coexisten en el punto de mayor
 recursión, sin depender de direcciones concretas:
 
-```text
-factorial(3)
-  └─ factorial(2)
-       └─ factorial(1)
-            └─ factorial(0)   ← caso base, no agrega marco nuevo
-```
+:::{dibu}
+:label: fig-marcos-factorial
+:caption: Pila de marcos activos al alcanzar `factorial(0)`: cada invocación conserva su propia copia de `n` hasta retornar.
+
+type: call_stack
+title: "Marcos activos en factorial(3) al llegar al caso base"
+frames:
+  - function: factorial
+    params: [{ name: n, value: 3, type: int }]
+  - function: factorial
+    returnTo: factorial(3)
+    params: [{ name: n, value: 2, type: int }]
+  - function: factorial
+    returnTo: factorial(2)
+    params: [{ name: n, value: 1, type: int }]
+  - function: factorial
+    returnTo: factorial(1)
+    params: [{ name: n, value: 0, type: int }]
+:::
+<!-- {dibu} fig-marcos-factorial -->
 
 La variable `n` de cada llamada vive en su propio marco: `factorial(3)` y
 `factorial(2)` tienen cada una su `n`, y ninguna se pisa con la otra. El
