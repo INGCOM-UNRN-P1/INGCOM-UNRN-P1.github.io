@@ -764,14 +764,32 @@ en cada nivel del árbol.
 **Ejemplo de análisis con árbol**: Consideremos la recurrencia $T(n) = 2T(n/2) +
 n$ (con caso base $T(1) = O(1)$):
 
-```
-Nivel 0:                n              → costo: n
-                       / \
-Nivel 1:            n/2   n/2          → costo: n
-                     / \   / \
-Nivel 2:         n/4 n/4 n/4 n/4       → costo: n
-                  ...
-```
+:::{dibu}
+:label: fig-arbol-recurrencia-nlogn
+:caption: Árbol de recurrencia para $T(n) = 2T(n/2) + n$: cada nivel aporta exactamente $n$ unidades de trabajo a lo largo de $\log_2 n$ niveles.
+
+type: call_tree
+title: "Árbol de recurrencia T(n) = 2T(n/2) + n"
+root:
+  call: "T(n)"
+  result: "n"
+  children:
+    - call: "T(n/2)"
+      result: "n/2"
+      children:
+        - call: "T(n/4)"
+          result: "n/4"
+        - call: "T(n/4)"
+          result: "n/4"
+    - call: "T(n/2)"
+      result: "n/2"
+      children:
+        - call: "T(n/4)"
+          result: "n/4"
+        - call: "T(n/4)"
+          result: "n/4"
+:::
+<!-- {dibu} fig-arbol-recurrencia-nlogn -->
 - **Cantidad de subproblemas por nivel**: En el nivel $j$, tenemos $2^j$
   subproblemas.
 - **Tamaño de cada subproblema**: En el nivel $j$, cada subproblema tiene tamaño

@@ -192,6 +192,25 @@ void ordenamiento_insercion(int *v, int n, uint64_t *comps, uint64_t *desplazami
 * **Caso favorable**: $\mathcal{O}(n)$ comparaciones si el arreglo ya está ordenado.
 * **Propiedad distintiva**: Es el algoritmo más eficiente para arreglos pequeños ($n < 30$) o arreglos casi ordenados.
 
+:::{dibu}
+:label: fig-insercion-traza
+:caption: Traza de ordenamiento por inserción sobre `[5, 2, 4, 6, 1, 3]`: en cada paso `i`, `clave` se inserta en el prefijo ya ordenado.
+
+- type: array
+  title: "Arreglo inicial"
+  values: [5, 2, 4, 6, 1, 3]
+- type: trace_table
+  title: "Traza de inserción: V[0..i-1] se mantiene ordenado"
+  columns: ["i", "clave", "desplaz.", "arreglo resultante"]
+  rows:
+    - [1, 2, 1, "[2, 5, 4, 6, 1, 3]"]
+    - [2, 4, 1, "[2, 4, 5, 6, 1, 3]"]
+    - [3, 6, 0, "[2, 4, 5, 6, 1, 3]"]
+    - [4, 1, 4, "[1, 2, 4, 5, 6, 3]"]
+    - [5, 3, 3, "[1, 2, 3, 4, 5, 6]"]
+:::
+<!-- {dibu} fig-insercion-traza -->
+
 ### 2. Selección (*selection sort*)
 
 En cada pasada $i$, busca el elemento mínimo absoluto en el subarreglo no ordenado $V[i \dots n-1]$ y lo intercambia con $V[i]$.

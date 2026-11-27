@@ -47,6 +47,22 @@ void secuencia_destruir(Secuencia *secuencia);
 #endif
 ```
 
+:::{dibu}
+:label: fig-tad-secuencia-contrato
+:caption: Separación entre el contrato público del TAD `Secuencia` (operaciones visibles en `secuencia.h`) y su estado interno oculto en `secuencia.c`.
+
+type: adt
+title: "TAD Secuencia: contrato público vs estado oculto"
+name: Secuencia
+operations:
+  - "secuencia_crear() -> Secuencia*"
+  - "secuencia_agregar(Secuencia*, int) -> bool"
+  - "secuencia_largo(const Secuencia*) -> size_t"
+  - "secuencia_destruir(Secuencia*)"
+state: ["datos[]", "largo"]
+:::
+<!-- {dibu} fig-tad-secuencia-contrato -->
+
 La siguiente prueba es de **caja negra**: usa exclusivamente la interfaz y
 comprueba el comportamiento observable. No conoce campos de `struct Secuencia`.
 
