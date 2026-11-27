@@ -82,16 +82,16 @@ Los Ladrillos de la memoria
 Una `struct` es una colección de variables (miembros) de diferentes tipos,
 agrupadas bajo un solo nombre.
 
-:::{figure} 7/struct_memory_layout.svg
-:name: fig-struct-memory-layout
-:alt: Organización de estructuras en memoria
-:align: center
+:::{dibu}
+:label: fig-struct-memory-layout
+:caption: Las estructuras agrupan datos relacionados en memoria. El compilador puede añadir padding entre campos para respetar el alineamiento.
 
-Las estructuras agrupan datos relacionados en memoria. El compilador puede
-añadir padding entre campos para optimizar el acceso.
-
+type: struct
+title: "Disposición de estudiante_t en memoria"
+name: estudiante_t
+fields: ["char inicial", "int legajo", "float promedio"]
 :::
-<!-- {figure} 7/struct_memory_layout.svg -->
+<!-- {dibu} fig-struct-memory-layout -->
 
 (declaracion-y-typedef)=
 #### Declaración y `typedef`
@@ -146,17 +146,16 @@ El costo de un acceso desalineado depende de la CPU: puede ser más lento, estar
 permitido sin costo apreciable o generar una excepción. No debe deducirse una
 cantidad fija de transferencias de memoria solamente a partir de C.
 
-:::{figure} 7/alineamiento_struct.svg
+:::{dibu}
 :label: fig-alineamiento-struct
-:align: center
-:width: 90%
+:caption: Disposición física de una estructura mixta en RAM. El compilador inserta bytes de relleno (*pad*) para alinear `b` y el tamaño total, incrementando `sizeof` de 7 a 12 bytes.
 
-Disposición física de una estructura mixta en RAM. El compilador inserta bytes
-de relleno (*pad*) para garantizar que el entero `b` inicie en una dirección
-múltiplo de 4, incrementando el `sizeof` total de 7 a 12 bytes.
-
+type: struct
+title: "Alineamiento y padding: 7 bytes útiles ocupan 12 bytes"
+name: struct ejemplo
+fields: ["char a", "int b", "short c"]
 :::
-<!-- {figure} 7/alineamiento_struct.svg -->
+<!-- {dibu} fig-alineamiento-struct -->
 
 El problema con esto es que en algunos casos (como en protocolos de red o
 controladores de hardware) necesitamos un control exacto de los bits y de la
@@ -1185,17 +1184,20 @@ uso del constructor, por lo que la documentación clara es esencial.
 Ordenar los miembros de mayor a menor tamaño reduce el padding y el tamaño total
 de la estructura:
 
-:::{figure} 7/padding_optimization.svg
-:name: fig-padding-optimization
-:align: center
-:width: 90%
+:::{dibu}
+:label: fig-padding-optimization
+:caption: Optimización de estructuras ordenando miembros por tamaño. El diseño subóptimo desperdicia 50% del espacio (12 bytes), mientras que el optimizado ocupa 8 bytes (25% de relleno).
 
-Optimización de estructuras ordenando miembros por tamaño. El diseño subóptimo
-desperdicia 50% del espacio, mientras que el optimizado solo 25%.
-
+- type: struct
+  title: "Diseño subóptimo: 12 bytes (6 útiles + 6 padding)"
+  name: struct Suboptimo
+  fields: ["char a", "int b", "char c"]
+- type: struct
+  title: "Diseño optimizado: 8 bytes (6 útiles + 2 padding)"
+  name: struct Optimizado
+  fields: ["int b", "char a", "char c"]
 :::
-<!-- {figure} 7/padding_optimization.svg -->
-<!-- {figure} 4/padding_optimization.svg -->
+<!-- {dibu} fig-padding-optimization -->
 
 :::{code-block} c
 :linenos:

@@ -609,15 +609,21 @@ funcionan las llamadas a funciones y por qué ciertos errores ocurren.
 
 **Estructura típica de un stack frame:**
 
-:::{figure} 1/stack_frame.svg
-:name: fig-stack-frame
-:width: 80%
+:::{dibu}
+:label: fig-stack-frame
+:caption: Estructura típica de un stack frame mostrando parámetros, dirección de retorno y variables locales.
 
-Estructura detallada de un stack frame mostrando la organización de parámetros,
-dirección de retorno, base pointer, variables locales y temporales.
-
+type: call_stack
+title: "Estructura de un stack frame"
+frames:
+  - function: llamador
+    vars: ["contexto = activo"]
+  - function: funcion_actual
+    returnTo: llamador
+    params: [{ name: arg1, value: 42, type: int }]
+    vars: ["local1 = 10", "temporal = 0"]
 :::
-<!-- {figure} 1/stack_frame.svg -->
+<!-- {dibu} fig-stack-frame -->
 
 **Registros clave involucrados:**
 

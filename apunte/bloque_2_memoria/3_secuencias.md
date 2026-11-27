@@ -57,15 +57,16 @@ int mi_arreglo[4];
 Esta declaración reserva espacio para 4 enteros. Si un `int` ocupa 4 bytes, la
 disposición en memoria es contigua:
 
-:::{figure} 3/array_memory_layout.svg
+:::{dibu}
 :label: fig-array-memory-layout
-:align: center
+:caption: Mapeo de un arreglo en la memoria física RAM. Los elementos se ordenan en bloques contiguos.
 
-Mapeo de un arreglo en la memoria física RAM. Los elementos se ordenan en
-bloques contiguos.
-
+type: array
+title: "Arreglo contiguo en memoria (int mi_arreglo[4])"
+name: mi_arreglo
+values: [10, 20, 30, 40]
 :::
-<!-- {figure} 3/array_memory_layout.svg -->
+<!-- {dibu} fig-array-memory-layout -->
 
 Esta contigüidad es lo que permite el acceso indexado (`mi_arreglo[2]`) de forma
 casi instantánea.
@@ -680,17 +681,16 @@ char cadena[7] = "Hola";
 :::
 <!-- {code-block}c -->
 
-:::{figure} 3/string_null_terminator.svg
-:name: fig-string-null-terminator
-:width: 100%
+:::{dibu}
+:label: fig-string-null-terminator
+:caption: Representación en memoria de una cadena con terminador nulo. La cadena `"Hola"` ocupa 5 bytes (4 caracteres + `'\0'`), pero el arreglo tiene capacidad para 7. Los bytes no inicializados contienen basura.
 
-Representación en memoria de una cadena con terminador nulo. La cadena "Hola"
-ocupa 5 bytes (4 caracteres + '\0'), pero el arreglo tiene capacidad para 7. Los
-bytes no inicializados contienen basura. El terminador '\0' marca el fin lógico
-de la cadena y es esencial para las funciones de string.h.
-
+type: array
+title: 'Cadena "Hola" en char cadena[7]'
+name: cadena
+values: ["'H'", "'o'", "'l'", "'a'", "'\\0'", "?", "?"]
 :::
-<!-- {figure} 3/string_null_terminator.svg -->
+<!-- {dibu} fig-string-null-terminator -->
 
 En donde los `?` _quizás_ sean cero (`\0`), pero como no está inicializado, no
 podemos estar seguros del valor que tendrá, a todos los efectos prácticos, es

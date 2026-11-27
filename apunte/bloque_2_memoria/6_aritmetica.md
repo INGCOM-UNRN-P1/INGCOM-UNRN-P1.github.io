@@ -928,15 +928,18 @@ Este enfoque crea un **arreglo de punteros**, donde cada puntero apunta a una
 fila (otro arreglo). Se llama "dentada" (_jagged array_) porque cada fila puede
 tener largo diferente (aunque típicamente usamos filas del mismo tamaño).
 
-:::{figure} 6/matriz_dentada.svg
+:::{dibu}
 :label: fig-matriz-dentada
-:align: center
-:width: 85%
+:caption: Representación de una matriz dentada: arreglo de punteros a arreglos de filas independientes en el heap.
 
-Representación de una matriz dentada: array de punteros a arrays.
-
+type: matrix
+title: "Matriz dentada: arreglo de punteros a filas"
+variant: dynamic
+name: matriz
+values: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+zones: true
 :::
-<!-- {figure} 6/matriz_dentada.svg -->
+<!-- {dibu} fig-matriz-dentada -->
 
 ##### Asignación
 
@@ -1027,16 +1030,17 @@ free(matriz);
 Este enfoque asigna toda la matriz como **un único bloque contiguo** en memoria.
 Es más eficiente pero requiere calcular índices manualmente.
 
-:::{figure} 6/matriz_bloque.svg
+:::{dibu}
 :label: fig-matriz-bloque
-:align: center
-:width: 85%
+:caption: Matriz almacenada como bloque contiguo: todas las filas consecutivas en memoria.
 
-Matriz almacenada como bloque contiguo: todas las filas consecutivas en memoria.
-
+type: matrix
+title: "Matriz como bloque contiguo único"
+variant: flat
+values: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+showLogical: true
 :::
-<!-- {figure} 6/matriz_bloque.svg -->
-<!-- {figure} 2/matriz_bloque.svg -->
+<!-- {dibu} fig-matriz-bloque -->
 
 ##### Asignación
 
