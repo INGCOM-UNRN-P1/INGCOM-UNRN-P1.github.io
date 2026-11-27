@@ -1007,8 +1007,8 @@ El comportamiento indefinido no solo causa crashes. Puede:
 
 4. **Ser "optimizado" por el compilador de forma sorprendente:**
 
-   ```{code-block}c
-:linenos:
+   ```{code-block} c
+   :linenos:
    // El programador escribe:
    if (ptr != NULL)
    {
@@ -1030,7 +1030,7 @@ Comprender los ataques comunes te ayuda a escribir código más defensivo.
 Un buffer overflow ocurre cuando escribís más datos de los que un buffer puede
 contener, sobrescribiendo memoria adyacente.
 
-:::{code-block}c
+:::{code-block} c
 :linenos:
 #include <string.h>
 
