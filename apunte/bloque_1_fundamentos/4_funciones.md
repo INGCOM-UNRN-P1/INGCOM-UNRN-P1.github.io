@@ -596,19 +596,21 @@ cuerpo de `contador_static`.
 Visualmente, la distribución en la memoria RAM separa la pila dinámica del área
 estática de datos:
 
-```{code-block} text
-:linenos:
-+-------------------------------------------------------+
-|  Memoria RAM física                                    |
-+---------------------------+---------------------------+
-| Segmento de Datos (.data)  | Pila de Ejecución (Stack) |
-| [contador_static: 2]      | [contador_normal: 1]      |
-| (Persistente en ejecuc.)  | (Volátil, se libera al    |
-|                           |  retornar de la función)  |
-+---------------------------+---------------------------+
+:::{dibu}
+:label: fig-static-vs-stack
+:caption: Separación en memoria: `contador_static` persiste en `.data` entre llamadas, mientras `contador_normal` vive en el marco del stack y se destruye al retornar.
 
-```
-<!-- {code-block} text -->
+type: scopes
+title: "Duración estática (.data) vs automática (Stack)"
+scopes:
+  - name: "Segmento .data (estático)"
+    kind: global
+    vars: ["contador_static = 2"]
+  - name: "contador_con_estado() (Stack)"
+    kind: function
+    vars: ["contador_normal = 1"]
+:::
+<!-- {dibu} fig-static-vs-stack -->
 
 Para una explicación pormenorizada de la organización y división de la memoria
 RAM física en segmentos, consultá {ref}`segmentacion-de-la-memoria` en el modelo

@@ -36,6 +36,23 @@ Precondiciones y postcondiciones son las dos caras de una misma obligación:
 qué debe garantizar quien llama a una función antes de invocarla, y qué debe
 garantizar la función a cambio, si esa condición de entrada se cumplió.
 
+:::{dibu}
+:label: fig-flujo-contrato
+:caption: Reparto de responsabilidades en Diseño por Contrato: el llamador debe cumplir la precondición para que el proveedor garantice la postcondición.
+
+type: flowchart
+title: "Verificación de contrato entre cliente y proveedor"
+steps:
+  - "Cliente prepara argumentos"
+  - if: "¿Se cumple @pre?"
+    then:
+      - "Proveedor ejecuta función"
+      - "Garantiza @post al retornar"
+    else:
+      - "Fallo: assert() o UB"
+:::
+<!-- {dibu} fig-flujo-contrato -->
+
 #### Precondiciones (El Derecho del Proveedor, Obligación del Cliente)
 
 Una **precondición** especifica las condiciones que deben ser obligatoriamente

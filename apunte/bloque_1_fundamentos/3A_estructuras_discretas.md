@@ -243,6 +243,19 @@ En la electrónica digital, un **semisumador** (*half adder*) es un circuito que
 
 $$S = A \oplus B \quad\text{y}\quad C = A \land B$$
 
+:::{dibu}
+:label: fig-semisumador-circuito
+:caption: Circuito combinacional del semisumador: la salida de suma $S$ implementa $A \oplus B$ y el acarreo $C$ implementa $A \land B$.
+
+- type: logic_circuit
+  title: "Suma S = A ⊕ B"
+  expr: "(A · !B) + (!A · B)"
+- type: logic_circuit
+  title: "Acarreo C = A · B"
+  expr: "A · B"
+:::
+<!-- {dibu} fig-semisumador-circuito -->
+
 Podemos emular este circuito combinacional directamente en C:
 
 ```c
@@ -310,6 +323,25 @@ Las operaciones clásicas sobre conjuntos se reducen a una sola instrucción de 
 * **Diferencia ($A \setminus B$)**: se implementa mediante `A & ~B` (elementos presentes en $A$ que no están en $B$).
 * **Complemento ($\bar{A}$)**: se implementa mediante `~A` (enmascarado al universo válido).
 * **Pertenencia ($x \in A$)**: se evalúa como `(A & (1ULL << x)) != 0`, con $0 \le x < 64$ en variables de 64 bits o $0 \le x < 32$ en variables de 32 bits. Si el desplazamiento es mayor o igual al ancho del tipo de dato, el comportamiento es indefinido en C (C11 §6.5.7).
+
+:::{dibu}
+:label: fig-conjuntos-venn
+:caption: Operaciones de conjuntos representables bit a bit: intersección (`A & B`), unión (`A | B`) y diferencia (`A & ~B`).
+
+- type: venn
+  title: "Intersección (A & B)"
+  sets: ["A", "B"]
+  highlight: "A & B"
+- type: venn
+  title: "Unión (A | B)"
+  sets: ["A", "B"]
+  highlight: "A | B"
+- type: venn
+  title: "Diferencia (A & ~B)"
+  sets: ["A", "B"]
+  highlight: "A & ~B"
+:::
+<!-- {dibu} fig-conjuntos-venn -->
 
 ### Cardinalidad y recorrido de elementos
 

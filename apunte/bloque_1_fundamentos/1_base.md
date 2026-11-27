@@ -473,18 +473,16 @@ programa.
 Visualmente, una variable vincula una etiqueta lógica con una dirección física
 en el hardware:
 
-```{code-block} text
-:linenos:
-+------------------------------------------+
-| Dirección Física (ej. 0x7ffd8)            | <- Celda en la memoria RAM
-+------------------------------------------+
-|  nombre: edad                            | <- Identificador de la variable
-|  tipo: entero                            | <- Tipo de dato asignado
-|  valor: 25                               | <- Dato de almacenamiento actual
-+------------------------------------------+
+:::{dibu}
+:label: fig-variable-memoria-edad
+:caption: Representación de una variable `edad` de tipo `int` (4 bytes) almacenada en memoria con valor `25`.
 
-```
-<!-- {code-block} text -->
+type: byte_layout
+title: "Variable edad (int) en la dirección 0x7ffd8"
+fields:
+  - { name: "edad (int)", size: 4, value: "25" }
+:::
+<!-- {dibu} fig-variable-memoria-edad -->
 
 Cada variable posee:
 
