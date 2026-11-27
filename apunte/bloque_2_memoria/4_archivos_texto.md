@@ -22,16 +22,12 @@ amplía el manejo de archivos de texto, cubriendo no solo las operaciones básic
 sino también el posicionamiento dentro del archivo y, de manera crucial, una
 gestión de errores detallada y profesional.
 
-:::{figure} 4/file_operations_flow.svg
-:name: fig-file-operations-flow
-:alt: Flujo completo de operaciones con archivos
-:align: center
+:::{plantuml} ../uml/flujo_archivos.puml
+:label: fig-file-operations-flow
+:caption: Ciclo de vida físico en el manejo de archivos: Apertura, Operación y Cierre.
 :width: 85%
-
-Ciclo de vida físico en el manejo de archivos: Apertura, Operación y Cierre.
-
 :::
-<!-- {figure} 4/file_operations_flow.svg -->
+<!-- {plantuml} ../uml/flujo_archivos.puml -->
 
 ## Desarrollo
 

@@ -1,0 +1,17 @@
+@startuml
+!include estilo.iuml
+left to right direction
+title Fases internas del compilador
+
+package "Frontend (independiente de la máquina)" {
+  [Análisis léxico\n(tokens)] --> [Análisis sintáctico\n(AST)]
+  [Análisis sintáctico\n(AST)] --> [Análisis semántico\n(tipos y ámbitos)]
+}
+
+package "Backend (dependiente de la arquitectura)" {
+  [Código intermedio\n(IR)] --> [Optimizaciones]
+  [Optimizaciones] --> [Generación de\nensamblador (.s)]
+}
+
+[Análisis semántico\n(tipos y ámbitos)] --> [Código intermedio\n(IR)]
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+!include estilo.iuml
+title Interacción entre programa, allocator y sistema operativo
+
+participant "Programa C" as prog
+participant "Allocator\n(malloc / free)" as alloc
+participant "Sistema Operativo\n(brk / mmap)" as os
+
+prog -> alloc : malloc(size)
+alt Hay bloque libre en el pool
+  alloc --> prog : puntero al bloque
+else Pool insuficiente
+  alloc -> os : solicita páginas de RAM
+  os --> alloc : región nueva
+  alloc --> prog : puntero al bloque
+end
+prog -> alloc : free(ptr)
+note right of alloc
+  Devuelve el bloque al pool
+  (y fusiona adyacentes libres).
+end note
+@enduml

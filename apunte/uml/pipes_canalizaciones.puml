@@ -1,0 +1,16 @@
+@startuml
+!include estilo.iuml
+left to right direction
+title Canalización (pipe) en Unix
+
+actor "Usuario / Archivo" as src
+component "programa_1" as p1
+queue "pipe (|)\nbuffer del kernel" as pipe
+component "programa_2" as p2
+artifact "Salida estándar\n(stdout)" as dst
+
+src --> p1 : stdin (fd 0)
+p1 --> pipe : stdout (fd 1)
+pipe --> p2 : stdin (fd 0)
+p2 --> dst : stdout (fd 1)
+@enduml

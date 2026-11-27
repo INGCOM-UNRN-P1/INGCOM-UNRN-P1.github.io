@@ -50,18 +50,12 @@ dependen de él serán detectados como más viejos que la cabecera modificada y 
 recompilarán. Los módulos que no dependen de `punto.h` no serán procesados,
 permitiendo una compilación incremental eficiente.
 
-:::{figure} 8/dag_compilacion.svg
+:::{plantuml} ../uml/dag_compilacion.puml
 :label: fig-dag-compilacion
-:align: center
+:caption: Representación como Grafo Dirigido Acíclico (DAG) de dependencias de compilación. Si `main.c` cambia, se invalida `main.o` y se vuelve a enlazar `programa`, pero se omite la recompilación de `comun.c`.
 :width: 85%
-
-Representación como Grafo Dirigido Acíclico (DAG) de dependencias de
-compilación. Si `main.c` cambia, se invalida `main.o` y por ende se requiere
-volver a generar el ejecutable `programa`, pero se omite la recompilación de
-`comun.c`.
-
 :::
-<!-- {figure} 8/dag_compilacion.svg -->
+<!-- {plantuml} ../uml/dag_compilacion.puml -->
 
 ### 2. Anatomía de una Regla en un Makefile
 

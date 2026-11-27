@@ -512,16 +512,12 @@ El allocator solicita memoria al sistema operativo en grandes cantidades
 según las necesidades del programa. Esto reduce enormemente el número de
 llamadas al sistema, que son costosas.
 
-:::{figure} 5/allocator_flow.svg
-:name: fig-allocator-flow
+:::{plantuml} ../uml/flujo_allocator.puml
+:label: fig-allocator-flow
+:caption: Flujo de interacción entre el programa, las funciones de memoria (`malloc`/`calloc`/`free`), el allocator interno que mantiene un pool de memoria, y ocasionalmente el sistema operativo que proporciona acceso a la RAM física.
 :width: 100%
-
-Flujo de interacción entre el programa, las funciones de memoria
-(malloc/calloc/free), el allocator interno que mantiene un pool de memoria, y
-ocasionalmente el sistema operativo que proporciona acceso a la RAM física.
-
 :::
-<!-- {figure} 5/allocator_flow.svg -->
+<!-- {plantuml} ../uml/flujo_allocator.puml -->
 
 **Coalescing (Fusión de bloques):**
 

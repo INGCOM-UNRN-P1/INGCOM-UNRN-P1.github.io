@@ -1,0 +1,19 @@
+@startuml
+!include estilo.iuml
+title Ciclo de vida físico en el manejo de archivos
+
+start
+:fopen(ruta, modo);
+if (fp == NULL?) then (sí)
+  :Manejar error\n(perror / retorno);
+  stop
+else (no)
+  repeat
+    :Leer o escribir\n(fgets, fprintf, fread, fwrite);
+  repeat while (¿Más datos y sin error?) is (sí)
+  -> no;
+  :fclose(fp);
+  :fp = NULL;
+endif
+stop
+@enduml

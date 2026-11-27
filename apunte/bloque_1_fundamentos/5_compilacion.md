@@ -64,17 +64,12 @@ El flujo de transformación desde tu código fuente hasta un programa ejecutable
 se puede visualizar de la siguiente manera:
 
 
-:::{figure} 5/proceso_compilacion.svg
+:::{plantuml} ../uml/proceso_compilacion.puml
 :label: fig-proceso-compilacion
-:align: center
+:caption: Fases físicas del proceso de compilación separada. Se muestra la transformación desde archivos fuente independientes `.c` y cabeceras `.h` hacia código objeto `.o` y su posterior unión en el binario ejecutable final por el Linker.
 :width: 90%
-
-Fases físicas del proceso de compilación separada. Se muestra la transformación
-desde archivos fuente independientes `.c` y cabeceras `.h` hacia código objeto
-`.o` y su posterior unión en el binario ejecutable final por el Linker.
-
 :::
-<!-- {figure} 5/proceso_compilacion.svg -->
+<!-- {plantuml} ../uml/proceso_compilacion.puml -->
 
 (fase-1-preprocesado-preprocessing)=
 #### Etapa 1: Preprocesado (Preprocessing)
@@ -217,16 +212,12 @@ Esto generará el archivo objeto `programa.o`.
 
 Detrás de escena, este proceso se compone de las siguientes sub-fases:
 
-:::{figure} 5/fases_compilador.svg
-:name: fig-fases-compilador
+:::{plantuml} ../uml/fases_compilador.puml
+:label: fig-fases-compilador
+:caption: Fases del compilador divididas en Frontend (análisis léxico, sintáctico y semántico) y Backend (generación de código intermedio, optimización y código ensamblador).
 :width: 90%
-
-Fases del compilador divididas en Frontend (análisis léxico, sintáctico y
-semántico) y Backend (generación de código intermedio, optimización y código
-ensamblador).
-
 :::
-<!-- {figure} 5/fases_compilador.svg -->
+<!-- {plantuml} ../uml/fases_compilador.puml -->
 
 ##### Análisis Léxico y Sintáctico
 
@@ -1559,16 +1550,11 @@ ls -l | wc -l
 ```
 <!-- {code-block} bash -->
 
-:::{figure} 5/pipes_canalizaciones.svg
+:::{plantuml} ../uml/pipes_canalizaciones.puml
 :label: fig-pipes-canalizaciones
-:align: center
-
-Canalizaciones (pipes) en Unix. La salida estándar de un programa se conecta con
-la entrada estándar del siguiente, permitiendo construir cadenas de
-procesamiento.
-
+:caption: Canalizaciones (pipes) en Unix. La salida estándar de un programa se conecta con la entrada estándar del siguiente, permitiendo construir cadenas de procesamiento.
 :::
-<!-- {figure} 5/pipes_canalizaciones.svg -->
+<!-- {plantuml} ../uml/pipes_canalizaciones.puml -->
 
 (filosofia-unix-hacer-una-cosa-bien)=
 #### Filosofía Unix: Hacer Una Cosa Bien
