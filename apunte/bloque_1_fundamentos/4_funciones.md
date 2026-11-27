@@ -377,14 +377,24 @@ estáticas:
 :::
 <!-- {table} Comparación de ámbitos, tiempos de vida y almacenamiento -->
 
-:::{figure} 4/scopes_hierarchy.svg
+:::{dibu}
 :label: fig-scopes-hierarchy
-:width: 100%
+:caption: Jerarquía de alcances en C mostrando el scope global, de función y de bloque.
 
-Jerarquía de alcances en C mostrando el scope global, de función y de bloque.
-
+type: scopes
+title: "Jerarquía de alcances (scopes) en C"
+scopes:
+  - name: "Global (Nivel 0)"
+    kind: global
+    vars: ["variableGlobal = 10"]
+  - name: "main() (Nivel 1)"
+    kind: function
+    vars: ["localMain = 50"]
+  - name: "bloque if (Nivel 2)"
+    kind: block
+    vars: ["bloqueIf = 25"]
 :::
-<!-- {figure} 4/scopes_hierarchy.svg -->
+<!-- {dibu} fig-scopes-hierarchy -->
 
 (variables-globales)=
 #### Variables Globales

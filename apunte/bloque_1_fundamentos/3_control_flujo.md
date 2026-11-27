@@ -35,15 +35,21 @@ gobernar la repetición del código.
 Las decisiones permiten que el flujo de ejecución tome distintos caminos con
 base en condiciones lógicas booleanas.
 
-:::{figure} 2/if_else_flow.svg
-:name: fig-if-else-flow
-:alt: Flujo de control con if/else
+:::{dibu}
+:label: fig-if-else-flow
+:caption: El programa evalúa condiciones lógicas y ejecuta el bloque de instrucciones correspondiente.
 
-El programa evalúa condiciones lógicas y ejecuta el bloque de instrucciones
-correspondiente.
-
+type: flowchart
+title: "Flujo de control con if / else"
+steps:
+  - if: "¿condicion?"
+    then:
+      - "Ejecutar bloque if"
+    else:
+      - "Ejecutar bloque else"
+  - "Continuar ejecución"
 :::
-<!-- {figure} 2/if_else_flow.svg -->
+<!-- {dibu} fig-if-else-flow -->
 
 (estructura-if-else-if-else)=
 #### Estructura `if...else if...else`
@@ -230,15 +236,20 @@ while (i < 5)
 :::
 <!-- {code-block} c -->
 
-:::{figure} 2/while_loop_flow.svg
-:name: fig-while-flow
-:alt: Flujo del lazo while
+:::{dibu}
+:label: fig-while-flow
+:caption: Diagrama de flujo del lazo `while`: evalúa la condición, ejecuta el bloque si es verdadera, y repite hasta que la condición sea falsa.
 
-Diagrama de flujo del lazo while: evalúa la condición, ejecuta el bloque si es
-verdadera, y repite hasta que la condición sea falsa.
-
+type: flowchart
+title: "Flujo del lazo while"
+steps:
+  - while: "¿condicion?"
+    do:
+      - "Ejecutar cuerpo del lazo"
+      - "Actualizar variable de control"
+  - "Salir del lazo"
 :::
-<!-- {figure} 2/while_loop_flow.svg -->
+<!-- {dibu} fig-while-flow -->
 
 (2-lazos-infinitos)=
 ##### Lazos infinitos
