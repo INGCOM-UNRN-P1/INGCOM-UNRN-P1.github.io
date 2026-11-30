@@ -2,6 +2,12 @@
 
 Este documento detalla las mejoras necesarias en el motor de `dibu` para poder reemplazar los diagramas SVG del **Grupo 2** del apunte (estructuras con anotaciones pedagógicas, punteros entre Stack y Heap, estructuras compuestas y trazas de divide y vencerás) sin perder claridad ni rigor visual.
 
+> **Estado (2026-11-30):** implementado en dibu y aplicado en el apunte. Los nombres finales:
+> `note` y `state` en `scopes` (y ámbitos sin `code`); `header` y `circular` en `array` (las listas
+> enlazadas ya tenían `header`); para Stack ↔ Heap, `object_heap` con `variant: c` (ya existía) más
+> `address` en las variables; `values`, `merged` y `layout: split_merge` en `call_tree`; la unión es
+> `struct` con `variant: union` (ya existía) y `summary` va en `struct` y `byte_layout`.
+
 ---
 
 ## 1. `scopes`: soporte de *shadowing* y anotaciones por variable
