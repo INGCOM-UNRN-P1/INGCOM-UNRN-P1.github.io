@@ -169,7 +169,7 @@ uv tool install . --editable
 python3 -m venv .venv
 source .venv/bin/activate
 
-pip install -e /home/mrtin/dev/tools/kaneda
+pip install git+https://github.com/INGCOM-UNRN-P1/kaneda
 ```
 <!-- bash -->
 
