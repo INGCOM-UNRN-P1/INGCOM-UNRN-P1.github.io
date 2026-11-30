@@ -165,17 +165,24 @@ se puede resumir en tres fases principales:
 Este flujo de trabajo de divide y vencerás se puede visualizar de manera gráfica
 en el algoritmo de ordenamiento Merge Sort:
 
-:::{figure} ../bloque_3_algoritmos_estructuras/7/divide_conquista_merge.svg
+:::{dibu}
 :label: fig-divide-conquista
+:caption: Paradigma de Divide y Vencerás aplicado a la ordenación del arreglo [12, 11, 13, 5] mediante Merge Sort.
 :align: center
 :width: 85%
 
-Paradigma de Divide y Vencerás aplicado a la ordenación del arreglo [12, 11, 13,
-5] mediante Merge Sort.
-
+type: call_tree
+title: "Merge Sort: dividir y combinar [12, 11, 13, 5]"
+layout: split_merge
+root:
+  values: [12, 11, 13, 5]
+  children:
+    - values: [12, 11]
+      children: [{values: [12]}, {values: [11]}]
+    - values: [13, 5]
+      children: [{values: [13]}, {values: [5]}]
 :::
-<!-- {figure} ../bloque_3_algoritmos_estructuras/7/divide_conquista_merge.svg -->
-<!-- {figure} ../bloque_1_fundamentos/6/divide_conquista_merge.svg -->
+<!-- {dibu} fig-divide-conquista -->
 
 #### Ejemplo 1: Búsqueda Binaria
 
@@ -301,18 +308,34 @@ de combinación no trivial (la fusión de arreglos ordenados).
 Este flujo no lineal de llamadas se puede visualizar detalladamente en la
 siguiente traza de ejecución:
 
-:::{figure} ../bloque_3_algoritmos_estructuras/7/traza_merge_sort.svg
+:::{dibu}
 :label: fig-traza-merge-sort
+:caption: Árbol de llamadas recursivas de Merge Sort con el arreglo inicial [5, 2, 7, 3]: cada llamada con su subarreglo y, debajo, lo que devuelve ya fusionado. Los números en los círculos indican el orden en que se hacen las llamadas (en profundidad).
 :align: center
 :width: 85%
 
-Árbol de llamadas recursivas y secuencia de fusión para Merge Sort con el
-arreglo inicial [5, 2, 7, 3]. Los números en los círculos indican el orden
-cronológico de ejecución (DFS).
-
+type: call_tree
+title: "Traza de mergeSort con [5, 2, 7, 3]"
+showOrder: true
+root:
+  call: "mergeSort(arr, 0, 3)"
+  values: [5, 2, 7, 3]
+  merged: [2, 3, 5, 7]
+  children:
+    - call: "mergeSort(arr, 0, 1)"
+      values: [5, 2]
+      merged: [2, 5]
+      children:
+        - {call: "mergeSort(arr, 0, 0)", values: [5]}
+        - {call: "mergeSort(arr, 1, 1)", values: [2]}
+    - call: "mergeSort(arr, 2, 3)"
+      values: [7, 3]
+      merged: [3, 7]
+      children:
+        - {call: "mergeSort(arr, 2, 2)", values: [7]}
+        - {call: "mergeSort(arr, 3, 3)", values: [3]}
 :::
-<!-- {figure} ../bloque_3_algoritmos_estructuras/7/traza_merge_sort.svg -->
-<!-- {figure} ../bloque_1_fundamentos/6/traza_merge_sort.svg -->
+<!-- {dibu} fig-traza-merge-sort -->
 
 ##### Deficiencia del malloc en recursión profunda y optimización de buffer único
 

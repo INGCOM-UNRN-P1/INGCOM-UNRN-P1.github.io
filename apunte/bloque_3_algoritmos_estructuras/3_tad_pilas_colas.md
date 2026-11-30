@@ -52,9 +52,13 @@ Operaciones de apilado (push) and desapilado (pop) en una Pila.
 :label: fig-pila-lista-enlazada
 :caption: Estructura de una Pila (LIFO) implementada dinámicamente mediante nodos enlazados en el heap.
 
-type: stack
-title: "Pila (LIFO): apilar y desapilar por el tope"
-values: [10, 20, 30]
+type: linked_list
+title: "Pila sobre nodos enlazados: se apila y desapila por el tope"
+values: [30, 20, 10]
+nodeType: nodo_t
+header:
+  name: struct pila
+  fields: ["tope -> 0", "tamanio = 3"]
 :::
 <!-- {dibu} fig-pila-lista-enlazada -->
 
@@ -240,9 +244,11 @@ Una alternativa es implementar la pila usando un arreglo, donde el tope es el
 
 type: array
 title: "Pila sobre arreglo dinámico"
-name: elementos
 values: [10, 20, 30, "", ""]
 pointers: "tope:3"
+header:
+  name: struct pila
+  fields: ["elementos -> 0", "tope = 3", "capacidad = 5"]
 :::
 <!-- {dibu} fig-pila-arreglo -->
 
@@ -466,9 +472,13 @@ análogo a una fila de personas donde quien llega primero es atendido primero.
 :label: fig-cola-lista-enlazada
 :caption: Estructura de una Cola (FIFO) con frente y fin definidos.
 
-type: queue
-title: "Cola (FIFO): frente y fin"
+type: linked_list
+title: "Cola sobre nodos enlazados: se desencola por el frente y se encola por el final"
 values: [10, 20, 30]
+nodeType: nodo_t
+header:
+  name: struct cola
+  fields: ["frente -> 0", "final -> 2", "tamanio = 3"]
 :::
 <!-- {dibu} fig-cola-lista-enlazada -->
 
@@ -670,9 +680,12 @@ circular**, donde los índices "dan la vuelta" al final del arreglo.
 
 type: array
 title: "Cola circular sobre arreglo de capacidad 6"
-name: datos
 values: ["", 15, 27, 41, 56, ""]
-pointers: "frente:1, fin:5"
+pointers: "frente:1, final:5"
+circular: true
+header:
+  name: struct cola
+  fields: ["elementos -> 0", "frente = 1", "final = 5", "tamanio = 4", "capacidad = 6"]
 :::
 <!-- {dibu} fig-cola-circular -->
 

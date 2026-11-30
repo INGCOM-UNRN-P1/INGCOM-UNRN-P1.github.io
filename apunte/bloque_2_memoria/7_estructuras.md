@@ -812,17 +812,28 @@ Una de las decisiones más importantes al diseñar estructuras es elegir entre
 enfoques tienen trade-offs significativos en términos de claridad, rendimiento y
 facilidad de uso.
 
-:::{figure} 7/aos_vs_soa.svg
-:name: fig-aos-vs-soa
+:::{dibu}
+:label: fig-aos-vs-soa
+:caption: Comparación visual entre AoS y SoA mostrando cómo se organizan los datos en memoria y el impacto en el uso de caché.
 :align: center
 :width: 100%
 
-Comparación visual entre AoS y SoA mostrando cómo se organizan los datos en
-memoria y el impacto en el uso de caché.
-
+- type: struct
+  title: "AoS: particula_t particulas[4]"
+  name: particula_t
+  fields: ["float x", "float y", "float z", "float masa"]
+  summary:
+    - "Cada partícula ocupa 16 bytes contiguos: x y z masa | x y z masa | …"
+    - "Procesar sólo x usa 4 de cada 16 bytes de cada línea de caché"
+- type: struct
+  title: "SoA: sistema_particulas_t"
+  name: sistema_particulas_t
+  fields: ["float x[4]", "float y[4]", "float z[4]", "float masa[4]"]
+  summary:
+    - "Cada atributo es un arreglo contiguo: x0 x1 x2 x3 | y0 y1 …"
+    - "Procesar sólo x usa todos los bytes leídos (y permite SIMD)"
 :::
-<!-- {figure} 7/aos_vs_soa.svg -->
-<!-- {figure} 4/aos_vs_soa.svg -->
+<!-- {dibu} fig-aos-vs-soa -->
 (AoS)=
 ##### Arreglo de Estructuras (Array of Structures - AoS)
 
@@ -1331,17 +1342,27 @@ almacenamiento**. Su tamaño es, como mínimo, el del miembro más grande y pued
 incluir padding para cumplir la alineación. En el diseño habitual se mantiene
 una etiqueta que indica qué interpretación debe usar el programa.
 
-:::{figure} 7/union_vs_struct.svg
-:name: fig-union-vs-struct
-:alt: Diferencias entre struct y union
+:::{dibu}
+:label: fig-union-vs-struct
+:caption: Comparación visual entre estructuras (todos los miembros en memoria separada) y uniones (todos comparten el mismo espacio de memoria).
 :align: center
+:alt: Diferencias entre struct y union
 
-Comparación visual entre estructuras (todos los miembros en memoria separada) y
-uniones (todos comparten el mismo espacio de memoria).
-
+- type: struct
+  title: "struct: cada miembro en su propio lugar"
+  name: datos_struct_t
+  fields: ["int entero = 42", "float real = 3.14", "char letra"]
+  summary: "Los tres valores existen a la vez"
+- type: struct
+  variant: union
+  title: "union: todos los miembros comparten el offset 0"
+  name: datos_union_t
+  fields: ["int entero", "float real", "char letra"]
+  active: letra
+  compareStruct: true
+  summary: "Sólo el último miembro asignado es válido"
 :::
-<!-- {figure} 7/union_vs_struct.svg -->
-<!-- {figure} 4/union_vs_struct.svg -->
+<!-- {dibu} fig-union-vs-struct -->
 
 #### El Patrón de Unión Etiquetada (Tagged Union)
 

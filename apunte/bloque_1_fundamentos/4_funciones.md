@@ -650,14 +650,41 @@ cualquier referencia a ese nombre de variable se resolverá a la variable más
 cercana (la interna), haciendo que la externa sea _temporalmente_ inaccesible
 por su nombre.
 
-:::{figure} 4/shadowing.svg
-:name: fig-shadowing
+:::{dibu}
+:label: fig-shadowing
+:caption: Visualización del ocultamiento de variables (shadowing).
 :width: 100%
 
-Visualización del ocultamiento de variables (shadowing).
-
+type: scopes
+variant: c
+title: "Ocultamiento de variables (shadowing)"
+code: |
+  int main()
+  {
+      int i = 10;
+      printf("En main, 'i' es: %d\n", i);
+      for (int i = 5; i > 0; i--)
+      {
+          printf("Dentro del for, 'i' es: %d\n", i);
+      }
+      printf("Fuera del for, 'i' es de nuevo: %d\n", i);
+      return 0;
+  }
+line: 7
+scopes:
+  - name: "main()"
+    kind: function
+    lines: [1, 11]
+    vars:
+      - {name: i, type: int, value: 10, note: "vuelve a verse fuera del for"}
+  - name: "for (...)"
+    kind: block
+    lines: [5, 8]
+    vars:
+      - {name: i, type: int, value: 5, state: active, note: "la i más cercana"}
+lookup: [i]
 :::
-<!-- {figure} 4/shadowing.svg -->
+<!-- {dibu} fig-shadowing -->
 
 :::{code-block} c
 :linenos:

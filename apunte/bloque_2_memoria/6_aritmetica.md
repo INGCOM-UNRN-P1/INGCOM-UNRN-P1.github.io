@@ -416,16 +416,41 @@ Si no hay espacio contiguo para expandir el bloque en su ubicación actual,
 3. Libera el bloque original
 4. Retorna la dirección del nuevo bloque
 
-:::{figure} 6/realloc_movimiento.svg
+:::{dibu}
 :label: fig-realloc-movimiento
+:caption: Proceso de realloc cuando debe mover el bloque a una nueva ubicación.
 :align: center
 :width: 90%
 
-Proceso de realloc cuando debe mover el bloque a una nueva ubicación.
-
+type: object_heap
+variant: c
+title: "realloc mueve el bloque cuando no hay lugar contiguo"
+markUnreachable: false
+snapshots:
+  - label: "1. int *arr = malloc(3 * sizeof(int));"
+    frames:
+      - function: main
+        vars: [{name: arr, type: "int *", ref: A}]
+    objects:
+      - {id: A, type: "int[3]", address: "0x1000", elements: [10, 20, 30]}
+      - {id: X, type: "otro bloque", address: "0x100C", value: "ocupado"}
+  - label: "2. temp = realloc(arr, 6 * sizeof(int));"
+    frames:
+      - function: main
+        vars: [{name: arr, type: "int *", ref: A}, {name: temp, type: "int *", ref: N}]
+    objects:
+      - {id: A, type: "int[3]", address: "0x1000", ended: true, elements: [10, 20, 30]}
+      - {id: X, type: "otro bloque", address: "0x100C", value: "ocupado"}
+      - {id: N, type: "int[6]", address: "0x1018", elements: [10, 20, 30, {indeterminate: true}, {indeterminate: true}, {indeterminate: true}]}
+  - label: "3. arr = temp;"
+    frames:
+      - function: main
+        vars: [{name: arr, type: "int *", ref: N}, {name: temp, type: "int *", ref: N}]
+    objects:
+      - {id: X, type: "otro bloque", address: "0x100C", value: "ocupado"}
+      - {id: N, type: "int[6]", address: "0x1018", elements: [10, 20, 30, {indeterminate: true}, {indeterminate: true}, {indeterminate: true}]}
 :::
-<!-- {figure} 6/realloc_movimiento.svg -->
-<!-- {figure} 2/realloc_movimiento.svg -->
+<!-- {dibu} fig-realloc-movimiento -->
 
 :::{important} Invalidación de Punteros
 
@@ -713,16 +738,24 @@ Desreferenciar `pp` una vez (`*pp`) evalúa al puntero `p` (obteniendo la
 dirección de `valor`). Desreferenciar `pp` dos veces (`**pp`) accede
 directamente al contenido de `valor` (`42`).
 
-:::{figure} 6/doble_indireccion.svg
+:::{dibu}
 :label: fig-doble-indireccion
+:caption: Representación en memoria de la doble indirección con `pp`, `p` y `valor`: cada puntero guarda la dirección del anterior.
 :align: center
 :width: 85%
 
-Representación en stack y heap de la doble indirección con `pp`, `p` y `valor`.
-
+type: object_heap
+variant: c
+title: "Doble indirección: pp → p → valor"
+zones: false
+frames:
+  - function: main
+    vars:
+      - {name: valor, type: int, id: valor, address: "0x7ffc", value: 42}
+      - {name: p, type: "int *", id: p, address: "0x7ff0", ref: valor}
+      - {name: pp, type: "int **", address: "0x7fe8", ref: p}
 :::
-<!-- {figure} 6/doble_indireccion.svg -->
-<!-- {figure} 2/doble_indireccion.svg -->
+<!-- {dibu} fig-doble-indireccion -->
 
 (paso-de-punteros-por-referencia)=
 #### Paso de Punteros por Referencia

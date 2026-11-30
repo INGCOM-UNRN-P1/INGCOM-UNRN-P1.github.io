@@ -73,15 +73,22 @@ Como se observa en la tabla, el valor almacenado en `ptr` (`0x7ffd`) coincide
 exactamente con la dirección donde inicia la variable `numero`. Al
 desreferenciar `ptr` (usando `*ptr`), accedemos al valor `42`.
 
-:::{figure} 2/concepto_puntero.svg
+:::{dibu}
 :label: fig-concepto-puntero
+:caption: Concepto básico de un puntero. La variable `ptr` almacena la dirección física de `numero` en la RAM.
 :align: center
 
-Concepto básico de un puntero. La variable `ptr` almacena la dirección física de
-`numero` en la RAM.
-
+type: object_heap
+variant: c
+title: "ptr guarda la dirección de numero"
+zones: false
+frames:
+  - function: main
+    vars:
+      - {name: numero, type: int, id: numero, address: "0x7ffd", value: 42}
+      - {name: ptr, type: "int *", address: "0x8004", ref: numero}
 :::
-<!-- {figure} 2/concepto_puntero.svg -->
+<!-- {dibu} fig-concepto-puntero -->
 
 (declaracion-de-punteros)=
 ### Declaración de punteros
