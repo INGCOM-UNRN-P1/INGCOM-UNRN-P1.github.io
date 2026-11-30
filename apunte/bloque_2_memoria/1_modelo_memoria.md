@@ -1292,16 +1292,19 @@ free(matriz);
 
 **Visualización en memoria:**
 
-:::{figure} 1/pointer_to_pointer_visual.svg
-:name: fig-ptr-to-ptr-visual
+:::{dibu}
+:label: fig-ptr-to-ptr-visual
+:caption: Estructura de `int **matriz` mostrando un arreglo de punteros donde cada puntero apunta a una fila independiente. Las filas pueden quedar dispersas en el heap, reduciendo la localidad de caché.
 :width: 90%
 
-Estructura de int **matriz mostrando un array de punteros donde cada puntero
-apunta a una fila diferente. Las filas están dispersas en memoria (no
-contiguas), lo que resulta en mala localidad de caché.
-
+type: matrix
+title: "int **matriz: arreglo de punteros a filas independientes"
+variant: dynamic
+name: matriz
+values: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+zones: true
 :::
-<!-- {figure} 1/pointer_to_pointer_visual.svg -->
+<!-- {dibu} fig-ptr-to-ptr-visual -->
 
 **Desventaja:** Las filas no están contiguas en memoria, lo que reduce la
 localidad del caché.
@@ -1420,16 +1423,24 @@ int main()
 
 **Visualización en memoria:**
 
-:::{figure} 1/pointer_to_array.svg
-:name: fig-pointer-to-array
+:::{dibu}
+:label: fig-pointer-to-array
+:caption: Comparación entre puntero a puntero (`int **`) con filas dispersas y puntero a arreglo (`int (*)[3]`) con datos contiguos en memoria.
 :width: 100%
 
-Comparación entre puntero a puntero (int **) con filas dispersas y puntero a
-array (int (*)[N]) con datos contiguos. La disposición contigua mejora
-significativamente la localidad de caché.
-
+- type: matrix
+  title: "int **matriz (filas dispersas en heap)"
+  variant: dynamic
+  name: matriz
+  values: [[1, 2, 3], [4, 5, 6]]
+  zones: true
+- type: matrix
+  title: "int (*p)[3] (filas contiguas en memoria)"
+  variant: flat
+  values: [[1, 2, 3], [4, 5, 6]]
+  showLogical: true
 :::
-<!-- {figure} 1/pointer_to_array.svg -->
+<!-- {dibu} fig-pointer-to-array -->
 
 :::{important} Ventajas de Arrays Contiguos
 

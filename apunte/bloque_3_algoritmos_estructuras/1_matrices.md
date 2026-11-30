@@ -397,15 +397,22 @@ printf("\n");
 :::
 <!-- {code-block} c -->
 
-:::{figure} 1/diagonales_matriz.svg
+:::{dibu}
 :label: fig-diagonales-matriz
+:caption: Diagonal principal (`i == j`) y diagonal secundaria (`i + j == N - 1`) en una matriz cuadrada de $3 \times 3$.
 :align: center
 :width: 75%
 
-Diagonal principal e inversa en una matriz cuadrada.
-
+- type: matrix
+  title: "Diagonal principal (i == j)"
+  values: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+  highlight: [[0, 0], [1, 1], [2, 2]]
+- type: matrix
+  title: "Diagonal secundaria (i + j == N - 1)"
+  values: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+  highlight: [[0, 2], [1, 1], [2, 0]]
 :::
-<!-- {figure} 1/diagonales_matriz.svg -->
+<!-- {dibu} fig-diagonales-matriz -->
 
 
 ---

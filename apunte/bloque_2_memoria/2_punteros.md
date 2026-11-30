@@ -193,14 +193,23 @@ if (origen != NULL) {
 :::
 ::::
 
-:::{figure} 2/punteros_null.svg
+:::{dibu}
 :label: fig-punteros-null
+:caption: Representación de un puntero válido frente a un puntero nulo (`NULL`) que debe verificarse antes de desreferenciar.
 :align: center
 
-Representación de un puntero nulo y la verificación antes de desreferenciar.
-
+type: object_heap
+variant: c
+title: "Puntero válido vs puntero nulo (NULL)"
+zones: false
+frames:
+  - function: main
+    vars:
+      - {name: valor, type: int, id: v, address: "0x7ffc", value: 42}
+      - {name: ptr_valido, type: "int *", address: "0x7ff0", ref: v}
+      - {name: ptr_nulo, type: "int *", address: "0x7fe8", value: "NULL"}
 :::
-<!-- {figure} 2/punteros_null.svg -->
+<!-- {dibu} fig-punteros-null -->
 
 :::{danger} Peligro: Punteros No Inicializados (Punteros Salvajes)
 
@@ -541,15 +550,26 @@ contrato inmutable: el compilador rechazará cualquier intento de escritura sobr
 la estructura, logrando la máxima eficiencia de rendimiento con la seguridad de
 la inmutabilidad del paso por valor clásico.
 
-:::{figure} 2/paso_por_referencia.svg
+:::{dibu}
 :label: fig-paso-por-referencia
+:caption: Simulación de paso por referencia mediante punteros: los parámetros `a` y `b` de `intercambiar` apuntan directamente a `x` e `y` en `main`.
 :align: center
 
-Diferencia entre el paso por valor y la simulación de referencia mediante
-punteros.
-
+type: object_heap
+variant: c
+title: "Paso por referencia simulado con punteros"
+zones: false
+frames:
+  - function: main
+    vars:
+      - {name: x, type: int, id: x, address: "0x7ffc", value: 10}
+      - {name: y, type: int, id: y, address: "0x7ff8", value: 20}
+  - function: intercambiar
+    vars:
+      - {name: a, type: "int *", ref: x}
+      - {name: b, type: "int *", ref: y}
 :::
-<!-- {figure} 2/paso_por_referencia.svg -->
+<!-- {dibu} fig-paso-por-referencia -->
 
 :::{code-block}c
 :linenos:

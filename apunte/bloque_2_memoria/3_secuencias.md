@@ -396,17 +396,27 @@ consultá el capítulo de {ref}`capitulo-punteros` en [](2_punteros.md).
 :::
 <!-- {note} El concepto subyacente: Aritmética de Punteros -->
 
-:::{figure} 3/degradacion_puntero.svg
+:::{dibu}
 :label: fig-degradacion-puntero
+:caption: Decaimiento físico de un arreglo a puntero al ser pasado a una función. El parámetro `ptr` en el marco de `mostrar` recibe la dirección base `0x7FFEE100`.
 :align: center
 :width: 90%
 
-Decaimiento físico de un arreglo a puntero al ser pasado a una función. El
-parámetro `ptr` en el Stack Frame de la función `mostrar` recibe una copia del
-valor de la dirección física del inicio del arreglo `0x7FFEE100`.
-
+type: object_heap
+variant: c
+title: "Decaimiento: mostrar(arr) copia la dirección base"
+zones: false
+frames:
+  - function: main
+    vars:
+      - {name: arr, type: "int[4]", ref: A}
+  - function: mostrar
+    vars:
+      - {name: ptr, type: "int *", ref: A}
+objects:
+  - {id: A, type: "int[4]", address: "0x7FFEE100", elements: [10, 20, 30, 40]}
 :::
-<!-- {figure} 3/degradacion_puntero.svg -->
+<!-- {dibu} fig-degradacion-puntero -->
 
 (funciones-puras-y-con-efectos-secundarios)=
 #### Funciones Puras y con Efectos Secundarios

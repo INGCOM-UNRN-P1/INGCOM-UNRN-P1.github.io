@@ -896,16 +896,20 @@ razonamiento sobre el código.
 Un **deque** (pronunciado "deck") es una generalización que permite insertar y
 extraer elementos en ambos extremos.
 
-:::{figure} 3/deque.svg
+:::{dibu}
 :label: fig-deque
+:caption: Representación de una Cola de Doble Extremo (Deque) con su descriptor `deque_t`, permitiendo inserciones y eliminaciones por ambos extremos.
 :align: center
 
-Representación de una Cola de Doble Extremo (Deque), permitiendo inserciones y
-eliminaciones por ambos extremos.
-
+type: linked_list
+title: "Cola de doble extremo (Deque)"
+doubly: true
+values: [10, 20, 30]
+header:
+  name: "deque_t"
+  fields: ["frente -> 0", "fin -> 2", "largo = 3"]
 :::
-<!-- {figure} 3/deque.svg -->
-<!-- {figure} 4/deque.svg -->
+<!-- {dibu} fig-deque -->
 
 (operaciones)=
 #### Operaciones
