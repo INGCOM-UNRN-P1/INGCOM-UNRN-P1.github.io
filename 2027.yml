@@ -1,0 +1,74 @@
+#    - title: "Apunte 2027"
+#      children:
+#        - file: apunte/indice.md
+#        - title: "Parte 1"
+#          children:
+#            - title: "Unidad 1"
+#              children:
+#                - file: apunte/bloque_1_fundamentos/1_base.md
+#                - file: apunte/bloque_1_fundamentos/2_gradual.md
+#                - file: apunte/bloque_1_fundamentos/5_compilacion.md
+#                - file: apunte/bloque_2_memoria/8_numeros.md
+#                - file: apunte/bloque_1_fundamentos/3A_estructuras_discretas.md
+#                - file: apunte/bloque_4_avanzados/5_binarios_bitwise.md
+#                - file: apunte/bloque_1_fundamentos/3_control_flujo.md
+#            - title: "Unidad 2"
+#              children:
+#                - file: apunte/bloque_1_fundamentos/4_funciones.md
+#                - file: apunte/bloque_1_fundamentos/7_contratos_intro.md
+#                - file: apunte/bloque_2_memoria/1_modelo_memoria.md
+#                - file: apunte/bloque_1_fundamentos/9_depuracion.md
+#            - title: "Unidad 3"
+#              children:
+#                - file: apunte/bloque_2_memoria/2_punteros.md
+#                - file: apunte/bloque_2_memoria/3_secuencias.md
+#                - file: apunte/bloque_2_memoria/6_aritmetica.md
+#                - file: apunte/bloque_3_algoritmos_estructuras/1_matrices.md
+#            - title: "Unidad 4"
+#              children:
+#                - file: apunte/bloque_1_fundamentos/6_testing_basico.md
+#                - file: apunte/bloque_3_algoritmos_estructuras/5_contratos_formales.md
+#                - file: apunte/bloque_3_algoritmos_estructuras/5B_analisis_estatico.md
+#        - title: "Parte 2"
+#          children:
+#            - title: "Unidad 5"
+#              children:
+#                - file: apunte/bloque_2_memoria/7_estructuras.md
+#                - file: apunte/bloque_4_avanzados/13E_padding_abi.md
+#                - file: apunte/bloque_2_memoria/10_alias_tipos.md
+#                - file: apunte/bloque_2_memoria/11_enums.md
+#            - title: "Unidad 6"
+#              children:
+#                - file: apunte/bloque_2_memoria/5_memoria_dinamica.md
+#            - title: "Unidad 7"
+#              children:
+#                - file: apunte/bloque_2_memoria/4_archivos_texto.md
+#                - file: apunte/bloque_4_avanzados/4_binarios_archivos.md
+#        - title: "Parte 3"
+#          children:
+#            - title: "Unidad 9: Modularización avanzada"
+#              children:
+#                - file: apunte/bloque_1_fundamentos/8_makefiles.md
+#                - file: apunte/bloque_1_fundamentos/8A_compilacion_separada.md
+#                - file: apunte/bloque_3_algoritmos_estructuras/2_tad.md
+#                - file: apunte/bloque_4_avanzados/3_opacos.md
+#            - title: "Unidad 10: Recursividad"
+#              children:
+#                - file: apunte/bloque_3_algoritmos_estructuras/7_recursividad_intro.md
+#                - file: apunte/bloque_4_avanzados/7_recursividad_avanzada.md
+#            - title: "Unidad 11: Nociones de análisis de algoritmos"
+#              children:
+#                - file: apunte/bloque_3_algoritmos_estructuras/6_complejidad.md
+#                - file: apunte/bloque_3_algoritmos_estructuras/6B_busqueda_ordenamiento.md
+#        - title: "Extras"
+#          children:
+#            - file: apunte/bloque_2_memoria/9_casts.md
+#            - file: apunte/bloque_3_algoritmos_estructuras/3_tad_pilas_colas.md
+#            - file: apunte/bloque_3_algoritmos_estructuras/4_testing_avanzado.md
+#            - file: apunte/bloque_4_avanzados/2_punteros_funciones.md
+#            - file: apunte/bloque_4_avanzados/8_idiomatico.md
+#            - file: apunte/bloque_4_avanzados/9_api_diseno.md
+#            - file: apunte/bloque_4_avanzados/10_api_ingenieria.md
+#            - file: apunte/bloque_4_avanzados/6_bitmaps.md
+#            - file: apunte/bloque_4_avanzados/11_hilos.md
+#            - file: apunte/bloque_4_avanzados/12_sockets.md
