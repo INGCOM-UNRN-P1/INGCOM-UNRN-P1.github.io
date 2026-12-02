@@ -55,327 +55,276 @@ project:
     - title: Apunte
       children:
         - file: apunte/indice.md
-        - title: "Bloque 1: Primer parcial (Unidades 1 a 5)"
+        - title: "Bloque 1: Fundamentos"
           children:
-            - title: "Unidad 1: Puesta en marcha, entorno y fundamentos del lenguaje C"
-              children:
-                - file: apunte/bloque_1_fundamentos/1_base.md
-                - file: apunte/bloque_1_fundamentos/2_gradual.md
-                - file: apunte/bloque_1_fundamentos/5_compilacion.md
-                - file: apunte/bloque_2_memoria/8_numeros.md
-                - file: apunte/bloque_1_fundamentos/3A_estructuras_discretas.md
-                - file: apunte/bloque_4_avanzados/5_binarios_bitwise.md
-                - file: apunte/bloque_1_fundamentos/3_control_flujo.md
-            - title: "Unidad 2: Modularidad procedimental, funciones y marco de pila"
-              children:
-                - file: apunte/bloque_1_fundamentos/4_funciones.md
-                - file: apunte/bloque_1_fundamentos/7_contratos_intro.md
-                - file: apunte/bloque_2_memoria/1_modelo_memoria.md
-                - file: apunte/bloque_1_fundamentos/9_depuracion.md
-            - title: "Unidad 3: Punteros, direccionamiento e indirección"
-              children:
-                - file: apunte/bloque_2_memoria/2_punteros.md
-            - title: "Unidad 4: Contigüidad espacial, decaimiento de arreglos y cadenas"
-              children:
-                - file: apunte/bloque_2_memoria/3_secuencias.md
-                - file: apunte/bloque_2_memoria/6_aritmetica.md
-            - title: "Unidad 5: Arreglos multidimensionales y calidad de software"
-              children:
-                - file: apunte/bloque_3_algoritmos_estructuras/1_matrices.md
-                - file: apunte/bloque_1_fundamentos/6_testing_basico.md
-                - file: apunte/bloque_3_algoritmos_estructuras/5_contratos_formales.md
-                - file: apunte/bloque_3_algoritmos_estructuras/5B_analisis_estatico.md
-        - title: "Bloque 2: Segundo parcial (Unidades 6 a 8)"
+            - file: apunte/bloque_1_fundamentos/1_base.md
+            - file: apunte/bloque_1_fundamentos/2_gradual.md
+            - file: apunte/bloque_1_fundamentos/3_control_flujo.md
+            - file: apunte/bloque_1_fundamentos/4_funciones.md
+            - file: apunte/bloque_1_fundamentos/5_compilacion.md
+            - file: apunte/bloque_1_fundamentos/6_testing_basico.md
+            - file: apunte/bloque_1_fundamentos/7_contratos_intro.md
+            - file: apunte/bloque_1_fundamentos/8_makefiles.md
+            - file: apunte/bloque_1_fundamentos/8A_compilacion_separada.md
+            - file: apunte/bloque_1_fundamentos/9_depuracion.md
+        - title: "Bloque 2: Memoria"
           children:
-            - title: "Unidad 6: Tipos de datos definidos por el usuario"
-              children:
-                - file: apunte/bloque_2_memoria/7_estructuras.md
-                - file: apunte/bloque_4_avanzados/13E_padding_abi.md
-                - file: apunte/bloque_2_memoria/10_alias_tipos.md
-                - file: apunte/bloque_2_memoria/11_enums.md
-            - title: "Unidad 7: Memoria dinámica"
-              children:
-                - file: apunte/bloque_2_memoria/5_memoria_dinamica.md
-            - title: "Unidad 8: Persistencia (archivos de texto y binarios)"
-              children:
-                - file: apunte/bloque_2_memoria/4_archivos_texto.md
-                - file: apunte/bloque_4_avanzados/4_binarios_archivos.md
-        - title: "Bloque 3: Trabajo Práctico Integrador (Unidades 9 a 11)"
-          children:
-            - title: "Unidad 9: Modularización avanzada"
-              children:
-                - file: apunte/bloque_1_fundamentos/8_makefiles.md
-                - file: apunte/bloque_1_fundamentos/8A_compilacion_separada.md
-                - file: apunte/bloque_3_algoritmos_estructuras/2_tad.md
-                - file: apunte/bloque_4_avanzados/3_opacos.md
-            - title: "Unidad 10: Recursividad"
-              children:
-                - file: apunte/bloque_3_algoritmos_estructuras/7_recursividad_intro.md
-                - file: apunte/bloque_4_avanzados/7_recursividad_avanzada.md
-            - title: "Unidad 11: Nociones de análisis de algoritmos"
-              children:
-                - file: apunte/bloque_3_algoritmos_estructuras/6_complejidad.md
-                - file: apunte/bloque_3_algoritmos_estructuras/6B_busqueda_ordenamiento.md
-        - title: "Bloque A: Tipos y representación"
-          children:
+            - file: apunte/bloque_2_memoria/1_modelo_memoria.md
+            - file: apunte/bloque_2_memoria/2_punteros.md
+            - file: apunte/bloque_2_memoria/3_secuencias.md
+            - file: apunte/bloque_2_memoria/4_archivos_texto.md
+            - file: apunte/bloque_2_memoria/5_memoria_dinamica.md
+            - file: apunte/bloque_2_memoria/6_aritmetica.md
+            - file: apunte/bloque_2_memoria/7_estructuras.md
+            - file: apunte/bloque_2_memoria/8_numeros.md
             - file: apunte/bloque_2_memoria/9_casts.md
-        - title: "Bloque B: Estructuras de datos lineales y pruebas"
+            - file: apunte/bloque_2_memoria/10_alias_tipos.md
+            - file: apunte/bloque_2_memoria/11_enums.md
+        - title: "Bloque 3: Algoritmos y Estructuras de Datos"
           children:
+            - file: apunte/bloque_3_algoritmos_estructuras/1_matrices.md
+            - file: apunte/bloque_3_algoritmos_estructuras/2_tad.md
             - file: apunte/bloque_3_algoritmos_estructuras/3_tad_pilas_colas.md
             - file: apunte/bloque_3_algoritmos_estructuras/4_testing_avanzado.md
-        - title: "Bloque C: Diseño de interfaces y C idiomático"
+            - file: apunte/bloque_3_algoritmos_estructuras/5_contratos_formales.md
+            - file: apunte/bloque_3_algoritmos_estructuras/5B_analisis_estatico.md
+            - file: apunte/bloque_3_algoritmos_estructuras/6_complejidad.md
+            - file: apunte/bloque_3_algoritmos_estructuras/6B_busqueda_ordenamiento.md
+            - file: apunte/bloque_3_algoritmos_estructuras/7_recursividad_intro.md
+        - title: "Bloque 4: Extras"
           children:
+            - file: apunte/bloque_1_fundamentos/3A_estructuras_discretas.md
             - file: apunte/bloque_4_avanzados/2_punteros_funciones.md
+            - file: apunte/bloque_4_avanzados/3_opacos.md
+            - file: apunte/bloque_4_avanzados/4_binarios_archivos.md
+            - file: apunte/bloque_4_avanzados/5_binarios_bitwise.md
+            - file: apunte/bloque_4_avanzados/6_bitmaps.md
+            - file: apunte/bloque_4_avanzados/7_recursividad_avanzada.md
             - file: apunte/bloque_4_avanzados/8_idiomatico.md
             - file: apunte/bloque_4_avanzados/9_api_diseno.md
             - file: apunte/bloque_4_avanzados/10_api_ingenieria.md
-        - title: "Bloque D: Aplicación integradora"
-          children:
-            - file: apunte/bloque_4_avanzados/6_bitmaps.md
-        - title: "Bloque E: Programación de sistemas"
-          children:
             - file: apunte/bloque_4_avanzados/11_hilos.md
             - file: apunte/bloque_4_avanzados/12_sockets.md
+            - file: apunte/bloque_4_avanzados/13E_padding_abi.md
     - title: Reglas de Estilo y Antipatrones
       children:
         - file: reglas/indice.md
-        - title: "Sintaxis y formato visual (0x00XX)"
+        - title: "Sintaxis y formato (0x00XX)"
           children:
             - file: reglas/00_formato/index.md
-            - title: "Reglas (0x00XX)"
-              children:
-                - file: reglas/00_formato/0x0001h.md
-                - file: reglas/00_formato/0x0002h.md
-                - file: reglas/00_formato/0x0003h.md
-                - file: reglas/00_formato/0x0004h.md
-                - file: reglas/00_formato/0x0005h.md
-                - file: reglas/00_formato/0x0006h.md
-                - file: reglas/00_formato/0x0007h.md
-                - file: reglas/00_formato/0x0008h.md
-                - file: reglas/00_formato/0x0009h.md
-                - file: reglas/00_formato/0x000Ah.md
-                - file: reglas/00_formato/0x000Bh.md
-                - file: reglas/00_formato/0x000Ch.md
-                - file: reglas/00_formato/0x000Dh.md
-                - file: reglas/00_formato/0x000Eh.md
-                - file: reglas/00_formato/0x000Fh.md
-                - file: reglas/00_formato/0x0010h.md
-                - file: reglas/00_formato/0x0011h.md
-                - file: reglas/00_formato/0x0012h.md
-                - file: reglas/00_formato/0x0013h.md
-                - file: reglas/00_formato/0x0014h.md
-                - file: reglas/00_formato/0x0015h.md
-                - file: reglas/00_formato/0x0016h.md
-                - file: reglas/00_formato/0x0017h.md
+            - file: reglas/00_formato/0x0001h.md
+            - file: reglas/00_formato/0x0002h.md
+            - file: reglas/00_formato/0x0003h.md
+            - file: reglas/00_formato/0x0004h.md
+            - file: reglas/00_formato/0x0005h.md
+            - file: reglas/00_formato/0x0006h.md
+            - file: reglas/00_formato/0x0007h.md
+            - file: reglas/00_formato/0x0008h.md
+            - file: reglas/00_formato/0x0009h.md
+            - file: reglas/00_formato/0x000Ah.md
+            - file: reglas/00_formato/0x000Bh.md
+            - file: reglas/00_formato/0x000Ch.md
+            - file: reglas/00_formato/0x000Dh.md
+            - file: reglas/00_formato/0x000Eh.md
+            - file: reglas/00_formato/0x000Fh.md
+            - file: reglas/00_formato/0x0010h.md
+            - file: reglas/00_formato/0x0011h.md
+            - file: reglas/00_formato/0x0012h.md
+            - file: reglas/00_formato/0x0013h.md
+            - file: reglas/00_formato/0x0014h.md
+            - file: reglas/00_formato/0x0015h.md
+            - file: reglas/00_formato/0x0016h.md
+            - file: reglas/00_formato/0x0017h.md
         - title: "Nomenclatura e identificadores (0x01XX)"
           children:
             - file: reglas/01_nomenclatura/index.md
-            - title: "Reglas (0x01XX)"
-              children:
-                - file: reglas/01_nomenclatura/0x0101h.md
-                - file: reglas/01_nomenclatura/0x0102h.md
-                - file: reglas/01_nomenclatura/0x0103h.md
-                - file: reglas/01_nomenclatura/0x0104h.md
-                - file: reglas/01_nomenclatura/0x0105h.md
-                - file: reglas/01_nomenclatura/0x0106h.md
-                - file: reglas/01_nomenclatura/0x0107h.md
-                - file: reglas/01_nomenclatura/0x0108h.md
-                - file: reglas/01_nomenclatura/0x0109h.md
-                - file: reglas/01_nomenclatura/0x010Ah.md
-                - file: reglas/01_nomenclatura/0x010Bh.md
-                - file: reglas/01_nomenclatura/0x010Ch.md
-                - file: reglas/01_nomenclatura/0x010Dh.md
-                - file: reglas/01_nomenclatura/0x010Eh.md
-                - file: reglas/01_nomenclatura/0x010Fh.md
-                - file: reglas/01_nomenclatura/0x0110h.md
-                - file: reglas/01_nomenclatura/0x0111h.md
-                - file: reglas/01_nomenclatura/0x0112h.md
+            - file: reglas/01_nomenclatura/0x0101h.md
+            - file: reglas/01_nomenclatura/0x0102h.md
+            - file: reglas/01_nomenclatura/0x0103h.md
+            - file: reglas/01_nomenclatura/0x0104h.md
+            - file: reglas/01_nomenclatura/0x0105h.md
+            - file: reglas/01_nomenclatura/0x0106h.md
+            - file: reglas/01_nomenclatura/0x0107h.md
+            - file: reglas/01_nomenclatura/0x0108h.md
+            - file: reglas/01_nomenclatura/0x0109h.md
+            - file: reglas/01_nomenclatura/0x010Ah.md
+            - file: reglas/01_nomenclatura/0x010Bh.md
+            - file: reglas/01_nomenclatura/0x010Ch.md
+            - file: reglas/01_nomenclatura/0x010Dh.md
+            - file: reglas/01_nomenclatura/0x010Eh.md
+            - file: reglas/01_nomenclatura/0x010Fh.md
+            - file: reglas/01_nomenclatura/0x0110h.md
+            - file: reglas/01_nomenclatura/0x0111h.md
+            - file: reglas/01_nomenclatura/0x0112h.md
         - title: "Comentarios, documentacion y organizacion de archivos (0x02XX)"
           children:
             - file: reglas/02_documentacion/index.md
-            - title: "Reglas (0x02XX)"
-              children:
-                - file: reglas/02_documentacion/0x0201h.md
-                - file: reglas/02_documentacion/0x0202h.md
-                - file: reglas/02_documentacion/0x0203h.md
-                - file: reglas/02_documentacion/0x0204h.md
-                - file: reglas/02_documentacion/0x0205h.md
-                - file: reglas/02_documentacion/0x0206h.md
+            - file: reglas/02_documentacion/0x0201h.md
+            - file: reglas/02_documentacion/0x0202h.md
+            - file: reglas/02_documentacion/0x0203h.md
+            - file: reglas/02_documentacion/0x0204h.md
+            - file: reglas/02_documentacion/0x0205h.md
+            - file: reglas/02_documentacion/0x0206h.md
         - title: "Estructuras de control y flujo (0x10XX)"
           children:
             - file: reglas/10_control/index.md
-            - title: "Reglas (0x10XX)"
-              children:
-                - file: reglas/10_control/0x1001h.md
-                - file: reglas/10_control/0x1002h.md
-                - file: reglas/10_control/0x1003h.md
-                - file: reglas/10_control/0x1004h.md
-                - file: reglas/10_control/0x1005h.md
-                - file: reglas/10_control/0x1006h.md
-                - file: reglas/10_control/0x1007h.md
-                - file: reglas/10_control/0x1008h.md
-                - file: reglas/10_control/0x1009h.md
-                - file: reglas/10_control/0x100Ah.md
-                - file: reglas/10_control/0x100Bh.md
-                - file: reglas/10_control/0x100Ch.md
-                - file: reglas/10_control/0x100Dh.md
-                - file: reglas/10_control/0x100Eh.md
-                - file: reglas/10_control/0x100Fh.md
-                - file: reglas/10_control/0x1010h.md
-                - file: reglas/10_control/0x1011h.md
-                - file: reglas/10_control/0x1012h.md
-                - file: reglas/10_control/0x1013h.md
-                - file: reglas/10_control/0x1014h.md
-                - file: reglas/10_control/0x1015h.md
-                - file: reglas/10_control/0x1016h.md
-                - file: reglas/10_control/0x1017h.md
-                - file: reglas/10_control/0x1018h.md
+            - file: reglas/10_control/0x1001h.md
+            - file: reglas/10_control/0x1002h.md
+            - file: reglas/10_control/0x1003h.md
+            - file: reglas/10_control/0x1004h.md
+            - file: reglas/10_control/0x1005h.md
+            - file: reglas/10_control/0x1006h.md
+            - file: reglas/10_control/0x1007h.md
+            - file: reglas/10_control/0x1008h.md
+            - file: reglas/10_control/0x1009h.md
+            - file: reglas/10_control/0x100Ah.md
+            - file: reglas/10_control/0x100Bh.md
+            - file: reglas/10_control/0x100Ch.md
+            - file: reglas/10_control/0x100Dh.md
+            - file: reglas/10_control/0x100Eh.md
+            - file: reglas/10_control/0x100Fh.md
+            - file: reglas/10_control/0x1010h.md
+            - file: reglas/10_control/0x1011h.md
+            - file: reglas/10_control/0x1012h.md
+            - file: reglas/10_control/0x1013h.md
+            - file: reglas/10_control/0x1014h.md
+            - file: reglas/10_control/0x1015h.md
+            - file: reglas/10_control/0x1016h.md
+            - file: reglas/10_control/0x1017h.md
+            - file: reglas/10_control/0x1018h.md
         - title: "Funciones, contratos y modularizacion (0x20XX)"
           children:
             - file: reglas/20_funciones/index.md
-            - title: "Reglas (0x20XX)"
-              children:
-                - file: reglas/20_funciones/0x2001h.md
-                - file: reglas/20_funciones/0x2002h.md
-                - file: reglas/20_funciones/0x2003h.md
-                - file: reglas/20_funciones/0x2004h.md
-                - file: reglas/20_funciones/0x2005h.md
-                - file: reglas/20_funciones/0x2006h.md
-                - file: reglas/20_funciones/0x2007h.md
-                - file: reglas/20_funciones/0x2008h.md
-                - file: reglas/20_funciones/0x2009h.md
-                - file: reglas/20_funciones/0x200Ah.md
-                - file: reglas/20_funciones/0x200Bh.md
-                - file: reglas/20_funciones/0x200Ch.md
-                - file: reglas/20_funciones/0x200Dh.md
-                - file: reglas/20_funciones/0x200Eh.md
-                - file: reglas/20_funciones/0x200Fh.md
-                - file: reglas/20_funciones/0x2010h.md
-                - file: reglas/20_funciones/0x2011h.md
-                - file: reglas/20_funciones/0x2012h.md
-                - file: reglas/20_funciones/0x2013h.md
-                - file: reglas/20_funciones/0x2014h.md
-                - file: reglas/20_funciones/0x2015h.md
-                - file: reglas/20_funciones/0x2016h.md
-                - file: reglas/20_funciones/0x2017h.md
-                - file: reglas/20_funciones/0x2018h.md
+            - file: reglas/20_funciones/0x2001h.md
+            - file: reglas/20_funciones/0x2002h.md
+            - file: reglas/20_funciones/0x2003h.md
+            - file: reglas/20_funciones/0x2004h.md
+            - file: reglas/20_funciones/0x2005h.md
+            - file: reglas/20_funciones/0x2006h.md
+            - file: reglas/20_funciones/0x2007h.md
+            - file: reglas/20_funciones/0x2008h.md
+            - file: reglas/20_funciones/0x2009h.md
+            - file: reglas/20_funciones/0x200Ah.md
+            - file: reglas/20_funciones/0x200Bh.md
+            - file: reglas/20_funciones/0x200Ch.md
+            - file: reglas/20_funciones/0x200Dh.md
+            - file: reglas/20_funciones/0x200Eh.md
+            - file: reglas/20_funciones/0x200Fh.md
+            - file: reglas/20_funciones/0x2010h.md
+            - file: reglas/20_funciones/0x2011h.md
+            - file: reglas/20_funciones/0x2012h.md
+            - file: reglas/20_funciones/0x2013h.md
+            - file: reglas/20_funciones/0x2014h.md
+            - file: reglas/20_funciones/0x2015h.md
+            - file: reglas/20_funciones/0x2016h.md
+            - file: reglas/20_funciones/0x2017h.md
+            - file: reglas/20_funciones/0x2018h.md
         - title: "Memoria, punteros y tipos (0x30XX)"
           children:
             - file: reglas/30_memoria/index.md
-            - title: "Reglas (0x30XX)"
-              children:
-                - file: reglas/30_memoria/0x3001h.md
-                - file: reglas/30_memoria/0x3002h.md
-                - file: reglas/30_memoria/0x3003h.md
-                - file: reglas/30_memoria/0x3004h.md
-                - file: reglas/30_memoria/0x3005h.md
-                - file: reglas/30_memoria/0x3006h.md
-                - file: reglas/30_memoria/0x3007h.md
-                - file: reglas/30_memoria/0x3008h.md
-                - file: reglas/30_memoria/0x3009h.md
-                - file: reglas/30_memoria/0x300Ah.md
-                - file: reglas/30_memoria/0x300Bh.md
-                - file: reglas/30_memoria/0x300Ch.md
-                - file: reglas/30_memoria/0x300Dh.md
-                - file: reglas/30_memoria/0x300Eh.md
-                - file: reglas/30_memoria/0x300Fh.md
-                - file: reglas/30_memoria/0x3010h.md
-                - file: reglas/30_memoria/0x3011h.md
-                - file: reglas/30_memoria/0x3012h.md
-                - file: reglas/30_memoria/0x3013h.md
-                - file: reglas/30_memoria/0x3014h.md
-                - file: reglas/30_memoria/0x3015h.md
-                - file: reglas/30_memoria/0x3016h.md
-                - file: reglas/30_memoria/0x3017h.md
-                - file: reglas/30_memoria/0x3018h.md
-                - file: reglas/30_memoria/0x3019h.md
-                - file: reglas/30_memoria/0x301Ah.md
-                - file: reglas/30_memoria/0x301Bh.md
-                - file: reglas/30_memoria/0x301Ch.md
-                - file: reglas/30_memoria/0x301Dh.md
-                - file: reglas/30_memoria/0x301Eh.md
-                - file: reglas/30_memoria/0x301Fh.md
-                - file: reglas/30_memoria/0x3020h.md
+            - file: reglas/30_memoria/0x3001h.md
+            - file: reglas/30_memoria/0x3002h.md
+            - file: reglas/30_memoria/0x3003h.md
+            - file: reglas/30_memoria/0x3004h.md
+            - file: reglas/30_memoria/0x3005h.md
+            - file: reglas/30_memoria/0x3006h.md
+            - file: reglas/30_memoria/0x3007h.md
+            - file: reglas/30_memoria/0x3008h.md
+            - file: reglas/30_memoria/0x3009h.md
+            - file: reglas/30_memoria/0x300Ah.md
+            - file: reglas/30_memoria/0x300Bh.md
+            - file: reglas/30_memoria/0x300Ch.md
+            - file: reglas/30_memoria/0x300Dh.md
+            - file: reglas/30_memoria/0x300Eh.md
+            - file: reglas/30_memoria/0x300Fh.md
+            - file: reglas/30_memoria/0x3010h.md
+            - file: reglas/30_memoria/0x3011h.md
+            - file: reglas/30_memoria/0x3012h.md
+            - file: reglas/30_memoria/0x3013h.md
+            - file: reglas/30_memoria/0x3014h.md
+            - file: reglas/30_memoria/0x3015h.md
+            - file: reglas/30_memoria/0x3016h.md
+            - file: reglas/30_memoria/0x3017h.md
+            - file: reglas/30_memoria/0x3018h.md
+            - file: reglas/30_memoria/0x3019h.md
+            - file: reglas/30_memoria/0x301Ah.md
+            - file: reglas/30_memoria/0x301Bh.md
+            - file: reglas/30_memoria/0x301Ch.md
+            - file: reglas/30_memoria/0x301Dh.md
+            - file: reglas/30_memoria/0x301Eh.md
+            - file: reglas/30_memoria/0x301Fh.md
+            - file: reglas/30_memoria/0x3020h.md
         - title: "Archivos y E/S (0x40XX)"
           children:
             - file: reglas/40_archivos/index.md
-            - title: "Reglas (0x40XX)"
-              children:
-                - file: reglas/40_archivos/0x4001h.md
-                - file: reglas/40_archivos/0x4002h.md
-                - file: reglas/40_archivos/0x4003h.md
-                - file: reglas/40_archivos/0x4004h.md
-                - file: reglas/40_archivos/0x4005h.md
-                - file: reglas/40_archivos/0x4006h.md
-                - file: reglas/40_archivos/0x4007h.md
-                - file: reglas/40_archivos/0x4008h.md
-                - file: reglas/40_archivos/0x4009h.md
-                - file: reglas/40_archivos/0x400Ah.md
-                - file: reglas/40_archivos/0x400Bh.md
-                - file: reglas/40_archivos/0x400Ch.md
+            - file: reglas/40_archivos/0x4001h.md
+            - file: reglas/40_archivos/0x4002h.md
+            - file: reglas/40_archivos/0x4003h.md
+            - file: reglas/40_archivos/0x4004h.md
+            - file: reglas/40_archivos/0x4005h.md
+            - file: reglas/40_archivos/0x4006h.md
+            - file: reglas/40_archivos/0x4007h.md
+            - file: reglas/40_archivos/0x4008h.md
+            - file: reglas/40_archivos/0x4009h.md
+            - file: reglas/40_archivos/0x400Ah.md
+            - file: reglas/40_archivos/0x400Bh.md
+            - file: reglas/40_archivos/0x400Ch.md
         - title: "Compilacion, preprocesador y seguridad (0x50XX)"
           children:
             - file: reglas/50_seguridad/index.md
-            - title: "Reglas (0x50XX)"
-              children:
-                - file: reglas/50_seguridad/0x5001h.md
-                - file: reglas/50_seguridad/0x5002h.md
-                - file: reglas/50_seguridad/0x5003h.md
-                - file: reglas/50_seguridad/0x5004h.md
-                - file: reglas/50_seguridad/0x5005h.md
-                - file: reglas/50_seguridad/0x5006h.md
-                - file: reglas/50_seguridad/0x5007h.md
-                - file: reglas/50_seguridad/0x5008h.md
-                - file: reglas/50_seguridad/0x5009h.md
-                - file: reglas/50_seguridad/0x500Ah.md
-                - file: reglas/50_seguridad/0x500Bh.md
-                - file: reglas/50_seguridad/0x500Ch.md
-                - file: reglas/50_seguridad/0x500Dh.md
-                - file: reglas/50_seguridad/0x500Eh.md
-                - file: reglas/50_seguridad/0x500Fh.md
-                - file: reglas/50_seguridad/0x5010h.md
-                - file: reglas/50_seguridad/0x5011h.md
-                - file: reglas/50_seguridad/0x5012h.md
-                - file: reglas/50_seguridad/0x5013h.md
-                - file: reglas/50_seguridad/0x5014h.md
-                - file: reglas/50_seguridad/0x5015h.md
+            - file: reglas/50_seguridad/0x5001h.md
+            - file: reglas/50_seguridad/0x5002h.md
+            - file: reglas/50_seguridad/0x5003h.md
+            - file: reglas/50_seguridad/0x5004h.md
+            - file: reglas/50_seguridad/0x5005h.md
+            - file: reglas/50_seguridad/0x5006h.md
+            - file: reglas/50_seguridad/0x5007h.md
+            - file: reglas/50_seguridad/0x5008h.md
+            - file: reglas/50_seguridad/0x5009h.md
+            - file: reglas/50_seguridad/0x500Ah.md
+            - file: reglas/50_seguridad/0x500Bh.md
+            - file: reglas/50_seguridad/0x500Ch.md
+            - file: reglas/50_seguridad/0x500Dh.md
+            - file: reglas/50_seguridad/0x500Eh.md
+            - file: reglas/50_seguridad/0x500Fh.md
+            - file: reglas/50_seguridad/0x5010h.md
+            - file: reglas/50_seguridad/0x5011h.md
+            - file: reglas/50_seguridad/0x5012h.md
+            - file: reglas/50_seguridad/0x5013h.md
+            - file: reglas/50_seguridad/0x5014h.md
+            - file: reglas/50_seguridad/0x5015h.md
         - title: "Proceso, diseno y construccion sistematica (0x60XX)"
           children:
             - file: reglas/60_proceso/index.md
-            - title: "Reglas (0x60XX)"
-              children:
-                - file: reglas/60_proceso/0x6001h.md
-                - file: reglas/60_proceso/0x6002h.md
-                - file: reglas/60_proceso/0x6003h.md
-                - file: reglas/60_proceso/0x6004h.md
-                - file: reglas/60_proceso/0x6005h.md
+            - file: reglas/60_proceso/0x6001h.md
+            - file: reglas/60_proceso/0x6002h.md
+            - file: reglas/60_proceso/0x6003h.md
+            - file: reglas/60_proceso/0x6004h.md
+            - file: reglas/60_proceso/0x6005h.md
         - title: "Robustez y manejo de errores (0x70XX)"
           children:
             - file: reglas/70_robustez/index.md
-            - title: "Reglas (0x70XX)"
-              children:
-                - file: reglas/70_robustez/0x7001h.md
-                - file: reglas/70_robustez/0x7002h.md
-                - file: reglas/70_robustez/0x7003h.md
-                - file: reglas/70_robustez/0x7004h.md
-                - file: reglas/70_robustez/0x7005h.md
-                - file: reglas/70_robustez/0x7006h.md
-                - file: reglas/70_robustez/0x7007h.md
+            - file: reglas/70_robustez/0x7001h.md
+            - file: reglas/70_robustez/0x7002h.md
+            - file: reglas/70_robustez/0x7003h.md
+            - file: reglas/70_robustez/0x7004h.md
+            - file: reglas/70_robustez/0x7005h.md
+            - file: reglas/70_robustez/0x7006h.md
+            - file: reglas/70_robustez/0x7007h.md
         - title: "Verificacion, testing y depuracion (0x80XX)"
           children:
             - file: reglas/80_verificacion/index.md
-            - title: "Reglas (0x80XX)"
-              children:
-                - file: reglas/80_verificacion/0x8001h.md
-                - file: reglas/80_verificacion/0x8002h.md
-                - file: reglas/80_verificacion/0x8003h.md
-                - file: reglas/80_verificacion/0x8004h.md
+            - file: reglas/80_verificacion/0x8001h.md
+            - file: reglas/80_verificacion/0x8002h.md
+            - file: reglas/80_verificacion/0x8003h.md
+            - file: reglas/80_verificacion/0x8004h.md
 
     - title: Herramientas del Estudiante
       children:
         - file: manual/index.md
-        - title: "1. Desarrollo y Verificación"
+        - title: "Desarrollo y Verificación"
           children:
+            - file: manual/2_desarrollo/entorno.md
             - file: manual/2_desarrollo/index.md
             - file: manual/2_desarrollo/daedalus.md
             - file: manual/2_desarrollo/gaff.md
@@ -384,9 +333,8 @@ project:
             - file: manual/2_desarrollo/kaneda.md
             - file: manual/2_desarrollo/nostromo.md
             - file: manual/2_desarrollo/ripley.md
-            - file: manual/2_desarrollo/entorno.md
             - file: manual/2_desarrollo/librerias_c.md
-        - title: "2. Diagnóstico y Depuración"
+        - title: "Diagnóstico y Depuración"
           children:
             - file: manual/3_diagnostico/index.md
             - file: manual/3_diagnostico/hal.md
@@ -409,23 +357,7 @@ project:
             - file: referencia/refactorizaciones/ref-variables.md
             - file: referencia/refactorizaciones/ref-naming.md
             - file: referencia/refactorizaciones/ref-dry.md
-    - title: Guías
-      children:
-        - file: guias/indice.md
-        - file: guias/bash.md
-        - file: guias/git.md
-        - file: guias/git_avanzado.md
-        - file: guias/github.md
-        - file: guias/entorno.md
-        - file: guias/doxygen.md
-        - file: guias/markdown.md
-        - file: guias/vscode.md
-        - file: guias/herramientas.md
-        - file: guias/gcc.md
-        #        - file: guias/compilador.md # superado por la guia del entorno
-        #        - file: guias/clang.md
-        - file: guias/proposicional.md
-        - file: guias/ia_aprendizaje.md
+
     - title: Bibliografia
       children:
         - file: bibliografia/suplementaria.md
