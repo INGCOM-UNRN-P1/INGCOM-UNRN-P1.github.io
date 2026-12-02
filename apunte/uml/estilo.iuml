@@ -22,4 +22,8 @@ skinparam SequenceLifeLineBorderColor #7A8FB0
 skinparam SequenceParticipantBackgroundColor #F4F7FB
 skinparam SequenceParticipantBorderColor #3B5B8C
 skinparam SequenceGroupBackgroundColor #EEF2F8
-skinparam ParticipantPadding 12
+<style>
+participant {
+  Padding 12
+}
+</style>
