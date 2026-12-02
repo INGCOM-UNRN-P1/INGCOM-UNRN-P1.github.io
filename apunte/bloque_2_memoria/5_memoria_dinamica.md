@@ -114,6 +114,7 @@ La {ref}`0x3003h` indica que no debés mezclar operaciones de asignación y
 comparación en una sola línea.
 
 :::{code-block}c
+:class: dropdown
 :linenos:
 #include <stdio.h>
 #include <stdlib.h>
