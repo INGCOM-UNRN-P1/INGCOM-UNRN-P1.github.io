@@ -4,7 +4,7 @@ short_title: 'Búsqueda y ordenamiento'
 subtitle: 'Algoritmos canónicos, contadores de operaciones y benchmarking frente a la cota asintótica'
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: [complejidad algorítmica](6_complejidad.md), arreglos y [memoria dinámica](../bloque_2_memoria/5_memoria_dinamica.md).
 >

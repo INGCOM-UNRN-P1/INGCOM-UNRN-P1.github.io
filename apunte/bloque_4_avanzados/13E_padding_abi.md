@@ -4,7 +4,7 @@ short_title: 'Padding y empaquetado'
 subtitle: 'Layout de un struct, alineamiento, empaquetado (packing) y dependencia del ABI'
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: [estructuras y tipos compuestos](../bloque_2_memoria/7_estructuras.md) y macro `offsetof`.
 >

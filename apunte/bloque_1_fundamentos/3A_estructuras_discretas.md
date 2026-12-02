@@ -4,7 +4,7 @@ short_title: 'Estructuras discretas'
 subtitle: 'Álgebra de Boole, operadores lógicos y de bits, y conjuntos representados con bits'
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: tipos enteros, operadores aritméticos de C y [lógica proposicional](../../guias/proposicional.md).
 >

@@ -5,7 +5,7 @@ subtitle: 'Promoción, coerción implícita y conversión explícita de tipos de
 ---
 
 (capitulo-conversiones-casts)=
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: tipos numéricos, expresiones y rangos de representación.
 >

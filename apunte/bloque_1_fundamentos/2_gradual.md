@@ -4,7 +4,7 @@ short_title: Sintaxis base
 subtitle: La sintaxis y programas básicos.
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: algoritmos, variables y decisiones elementales del capítulo anterior; GCC disponible.
 >

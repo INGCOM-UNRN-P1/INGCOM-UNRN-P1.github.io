@@ -5,7 +5,7 @@ subtitle: 'Typedef y su aplicación en la abstracción de tipos en C'
 ---
 
 (capitulo-alias-tipos)=
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: declaraciones de variables, punteros, `struct` y archivos de cabecera.
 >

@@ -4,7 +4,7 @@ short_title: 'Análisis estático'
 subtitle: 'Advertencias del compilador, analizadores, reglas de estilo y su lugar en el flujo de compilación'
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: compilación con banderas de advertencia, [aserciones](../bloque_1_fundamentos/6_testing_basico.md) y [contratos](5_contratos_formales.md).
 >

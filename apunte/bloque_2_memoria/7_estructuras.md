@@ -4,7 +4,7 @@ short_title: Estructuras
 subtitle: 'struct, union y campos de bits en C'
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: tipos básicos, arreglos, punteros y modelo de memoria.
 >

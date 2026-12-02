@@ -4,7 +4,7 @@ short_title: Funciones
 subtitle: Dividiendo problemas en partes más chicas.
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: variables, expresiones, `if` y la compilación de un
 > archivo C. Compilá los ejemplos con `gcc -Wall -Wextra -std=c11 -pedantic`.

@@ -7,7 +7,7 @@ subtitle: 'Estructuras de pruebas, frameworks y testing basado en propiedades en
 (capitulo-testing-avanzado)=
 # Testing Avanzado y Automatización
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: `assert`, funciones, Makefiles y pruebas unitarias básicas.
 >

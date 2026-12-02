@@ -4,7 +4,7 @@ short_title: 'Makefiles'
 subtitle: 'Estructura de Makefiles, dependencias y compilación incremental en C'
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: compilación de más de un archivo `.c`, cabeceras `.h` y terminal Unix/WSL2.
 >

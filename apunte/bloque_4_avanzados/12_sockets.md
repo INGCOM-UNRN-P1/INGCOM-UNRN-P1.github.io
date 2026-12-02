@@ -9,7 +9,7 @@ subtitle: Comunicación de red en sistemas Unix/Linux
 
 ## Introducción a la Programación de Red
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: punteros, arrays de bytes, archivos/descriptores, manejo
 > de errores y modelo cliente-servidor. En Linux/WSL2 compilá con

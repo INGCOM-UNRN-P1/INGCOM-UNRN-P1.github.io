@@ -7,7 +7,7 @@ subtitle: "The matrix has you..."
 (capitulo-matrices)=
 # Matrices
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: arreglos unidimensionales, lazos anidados, `sizeof` y paso de parámetros a funciones.
 >

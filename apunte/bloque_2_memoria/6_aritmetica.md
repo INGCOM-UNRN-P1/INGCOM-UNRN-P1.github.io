@@ -4,7 +4,7 @@ short_title: 'Punteros II - aritmética'
 description: 'Indirecciones múltiples, punteros a arrays, aritmética pura y matrices en memoria dinámica.'
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: punteros, arreglos, `sizeof` y memoria dinámica básica.
 >

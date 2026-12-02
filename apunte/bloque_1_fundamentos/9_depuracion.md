@@ -4,7 +4,7 @@ short_title: 'Depuración con gdb'
 subtitle: 'Puntos de interrupción, paso a paso, marcos de pila y trazabilidad de estado'
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: funciones, compilación con `-g` y el [modelo de memoria y pila](../bloque_2_memoria/1_modelo_memoria.md).
 >

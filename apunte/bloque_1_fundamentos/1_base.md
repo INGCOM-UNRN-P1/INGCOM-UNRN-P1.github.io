@@ -5,7 +5,7 @@ subtitle: Conceptos básicos antes de programar en C
 ---
 
 (capitulo-fundamentos-computacion)=
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: manejo básico de archivos y terminal; no se requiere experiencia previa en C.
 >

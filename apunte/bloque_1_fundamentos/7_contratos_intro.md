@@ -4,7 +4,7 @@ short_title: 'Intro contratos'
 subtitle: 'Documentación estructurada, precondiciones, postcondiciones e invariantes informales'
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: funciones, `assert`, condicionales y lectura de firmas en C.
 >

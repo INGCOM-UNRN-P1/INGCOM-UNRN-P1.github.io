@@ -5,7 +5,7 @@ subtitle: 'Declaración de constantes nombradas, espacios de nombres y validaci�
 ---
 
 (capitulo-enums)=
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: constantes, tipos enteros y `switch`.
 >

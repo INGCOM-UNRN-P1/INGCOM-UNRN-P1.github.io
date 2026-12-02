@@ -4,7 +4,7 @@ short_title: Secuencias
 subtitle: "Colecciones de datos homogéneos y texto."
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: variables, lazos, punteros básicos y límites de arreglos.
 >

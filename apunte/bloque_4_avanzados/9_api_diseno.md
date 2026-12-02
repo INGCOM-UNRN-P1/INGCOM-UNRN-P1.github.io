@@ -9,7 +9,7 @@ numbering:
 (diseno-api-capitulo)=
 # Diseño de Interfaces y APIs en C
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: TAD, contratos, punteros opacos, manejo de errores y
 > compilación modular con `.h` y `.c`.

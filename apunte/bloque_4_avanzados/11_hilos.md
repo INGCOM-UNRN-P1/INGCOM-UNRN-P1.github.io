@@ -9,7 +9,7 @@ subtitle: Multithreading en sistemas Unix/Linux
 
 ## Introducción a la Programación Concurrente
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: funciones, punteros, memoria compartida, manejo de errores y terminal Linux/WSL2.
 >

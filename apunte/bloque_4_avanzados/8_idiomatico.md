@@ -7,7 +7,7 @@ description: 'Convenciones, patrones y anti-patrones del C idiomático. Cómo es
 (idiomatico-capitulo)=
 # Código Idiomático en C
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: control de flujo, funciones, punteros, memoria dinámica y
 > warnings de GCC. Compilá los ejemplos con `-Wall -Wextra -std=c11 -pedantic`.

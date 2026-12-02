@@ -9,7 +9,7 @@ subtitle: 'Versionado semántico, estabilidad de ABI y performance de interfaces
 
 ## Versionado y Compatibilidad
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: diseño de APIs, punteros opacos, archivos de cabecera,
 > enlazado y contratos de compatibilidad.

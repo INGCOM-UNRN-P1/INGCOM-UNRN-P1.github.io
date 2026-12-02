@@ -5,7 +5,7 @@ subtitle: 'Decisiones condicionales, lazos y control seguro en C'
 ---
 
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: variables, expresiones relacionales y programas C elementales.
 >

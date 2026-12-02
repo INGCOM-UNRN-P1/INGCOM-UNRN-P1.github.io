@@ -4,7 +4,7 @@ short_title: 'Testing Básico'
 subtitle: 'Pruebas unitarias, aserciones con assert y cobertura de ramas'
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: funciones, condicionales y compilación con GCC.
 >

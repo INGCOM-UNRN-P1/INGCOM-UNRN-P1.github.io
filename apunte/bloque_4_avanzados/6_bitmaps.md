@@ -9,7 +9,7 @@ numbering:
 (capitulo-bitmaps)=
 # Creación de Imágenes de Mapa de Bits
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: structs y padding, archivos binarios, operaciones de bits
 > y enteros de `<stdint.h>`. Compilá con `gcc -Wall -Wextra -std=c11 -pedantic`;

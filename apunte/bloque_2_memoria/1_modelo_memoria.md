@@ -4,7 +4,7 @@ short_title: La memoria
 description: 'Mapeo de memoria virtual, segmento de código, datos, stack, heap y la jerarquía de memoria física.'
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: variables, funciones y compilación básica. Necesitás GCC y
 > la utilidad `size` (incluida habitualmente en binutils).

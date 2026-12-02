@@ -4,7 +4,7 @@ short_title: Compilación
 subtitle: Haciendonos entender por la computadora.
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: programa C elemental, terminal y editor de texto; GCC instalado.
 >

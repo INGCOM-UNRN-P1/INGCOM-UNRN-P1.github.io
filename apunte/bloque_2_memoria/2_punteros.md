@@ -4,7 +4,7 @@ short_title: Punteros
 subtitle: "Control directo de memoria en sistemas integrados"
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: variables, funciones y modelo básico de memoria.
 >

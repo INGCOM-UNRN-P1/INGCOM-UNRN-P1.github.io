@@ -5,7 +5,7 @@ subtitle: 'Tipos de datos numéricos en C, límites físicos, desbordamientos e 
 ---
 
 (capitulo-aritmetica-numeros)=
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: operadores aritméticos, tipos básicos y compilación con warnings. La representación binaria se introduce en este capítulo.
 >

@@ -7,7 +7,7 @@ subtitle: Técnicas de ocultamiento de información y diseño modular
 (capitulo-tipos-opacos)=
 # Punteros Opacos y Encapsulamiento en C
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: structs, punteros, archivos `.h`/`.c`, TAD y compilación
 > modular. Antes de seguir, distinguí una declaración incompleta de la

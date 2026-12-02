@@ -7,7 +7,7 @@ subtitle: 'Operadores a nivel de bits y máscaras en C'
 (bitwise-capitulo)=
 # Campos de Bits y Operaciones Bitwise
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: representación binaria de enteros, operadores lógicos, `uint32_t` y máscaras.
 >

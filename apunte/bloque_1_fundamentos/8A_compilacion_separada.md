@@ -4,7 +4,7 @@ short_title: 'Bibliotecas'
 subtitle: 'Unidades de traducción, cabeceras, enlazado y bibliotecas estáticas propias'
 ---
 
-> **Público**: Estudiantes de Programación Estructurada (ciclo 2028).
+> **Público**: Estudiantes de Programación Estructurada.
 >
 > **Prerrequisitos**: [fases de compilación](5_compilacion.md), [Makefiles](8_makefiles.md) y [tipos de datos abstractos](../bloque_3_algoritmos_estructuras/2_tad.md).
 >
