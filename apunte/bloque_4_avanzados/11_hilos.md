@@ -1923,12 +1923,12 @@ comunes, y estudio continuo de patrones y técnicas avanzadas.
 
 % deckard export apunte: inicio (generado: no editar a mano)
 :::{seealso} Ejercicios para practicar
-- **[Concurrencia con Hilos](https://ingcom-unrn-p1.github.io/enunciados/tema-concurrencia-hilos)**: 20 ejercicios en el banco de enunciados.
-  - [Estructura de Datos Compartida y Bloqueo Mutex](https://ingcom-unrn-p1.github.io/enunciados/hilos-conc-01) · B1 · ~10 min
-  - [Creación y Espera de Múltiples Hilos con Join](https://ingcom-unrn-p1.github.io/enunciados/hilos-conc-02) · B1 · ~10 min
-  - [Sección Crítica con Mutex Reentrante Recursivo](https://ingcom-unrn-p1.github.io/enunciados/hilos-conc-03) · B1 · ~10 min
-  - [Semáforo Contador para Control de Recursos Limitados](https://ingcom-unrn-p1.github.io/enunciados/hilos-conc-04) · B1 · ~10 min
-  - [Implementación del Patrón Productor-Consumidor con Búfer Limitado](https://ingcom-unrn-p1.github.io/enunciados/hilos-conc-05) · B1 · ~10 min
+- **[Concurrencia con Hilos](https://ingcom-unrn-p1.github.io/enunciados/consignas/concurrencia_hilos/tema-concurrencia_hilos.html)**: 20 ejercicios en el banco de enunciados.
+  - [Estructura de Datos Compartida y Bloqueo Mutex](https://ingcom-unrn-p1.github.io/enunciados/consignas/concurrencia_hilos/hilos-conc-01.html) · B1 · ~10 min
+  - [Creación y Espera de Múltiples Hilos con Join](https://ingcom-unrn-p1.github.io/enunciados/consignas/concurrencia_hilos/hilos-conc-02.html) · B1 · ~10 min
+  - [Sección Crítica con Mutex Reentrante Recursivo](https://ingcom-unrn-p1.github.io/enunciados/consignas/concurrencia_hilos/hilos-conc-03.html) · B1 · ~10 min
+  - [Semáforo Contador para Control de Recursos Limitados](https://ingcom-unrn-p1.github.io/enunciados/consignas/concurrencia_hilos/hilos-conc-04.html) · B1 · ~10 min
+  - [Implementación del Patrón Productor-Consumidor con Búfer Limitado](https://ingcom-unrn-p1.github.io/enunciados/consignas/concurrencia_hilos/hilos-conc-05.html) · B1 · ~10 min
 
 Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
 ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.

@@ -435,20 +435,20 @@ hardware y sus consecuencias:
 
 % deckard export apunte: inicio (generado: no editar a mano)
 :::{seealso} Ejercicios para practicar
-- **[Tipos de Datos Primitivos](https://ingcom-unrn-p1.github.io/enunciados/tema-tipos-datos)**: 1 ejercicios en el banco de enunciados.
-  - [Días de la semana](https://ingcom-unrn-p1.github.io/enunciados/ej-19-1-dias-de-la-semana) · B1 · ~10 min
-- **[Aritmética y Operadores](https://ingcom-unrn-p1.github.io/enunciados/tema-aritmetica)**: 46 ejercicios en el banco de enunciados.
-  - [Números Perfectos](https://ingcom-unrn-p1.github.io/enunciados/ej-3-11-numeros-perfectos) · B1 · ~10 min
-  - [Conjetura de Collatz](https://ingcom-unrn-p1.github.io/enunciados/ej-3-14-conjetura-de-collatz) · B1 · ~10 min
-  - [Raíz Cuadrada Entera (Método Babilónico)](https://ingcom-unrn-p1.github.io/enunciados/ej-3-21-raiz-cuadrada-entera-metodo-ba) · B1 · ~10 min
-  - [División egipcia](https://ingcom-unrn-p1.github.io/enunciados/ej-3-3-division-egipcia) · B1 · ~10 min
-  - [Radical de un Número](https://ingcom-unrn-p1.github.io/enunciados/ej-3-35-radical-de-un-numero) · B1 · ~10 min
-- **[Procesamiento de Señales (DSP)](https://ingcom-unrn-p1.github.io/enunciados/tema-procesamiento-senales-dsp)**: 20 ejercicios en el banco de enunciados.
-  - [Filtro de Media Móvil Moving Average Filter 1D](https://ingcom-unrn-p1.github.io/enunciados/dsp-senal-01) · B1 · ~10 min
-  - [Filtro Pasa-Bajos IIR de Primer Orden](https://ingcom-unrn-p1.github.io/enunciados/dsp-senal-02) · B1 · ~10 min
-  - [Filtro Pasa-Altos IIR de Primer Orden](https://ingcom-unrn-p1.github.io/enunciados/dsp-senal-03) · B1 · ~10 min
-  - [Detección de Cruces por Cero Zero-Crossing Rate en Señales](https://ingcom-unrn-p1.github.io/enunciados/dsp-senal-04) · B1 · ~10 min
-  - [Cálculo de Potencia y Energía de Señal Discreta](https://ingcom-unrn-p1.github.io/enunciados/dsp-senal-05) · B1 · ~10 min
+- **[Tipos de Datos Primitivos](https://ingcom-unrn-p1.github.io/enunciados/consignas/tipos_datos/tema-tipos_datos.html)**: 1 ejercicios en el banco de enunciados.
+  - [Días de la semana](https://ingcom-unrn-p1.github.io/enunciados/consignas/tipos_datos/ej-19-1-dias-de-la-semana.html) · B1 · ~10 min
+- **[Aritmética y Operadores](https://ingcom-unrn-p1.github.io/enunciados/consignas/aritmetica/tema-aritmetica.html)**: 46 ejercicios en el banco de enunciados.
+  - [Números Perfectos](https://ingcom-unrn-p1.github.io/enunciados/consignas/aritmetica/ej-3-11-numeros-perfectos.html) · B1 · ~10 min
+  - [Conjetura de Collatz](https://ingcom-unrn-p1.github.io/enunciados/consignas/aritmetica/ej-3-14-conjetura-de-collatz.html) · B1 · ~10 min
+  - [Raíz Cuadrada Entera (Método Babilónico)](https://ingcom-unrn-p1.github.io/enunciados/consignas/aritmetica/ej-3-21-raiz-cuadrada-entera-metodo-ba.html) · B1 · ~10 min
+  - [División egipcia](https://ingcom-unrn-p1.github.io/enunciados/consignas/aritmetica/ej-3-3-division-egipcia.html) · B1 · ~10 min
+  - [Radical de un Número](https://ingcom-unrn-p1.github.io/enunciados/consignas/aritmetica/ej-3-35-radical-de-un-numero.html) · B1 · ~10 min
+- **[Procesamiento de Señales (DSP)](https://ingcom-unrn-p1.github.io/enunciados/consignas/procesamiento_senales_dsp/tema-procesamiento_senales_dsp.html)**: 20 ejercicios en el banco de enunciados.
+  - [Filtro de Media Móvil Moving Average Filter 1D](https://ingcom-unrn-p1.github.io/enunciados/consignas/procesamiento_senales_dsp/dsp-senal-01.html) · B1 · ~10 min
+  - [Filtro Pasa-Bajos IIR de Primer Orden](https://ingcom-unrn-p1.github.io/enunciados/consignas/procesamiento_senales_dsp/dsp-senal-02.html) · B1 · ~10 min
+  - [Filtro Pasa-Altos IIR de Primer Orden](https://ingcom-unrn-p1.github.io/enunciados/consignas/procesamiento_senales_dsp/dsp-senal-03.html) · B1 · ~10 min
+  - [Detección de Cruces por Cero Zero-Crossing Rate en Señales](https://ingcom-unrn-p1.github.io/enunciados/consignas/procesamiento_senales_dsp/dsp-senal-04.html) · B1 · ~10 min
+  - [Cálculo de Potencia y Energía de Señal Discreta](https://ingcom-unrn-p1.github.io/enunciados/consignas/procesamiento_senales_dsp/dsp-senal-05.html) · B1 · ~10 min
 
 Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
 ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.

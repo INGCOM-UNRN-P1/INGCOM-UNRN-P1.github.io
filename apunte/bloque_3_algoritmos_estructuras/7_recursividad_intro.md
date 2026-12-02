@@ -719,24 +719,24 @@ en memoria:
 
 % deckard export apunte: inicio (generado: no editar a mano)
 :::{seealso} Ejercicios para practicar
-- **[Recursividad](https://ingcom-unrn-p1.github.io/enunciados/tema-recursividad)**: 11 ejercicios en el banco de enunciados.
-  - [Sucesión de Fibonacci](https://ingcom-unrn-p1.github.io/enunciados/e4-sucesion-fibonacci) · B3 · ~15 min
-  - [Factorial](https://ingcom-unrn-p1.github.io/enunciados/ej-25-1-factorial) · B3 · ~25 min
-  - [Suma](https://ingcom-unrn-p1.github.io/enunciados/ej-25-2-suma) · B3 · ~25 min
-  - [Coeficiente Binomial](https://ingcom-unrn-p1.github.io/enunciados/ej-25-31-coeficiente-binomial) · B3 · ~25 min
-  - [Fibonacci](https://ingcom-unrn-p1.github.io/enunciados/ej-25-5-fibonacci) · B3 · ~25 min
-- **[Árboles Binarios](https://ingcom-unrn-p1.github.io/enunciados/tema-arboles-binarios)**: 20 ejercicios en el banco de enunciados.
-  - [Recorridos Inorder, Preorder y Postorder en Árbol Binario](https://ingcom-unrn-p1.github.io/enunciados/arbol-bin-01) · B1 · ~10 min
-  - [Cálculo de Altura y Cantidad de Hojas de un Árbol Binario](https://ingcom-unrn-p1.github.io/enunciados/arbol-bin-02) · B1 · ~10 min
-  - [Recorrido por Niveles BFS de Árbol Binario con Cola](https://ingcom-unrn-p1.github.io/enunciados/arbol-bin-03) · B1 · ~10 min
-  - [Conteo Total de Nodos en Árbol Binario](https://ingcom-unrn-p1.github.io/enunciados/arbol-bin-04) · B1 · ~10 min
-  - [Suma de Todos los Valores de los Nodos en Árbol Binario](https://ingcom-unrn-p1.github.io/enunciados/arbol-bin-05) · B1 · ~10 min
-- **[Árboles Balanceados (AVL)](https://ingcom-unrn-p1.github.io/enunciados/tema-arboles-balanceados-avl)**: 20 ejercicios en el banco de enunciados.
-  - [Cálculo de Altura y Factor de Balance en Nodos de Árbol](https://ingcom-unrn-p1.github.io/enunciados/avl-tree-01) · B1 · ~10 min
-  - [Rotación Simple a la Izquierda en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/avl-tree-02) · B1 · ~10 min
-  - [Rotación Simple a la Derecha en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/avl-tree-03) · B1 · ~10 min
-  - [Rotación Doble Izquierda-Derecha LR en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/avl-tree-04) · B1 · ~10 min
-  - [Rotación Doble Derecha-Izquierda RL en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/avl-tree-05) · B1 · ~10 min
+- **[Recursividad](https://ingcom-unrn-p1.github.io/enunciados/consignas/recursividad/tema-recursividad.html)**: 11 ejercicios en el banco de enunciados.
+  - [Sucesión de Fibonacci](https://ingcom-unrn-p1.github.io/enunciados/consignas/recursividad/e4-sucesion-fibonacci.html) · B3 · ~15 min
+  - [Factorial](https://ingcom-unrn-p1.github.io/enunciados/consignas/recursividad/ej-25-1-factorial.html) · B3 · ~25 min
+  - [Suma](https://ingcom-unrn-p1.github.io/enunciados/consignas/recursividad/ej-25-2-suma.html) · B3 · ~25 min
+  - [Coeficiente Binomial](https://ingcom-unrn-p1.github.io/enunciados/consignas/recursividad/ej-25-31-coeficiente-binomial.html) · B3 · ~25 min
+  - [Fibonacci](https://ingcom-unrn-p1.github.io/enunciados/consignas/recursividad/ej-25-5-fibonacci.html) · B3 · ~25 min
+- **[Árboles Binarios](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_binarios/tema-arboles_binarios.html)**: 20 ejercicios en el banco de enunciados.
+  - [Recorridos Inorder, Preorder y Postorder en Árbol Binario](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_binarios/arbol-bin-01.html) · B1 · ~10 min
+  - [Cálculo de Altura y Cantidad de Hojas de un Árbol Binario](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_binarios/arbol-bin-02.html) · B1 · ~10 min
+  - [Recorrido por Niveles BFS de Árbol Binario con Cola](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_binarios/arbol-bin-03.html) · B1 · ~10 min
+  - [Conteo Total de Nodos en Árbol Binario](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_binarios/arbol-bin-04.html) · B1 · ~10 min
+  - [Suma de Todos los Valores de los Nodos en Árbol Binario](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_binarios/arbol-bin-05.html) · B1 · ~10 min
+- **[Árboles Balanceados (AVL)](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_balanceados_avl/tema-arboles_balanceados_avl.html)**: 20 ejercicios en el banco de enunciados.
+  - [Cálculo de Altura y Factor de Balance en Nodos de Árbol](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_balanceados_avl/avl-tree-01.html) · B1 · ~10 min
+  - [Rotación Simple a la Izquierda en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_balanceados_avl/avl-tree-02.html) · B1 · ~10 min
+  - [Rotación Simple a la Derecha en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_balanceados_avl/avl-tree-03.html) · B1 · ~10 min
+  - [Rotación Doble Izquierda-Derecha LR en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_balanceados_avl/avl-tree-04.html) · B1 · ~10 min
+  - [Rotación Doble Derecha-Izquierda RL en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_balanceados_avl/avl-tree-05.html) · B1 · ~10 min
 
 Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
 ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.

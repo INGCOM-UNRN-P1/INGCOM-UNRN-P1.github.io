@@ -527,12 +527,12 @@ La persistencia binaria permite el almacenamiento compacto y el acceso aleatorio
 
 % deckard export apunte: inicio (generado: no editar a mano)
 :::{seealso} Ejercicios para practicar
-- **[Compresión de Datos](https://ingcom-unrn-p1.github.io/enunciados/tema-compresion-datos)**: 20 ejercicios en el banco de enunciados.
-  - [Compresión Run-Length Encoding RLE Básica](https://ingcom-unrn-p1.github.io/enunciados/comp-datos-01) · B1 · ~10 min
-  - [Descompresión y Restauración de Cadenas RLE](https://ingcom-unrn-p1.github.io/enunciados/comp-datos-02) · B1 · ~10 min
-  - [Codificación Delta de Secuencias Numéricas Monótonas](https://ingcom-unrn-p1.github.io/enunciados/comp-datos-03) · B1 · ~10 min
-  - [Decodificación Delta para Reconstrucción de Series](https://ingcom-unrn-p1.github.io/enunciados/comp-datos-04) · B1 · ~10 min
-  - [Empaquetado de Enteros de 4 Bits en Bytes Compactos](https://ingcom-unrn-p1.github.io/enunciados/comp-datos-05) · B1 · ~10 min
+- **[Compresión de Datos](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/tema-compresion_datos.html)**: 20 ejercicios en el banco de enunciados.
+  - [Compresión Run-Length Encoding RLE Básica](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/comp-datos-01.html) · B1 · ~10 min
+  - [Descompresión y Restauración de Cadenas RLE](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/comp-datos-02.html) · B1 · ~10 min
+  - [Codificación Delta de Secuencias Numéricas Monótonas](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/comp-datos-03.html) · B1 · ~10 min
+  - [Decodificación Delta para Reconstrucción de Series](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/comp-datos-04.html) · B1 · ~10 min
+  - [Empaquetado de Enteros de 4 Bits en Bytes Compactos](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/comp-datos-05.html) · B1 · ~10 min
 
 Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
 ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.

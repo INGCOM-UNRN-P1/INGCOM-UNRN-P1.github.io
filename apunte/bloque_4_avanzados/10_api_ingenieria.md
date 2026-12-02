@@ -1280,9 +1280,9 @@ demostrando su aplicación práctica en el diseño de interfaces profesionales.
 
 % deckard export apunte: inicio (generado: no editar a mano)
 :::{seealso} Ejercicios para practicar
-- **[Diseño de APIs y Módulos](https://ingcom-unrn-p1.github.io/enunciados/tema-diseno-api)**: 2 ejercicios en el banco de enunciados.
-  - [Consistencia en Familias de Funciones](https://ingcom-unrn-p1.github.io/enunciados/ej-32-3-consistencia-en-familias-de-fu) · B2 · ~15 min
-  - [Nombres que Reflejan Comportamiento](https://ingcom-unrn-p1.github.io/enunciados/ej-32-4-nombres-que-reflejan-comportam) · B2 · ~15 min
+- **[Diseño de APIs y Módulos](https://ingcom-unrn-p1.github.io/enunciados/consignas/diseno_api/tema-diseno_api.html)**: 2 ejercicios en el banco de enunciados.
+  - [Consistencia en Familias de Funciones](https://ingcom-unrn-p1.github.io/enunciados/consignas/diseno_api/ej-32-3-consistencia-en-familias-de-fu.html) · B2 · ~15 min
+  - [Nombres que Reflejan Comportamiento](https://ingcom-unrn-p1.github.io/enunciados/consignas/diseno_api/ej-32-4-nombres-que-reflejan-comportam.html) · B2 · ~15 min
 
 Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
 ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.

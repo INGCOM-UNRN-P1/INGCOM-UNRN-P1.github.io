@@ -352,17 +352,17 @@ disco.
 
 % deckard export apunte: inicio (generado: no editar a mano)
 :::{seealso} Ejercicios para practicar
-- **[Bibliotecas y Modularización](https://ingcom-unrn-p1.github.io/enunciados/tema-librerias)**: 27 ejercicios en el banco de enunciados.
-  - [Librería de Operaciones sobre Matrices 2D](https://ingcom-unrn-p1.github.io/enunciados/ej-7-13-libreria-de-operaciones-sobre) · B1 · ~10 min
-  - [Librería de Verificación de Integridad (Checksum)](https://ingcom-unrn-p1.github.io/enunciados/ej-7-30-libreria-de-verificacion-de-in) · B1 · ~10 min
-  - [Librería de Operaciones Geométricas 2D](https://ingcom-unrn-p1.github.io/enunciados/ej-7-1-libreria-de-operaciones-geomet) · B3 · ~25 min
-  - [Librería de Vectores de Enteros](https://ingcom-unrn-p1.github.io/enunciados/ej-7-11-libreria-de-vectores-de-entero) · B3 · ~25 min
-  - [Librería de Manipulación de Conjuntos sobre Arreglos](https://ingcom-unrn-p1.github.io/enunciados/ej-7-14-libreria-de-manipulacion-de-co) · B3 · ~25 min
-- **[Sistemas de Construcción (Build Systems)](https://ingcom-unrn-p1.github.io/enunciados/tema-build-systems)**: 4 ejercicios en el banco de enunciados.
-  - [Separar un programa](https://ingcom-unrn-p1.github.io/enunciados/ej-6-1-separar-un-programa) · B1 · ~10 min
-  - [Macros Predefinidas del Preprocesador](https://ingcom-unrn-p1.github.io/enunciados/macros-preprocesador-estandar) · B1 · ~10 min
-  - [Compilación manual](https://ingcom-unrn-p1.github.io/enunciados/ej-6-2-compilacion-manual) · B2 · ~15 min
-  - [Makefile básico](https://ingcom-unrn-p1.github.io/enunciados/ej-6-3-makefile-basico) · B2 · ~15 min
+- **[Bibliotecas y Modularización](https://ingcom-unrn-p1.github.io/enunciados/consignas/librerias/tema-librerias.html)**: 27 ejercicios en el banco de enunciados.
+  - [Librería de Operaciones sobre Matrices 2D](https://ingcom-unrn-p1.github.io/enunciados/consignas/librerias/ej-7-13-libreria-de-operaciones-sobre.html) · B1 · ~10 min
+  - [Librería de Verificación de Integridad (Checksum)](https://ingcom-unrn-p1.github.io/enunciados/consignas/librerias/ej-7-30-libreria-de-verificacion-de-in.html) · B1 · ~10 min
+  - [Librería de Operaciones Geométricas 2D](https://ingcom-unrn-p1.github.io/enunciados/consignas/librerias/ej-7-1-libreria-de-operaciones-geomet.html) · B3 · ~25 min
+  - [Librería de Vectores de Enteros](https://ingcom-unrn-p1.github.io/enunciados/consignas/librerias/ej-7-11-libreria-de-vectores-de-entero.html) · B3 · ~25 min
+  - [Librería de Manipulación de Conjuntos sobre Arreglos](https://ingcom-unrn-p1.github.io/enunciados/consignas/librerias/ej-7-14-libreria-de-manipulacion-de-co.html) · B3 · ~25 min
+- **[Sistemas de Construcción (Build Systems)](https://ingcom-unrn-p1.github.io/enunciados/consignas/build_systems/tema-build_systems.html)**: 4 ejercicios en el banco de enunciados.
+  - [Separar un programa](https://ingcom-unrn-p1.github.io/enunciados/consignas/build_systems/ej-6-1-separar-un-programa.html) · B1 · ~10 min
+  - [Macros Predefinidas del Preprocesador](https://ingcom-unrn-p1.github.io/enunciados/consignas/build_systems/macros-preprocesador-estandar.html) · B1 · ~10 min
+  - [Compilación manual](https://ingcom-unrn-p1.github.io/enunciados/consignas/build_systems/ej-6-2-compilacion-manual.html) · B2 · ~15 min
+  - [Makefile básico](https://ingcom-unrn-p1.github.io/enunciados/consignas/build_systems/ej-6-3-makefile-basico.html) · B2 · ~15 min
 
 Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
 ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.

@@ -1564,18 +1564,18 @@ completa todas las causas de un problema.
 
 % deckard export apunte: inicio (generado: no editar a mano)
 :::{seealso} Ejercicios para practicar
-- **[Compresión de Datos](https://ingcom-unrn-p1.github.io/enunciados/tema-compresion-datos)**: 20 ejercicios en el banco de enunciados.
-  - [Compresión Run-Length Encoding RLE Básica](https://ingcom-unrn-p1.github.io/enunciados/comp-datos-01) · B1 · ~10 min
-  - [Descompresión y Restauración de Cadenas RLE](https://ingcom-unrn-p1.github.io/enunciados/comp-datos-02) · B1 · ~10 min
-  - [Codificación Delta de Secuencias Numéricas Monótonas](https://ingcom-unrn-p1.github.io/enunciados/comp-datos-03) · B1 · ~10 min
-  - [Decodificación Delta para Reconstrucción de Series](https://ingcom-unrn-p1.github.io/enunciados/comp-datos-04) · B1 · ~10 min
-  - [Empaquetado de Enteros de 4 Bits en Bytes Compactos](https://ingcom-unrn-p1.github.io/enunciados/comp-datos-05) · B1 · ~10 min
-- **[Criptografía y Funciones de Hash](https://ingcom-unrn-p1.github.io/enunciados/tema-criptografia-hashing)**: 20 ejercicios en el banco de enunciados.
-  - [Cálculo de Checksum Adler-32](https://ingcom-unrn-p1.github.io/enunciados/cripto-hash-01) · B1 · ~10 min
-  - [Cálculo de Suma de Verificación CRC-32](https://ingcom-unrn-p1.github.io/enunciados/cripto-hash-02) · B1 · ~10 min
-  - [Función Hash FNV-1a para Cadenas de Texto](https://ingcom-unrn-p1.github.io/enunciados/cripto-hash-03) · B1 · ~10 min
-  - [Función Hash MurmurHash3 de 32 Bits](https://ingcom-unrn-p1.github.io/enunciados/cripto-hash-04) · B1 · ~10 min
-  - [Cifrado Clásico de César con Desplazamiento Modular](https://ingcom-unrn-p1.github.io/enunciados/cripto-hash-05) · B1 · ~10 min
+- **[Compresión de Datos](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/tema-compresion_datos.html)**: 20 ejercicios en el banco de enunciados.
+  - [Compresión Run-Length Encoding RLE Básica](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/comp-datos-01.html) · B1 · ~10 min
+  - [Descompresión y Restauración de Cadenas RLE](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/comp-datos-02.html) · B1 · ~10 min
+  - [Codificación Delta de Secuencias Numéricas Monótonas](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/comp-datos-03.html) · B1 · ~10 min
+  - [Decodificación Delta para Reconstrucción de Series](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/comp-datos-04.html) · B1 · ~10 min
+  - [Empaquetado de Enteros de 4 Bits en Bytes Compactos](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/comp-datos-05.html) · B1 · ~10 min
+- **[Criptografía y Funciones de Hash](https://ingcom-unrn-p1.github.io/enunciados/consignas/criptografia_hashing/tema-criptografia_hashing.html)**: 20 ejercicios en el banco de enunciados.
+  - [Cálculo de Checksum Adler-32](https://ingcom-unrn-p1.github.io/enunciados/consignas/criptografia_hashing/cripto-hash-01.html) · B1 · ~10 min
+  - [Cálculo de Suma de Verificación CRC-32](https://ingcom-unrn-p1.github.io/enunciados/consignas/criptografia_hashing/cripto-hash-02.html) · B1 · ~10 min
+  - [Función Hash FNV-1a para Cadenas de Texto](https://ingcom-unrn-p1.github.io/enunciados/consignas/criptografia_hashing/cripto-hash-03.html) · B1 · ~10 min
+  - [Función Hash MurmurHash3 de 32 Bits](https://ingcom-unrn-p1.github.io/enunciados/consignas/criptografia_hashing/cripto-hash-04.html) · B1 · ~10 min
+  - [Cifrado Clásico de César con Desplazamiento Modular](https://ingcom-unrn-p1.github.io/enunciados/consignas/criptografia_hashing/cripto-hash-05.html) · B1 · ~10 min
 
 Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
 ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.

@@ -2010,12 +2010,12 @@ garantías teóricas esenciales para el diseño de software robusto y escalable.
 
 % deckard export apunte: inicio (generado: no editar a mano)
 :::{seealso} Ejercicios para practicar
-- **[Árboles Balanceados (AVL)](https://ingcom-unrn-p1.github.io/enunciados/tema-arboles-balanceados-avl)**: 20 ejercicios en el banco de enunciados.
-  - [Cálculo de Altura y Factor de Balance en Nodos de Árbol](https://ingcom-unrn-p1.github.io/enunciados/avl-tree-01) · B1 · ~10 min
-  - [Rotación Simple a la Izquierda en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/avl-tree-02) · B1 · ~10 min
-  - [Rotación Simple a la Derecha en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/avl-tree-03) · B1 · ~10 min
-  - [Rotación Doble Izquierda-Derecha LR en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/avl-tree-04) · B1 · ~10 min
-  - [Rotación Doble Derecha-Izquierda RL en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/avl-tree-05) · B1 · ~10 min
+- **[Árboles Balanceados (AVL)](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_balanceados_avl/tema-arboles_balanceados_avl.html)**: 20 ejercicios en el banco de enunciados.
+  - [Cálculo de Altura y Factor de Balance en Nodos de Árbol](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_balanceados_avl/avl-tree-01.html) · B1 · ~10 min
+  - [Rotación Simple a la Izquierda en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_balanceados_avl/avl-tree-02.html) · B1 · ~10 min
+  - [Rotación Simple a la Derecha en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_balanceados_avl/avl-tree-03.html) · B1 · ~10 min
+  - [Rotación Doble Izquierda-Derecha LR en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_balanceados_avl/avl-tree-04.html) · B1 · ~10 min
+  - [Rotación Doble Derecha-Izquierda RL en Árbol AVL](https://ingcom-unrn-p1.github.io/enunciados/consignas/arboles_balanceados_avl/avl-tree-05.html) · B1 · ~10 min
 
 Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
 ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
