@@ -126,6 +126,7 @@ portabilidad y el tamaño exacto de los campos.
 <!-- {tip} Estilo -->
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 #include <stdint.h>
 // Desactiva el padding para que la estructura coincida con el formato del
@@ -226,6 +227,7 @@ limpieza final. Este patrón cumple con la regla {ref}`0x0103h`.
 <!-- {tip} Estilo -->
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 #include <stdbool.h>
 #include <stdio.h>
@@ -374,6 +376,7 @@ Esta función crea una imagen en escala de grises de 8 bits con un degradado
 horizontal.
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 // Incluir cabeceras y estructuras...
 bool crear_degradado_bmp_8bit(const char *nombre_archivo, int ancho, int alto)

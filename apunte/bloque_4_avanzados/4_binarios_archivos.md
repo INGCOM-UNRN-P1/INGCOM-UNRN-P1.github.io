@@ -207,6 +207,7 @@ portabilidad física debido a:
 Para subsanar esto, es mandatorio **serializar explícitamente campo a campo**.
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 :caption: Serialización explícita de registros campo por campo
 :label: fwrite-example
@@ -273,6 +274,7 @@ La lectura es el espejo de la escritura. Debemos deserializar los campos en el
 mismo orden y con los mismos tamaños en que fueron escritos.
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 :caption: Lectura secuencial y deserialización robusta
 :label: fread-example
@@ -352,6 +354,7 @@ $N$ mediante un offset constante, posibilitando el acceso directo a cualquier
 registro en disco sin necesidad de recorrer secuencialmente los anteriores.
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 :caption: Acceso aleatorio con serialización estricta
 :label: fseek-binary-update

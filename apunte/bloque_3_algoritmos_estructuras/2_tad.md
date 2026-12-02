@@ -846,6 +846,7 @@ La inserción al final requiere recorrer toda la lista para encontrar el último
 nodo ($O(n)$).
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 bool insertar_al_final(lista_t *lista, int dato)
 {
@@ -931,6 +932,7 @@ La eliminación de un nodo requiere mantener una referencia al nodo anterior par
 poder actualizar su puntero `siguiente`.
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 bool eliminar(lista_t *lista, int dato)
 {
@@ -1152,6 +1154,7 @@ La ventaja principal es que si tenemos un puntero al nodo a eliminar, podemos
 hacerlo sin buscar el nodo anterior.
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 bool eliminar_nodo_doble(lista_doble_t *lista, nodo_doble_t *nodo)
 {
@@ -1736,6 +1739,7 @@ Imaginemos que queremos almacenar una estructura `persona_t` en nuestra lista
 genérica:
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 typedef struct
 {

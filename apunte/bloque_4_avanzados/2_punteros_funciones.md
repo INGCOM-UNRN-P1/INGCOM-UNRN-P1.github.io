@@ -176,6 +176,7 @@ La inversión de control queda clara en un diagrama de secuencia: `main` no llam
 ##### Implementación Completa con qsort()
 
 ```{code-block} c
+:class: dropdown
 :caption: Uso de qsort con callbacks para ordenar enteros y structs en C
 :label: qsort-callback-example
 :linenos:
@@ -282,6 +283,7 @@ de búsqueda lineal, capaz de buscar en cualquier tipo de arreglo utilizando un
 callback de comparación:
 
 ```{code-block} c
+:class: dropdown
 :caption: Implementación de búsqueda lineal genérica en C usando callbacks y void*
 :label: generic-search-example
 :linenos:

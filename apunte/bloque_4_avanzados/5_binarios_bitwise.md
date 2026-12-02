@@ -929,6 +929,7 @@ int contar_errores_rapido(errores_t errores)
 ### Caso 1: Validación de Formulario Web
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 typedef enum
 {
@@ -1011,6 +1012,7 @@ void mostrar_errores_formulario(errores_t errores)
 ### Caso 2: Verificación de Permisos
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 typedef enum
 {
@@ -1066,6 +1068,7 @@ mis_permisos = revocar_permiso(mis_permisos, PERMISO_ESCRIBIR);
 ### Caso 3: Estado de Conexión de Red
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 typedef enum
 {
@@ -1161,6 +1164,7 @@ void diagnosticar_conexion(const resultado_conexion_t *resultado)
 ### Caso 4: Validación de Documento
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 typedef enum
 {
@@ -1232,6 +1236,7 @@ bool es_error_recuperable(errores_t errores)
 ### Conversión a Cadenas
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 typedef struct
 {

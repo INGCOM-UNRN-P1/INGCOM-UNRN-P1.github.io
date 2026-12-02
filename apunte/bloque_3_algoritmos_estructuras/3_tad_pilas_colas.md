@@ -298,6 +298,7 @@ pila_t *pila_crear_arreglo(size_t capacidad_inicial)
 ##### Apilar con Redimensionamiento
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 static bool pila_redimensionar(pila_t *pila)
 {
@@ -404,6 +405,7 @@ Las pilas aparecen naturalmente en numerosos contextos de programación:
 ##### Ejemplo: Verificación de Paréntesis Balanceados
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 bool parentesis_balanceados(const char *expresion)
 {
@@ -748,6 +750,7 @@ cola_t *cola_crear_circular(size_t capacidad_inicial)
 ##### Encolar en Arreglo Circular
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 static bool cola_redimensionar_circular(cola_t *cola)
 {

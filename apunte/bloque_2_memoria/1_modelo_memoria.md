@@ -172,6 +172,7 @@ incluye:
 Analicemos el estado en un punto específico del siguiente programa en C:
 
 :::{code-block}c
+:class: dropdown
 :linenos:
 #include <stdio.h>
 #include <stdlib.h>
@@ -1375,6 +1376,7 @@ realizando la indexación bidimensional manualmente a través de la fórmula
 matemática `i * columnas + j`:
 
 :::{code-block}c
+:class: dropdown
 :linenos:
 #include <stdio.h>
 #include <stdlib.h>
@@ -1487,6 +1489,7 @@ matriz[i][j] (*(matriz + i))[j] memoria_plana[i * 4 + j]
 ##### Ejemplo Completo: Múltiples Representaciones
 
 :::{code-block}c
+:class: dropdown
 :linenos:
 #include <stdio.h>
 #include <stdlib.h>

@@ -426,6 +426,7 @@ interrupciones abruptas como `break` en lazos), la bandera se integra
 directamente como condición de corte en la cabecera del lazo:
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 #include <stdbool.h> // Necesario para el tipo de dato bool
 #include <stdio.h>

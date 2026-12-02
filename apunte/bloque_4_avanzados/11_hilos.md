@@ -118,6 +118,7 @@ int pthread_create(pthread_t *thread, const pthread_attr_t *attr,
 ### Ejemplo Básico: Hola Mundo con Hilos
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <pthread.h>
 #include <stdio.h>
@@ -516,6 +517,7 @@ esté usando.
 ## Ejemplo Práctico: Contador con Múltiples Hilos
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <pthread.h>
 #include <stdio.h>
@@ -614,6 +616,7 @@ int pthread_cond_broadcast(pthread_cond_t *cond); // Despierta TODOS los hilos
 Problema clásico: Un productor genera datos, un consumidor los procesa.
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <pthread.h>
 #include <stdio.h>
@@ -765,6 +768,7 @@ Bloquea hasta que `num_hilos` hilos hayan llamado a `pthread_barrier_wait`.
 ### Ejemplo: Procesamiento por Fases
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <pthread.h>
 #include <stdio.h>
@@ -834,6 +838,7 @@ pthread_rwlock_unlock(&rwlock); // Desbloquear
 ### Ejemplo: Base de Datos Simple
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <pthread.h>
 #include <stdio.h>
@@ -1244,6 +1249,7 @@ void *hilo_cancelable(void *arg)
 Un patrón común es tener un pool de hilos que procesan tareas de una cola.
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <pthread.h>
 #include <stdbool.h>
@@ -1550,6 +1556,7 @@ simples, pero no reemplazan mutexes para secciones críticas complejas.
 Dividir trabajo en subtareas paralelas y luego combinar resultados:
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 void *procesar_rango(void *arg)
 {

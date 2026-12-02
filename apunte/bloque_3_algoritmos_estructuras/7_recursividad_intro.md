@@ -90,6 +90,7 @@ Veamos cómo se traduce la definición matemática del factorial a una función 
 C.
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 #include <stdio.h>
 // Declaración de la función factorial

@@ -869,6 +869,7 @@ estructura interna o el estado de los punteros del cliente lo hagan de forma
 segura y controlada.
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 #include <stdio.h>
 #include <stdlib.h>

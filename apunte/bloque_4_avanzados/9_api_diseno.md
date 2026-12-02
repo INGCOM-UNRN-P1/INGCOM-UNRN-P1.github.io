@@ -444,6 +444,7 @@ interfaz que oculte la complejidad interna de la gestión de nodos y memoria.
 #### Archivo de Cabecera (`lista.h`)
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #ifndef LISTA_H
 #define LISTA_H
@@ -538,6 +539,7 @@ programa.
 #### Archivo de Cabecera (`matematica.h`)
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #ifndef MATEMATICA_H
 #define MATEMATICA_H
@@ -591,6 +593,7 @@ const char *mat_error_str(mat_error_t error);
 #### Ejemplo de Implementación (`matematica.c`)
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include "matematica.h"
 #include <math.h>
@@ -692,6 +695,7 @@ cómo diseñar APIs que gestionan recursos del sistema de forma segura.
 #### Archivo de Cabecera (`config.h`)
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #ifndef CONFIG_H
 #define CONFIG_H

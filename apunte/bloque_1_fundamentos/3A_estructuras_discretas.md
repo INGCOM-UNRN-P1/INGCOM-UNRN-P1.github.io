@@ -479,7 +479,8 @@ Implementá un sistema de agenda donde los días de la semana se almacenen en un
 
 #### Solución comentada
 
-```c
+```{code-block} c
+:class: dropdown
 #include <stdio.h>
 #include <stdbool.h>
 #include <stdint.h>

@@ -141,6 +141,7 @@ void punto_desplazar(punto_t *punto, double dx, double dy);
 **Archivo de Implementación (`.c`) - Detalles Privados**
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 // punto.c - Implementación privada
 #include "punto.h"
@@ -708,6 +709,7 @@ void usuario_imprimir(const usuario_t *u);
 **Implementación (`usuario.c`)**
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 #include "usuario.h"
 #include <stdio.h>

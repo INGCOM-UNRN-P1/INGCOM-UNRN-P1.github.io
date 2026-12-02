@@ -1717,6 +1717,7 @@ construir sistemas complejos. Esta composibilidad es la esencia del diseño Unix
 Veamos un ejemplo que integra todos estos conceptos:
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 // temp_converter.c
 #include <stdio.h>

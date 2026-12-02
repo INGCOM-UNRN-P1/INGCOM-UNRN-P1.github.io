@@ -472,6 +472,7 @@ int shutdown(int sockfd, int how);
 Un servidor que repite lo que recibe del cliente.
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <arpa/inet.h>
 #include <stdio.h>
@@ -581,6 +582,7 @@ gcc -Wall -Wextra servidor_echo.c -o servidor_echo
 ## Ejemplo Completo: Cliente TCP
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <arpa/inet.h>
 #include <stdio.h>
@@ -673,6 +675,7 @@ Respuesta del servidor: Hola servidor
 ### Servidor UDP
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <arpa/inet.h>
 #include <stdio.h>
@@ -742,6 +745,7 @@ int main(void)
 ### Cliente UDP
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <arpa/inet.h>
 #include <stdio.h>
@@ -819,6 +823,7 @@ int getaddrinfo(const char *node, const char *service,
 ### Ejemplo: Cliente Moderno con `getaddrinfo()`
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <netdb.h>
 #include <stdio.h>
@@ -899,6 +904,7 @@ int main(int argc, char *argv[])
 ### Opción 1: Fork (Multiproceso)
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <arpa/inet.h>
 #include <signal.h>
@@ -1004,6 +1010,7 @@ int main(void)
 ### Opción 2: Threads (Multihilo)
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <arpa/inet.h>
 #include <pthread.h>
@@ -1105,6 +1112,7 @@ Para manejar múltiples conexiones sin threads ni procesos.
 ### Servidor con `select()`
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <arpa/inet.h>
 #include <stdio.h>
@@ -1431,6 +1439,7 @@ adoptar un esquema defensivo estricto:
 #### Ejemplo de Validación y Cierre Simétrico
 
 :::{code-block}c
+:class: dropdown
 :linenos:
 #include <errno.h>
 #include <netinet/in.h>
@@ -1499,6 +1508,7 @@ Un ejemplo de protocolo personalizado para un chat.
 ### Servidor de Chat
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <arpa/inet.h>
 #include <stdio.h>
@@ -1703,6 +1713,7 @@ ssize_t enviar_completo(int sockfd, const void *buf, size_t len)
 ## Ejemplo Avanzado: Servidor HTTP Minimalista
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <arpa/inet.h>
 #include <stdio.h>

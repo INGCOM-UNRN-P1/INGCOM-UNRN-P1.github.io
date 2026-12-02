@@ -18,7 +18,8 @@ subtitle: 'Algoritmos canónicos, contadores de operaciones y benchmarking frent
 (capitulo-busqueda-ordenamiento)=
 # Búsqueda, ordenamiento y medición empírica
 
-```c
+```{code-block} c
+:class: dropdown
 #include <stdio.h>
 #include <stdint.h>
 #include <inttypes.h>

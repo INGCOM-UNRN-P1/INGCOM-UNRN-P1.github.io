@@ -608,6 +608,7 @@ altere variables del llamador y "retorne" resultados de manera indirecta,
 debemos emplear punteros en el rol de **parámetros de salida**.
 
 :::{code-block}c
+:class: dropdown
 :linenos:
 #include <stdio.h>
 // 'resultado' es un parámetro de salida (puntero)
@@ -1235,6 +1236,7 @@ no se encuentra. La comprobación explícita contra `NULL` sigue la regla
 4.  Si el lazo termina sin encontrar el valor, devolver `NULL`.
 
 :::{code-block}c
+:class: dropdown
 :linenos:
 #include <stddef.h> // Para NULL y size_t
 #include <stdio.h>
@@ -1337,6 +1339,7 @@ paso.
 3.  Dentro del lazo, copiá el valor y luego incrementá **ambos** punteros.
 
 :::{code-block}c
+:class: dropdown
 :linenos:
 #include <stddef.h> // Para size_t
 #include <stdio.h>

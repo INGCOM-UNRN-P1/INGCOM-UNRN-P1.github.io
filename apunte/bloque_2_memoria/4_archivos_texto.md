@@ -445,6 +445,7 @@ int fprintf(FILE *stream, const char *formato, ...);
 #### Ejemplo de escritura completo
 
 :::{code-block}c
+:class: dropdown
 :caption: Ejemplo de escritura y gestión de errores
 :label: file-writing-example-advanced
 :linenos:
@@ -1145,6 +1146,7 @@ void rewind(FILE *stream);
 #### Ejemplo de uso
 
 :::{code-block}c
+:class: dropdown
 :caption: Uso de fseek() y ftell() para leer el último carácter
 :label: fseek-example
 :linenos:

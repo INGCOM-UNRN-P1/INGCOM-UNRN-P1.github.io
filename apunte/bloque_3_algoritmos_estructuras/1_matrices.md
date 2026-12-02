@@ -945,6 +945,7 @@ Creá funciones auxiliares para operaciones comunes, siguiendo la regla de
 claridad {ref}`0x0001h`:
 
 :::{code-block} c
+:class: dropdown
 :caption: Funciones auxiliares para matrices
 :linenos:
 void imprimir_matriz(int matriz[][MAX_COLUMNAS], size_t filas, size_t columnas)
@@ -1224,6 +1225,7 @@ highlight: [[1, 2]]
 Ejemplo de implementación:
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 #include <stdio.h>
 #include <stdlib.h>
@@ -1296,6 +1298,7 @@ zones: true
 Ejemplo de implementación:
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 #include <stdio.h>
 #include <stdlib.h>

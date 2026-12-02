@@ -128,6 +128,7 @@ para capturar estadísticas detalladas de éxito y fallos sin abortar
 inmediatamente el binario completo ante el primer error.
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <stdbool.h>
 #include <stdio.h>

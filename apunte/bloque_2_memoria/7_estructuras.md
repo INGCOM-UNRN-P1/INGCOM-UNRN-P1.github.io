@@ -974,6 +974,7 @@ de generalizar.
 ##### Implementación Completa: Gestión de Memoria en SoA
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 sistema_particulas_t *crear_sistema(size_t capacidad_inicial)
 {
@@ -1137,6 +1138,7 @@ instancias inválidas. Esto se logra mediante:
 3. **Punteros opacos:** Ocultar la implementación interna.
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 /**
  * Representa un rectángulo con lados paralelos a los ejes.
@@ -1279,6 +1281,7 @@ double distancia_al_origen = sqrt(planeta.posicion.x * planeta.posicion.x +
 Incluir metadatos en la estructura facilita la depuración y la serialización:
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 typedef enum
 {
@@ -1374,6 +1377,7 @@ como tenemos que interpretar la información contenida, para esto, se utiliza un
 **`tagged_union.c`**
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 #include <stdio.h>
 typedef enum
@@ -1484,6 +1488,7 @@ preferible, especialmente cuando cada miembro tiene propósitos o restricciones
 específicas.
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 /**
  * Representa los datos específicos de diferentes tipos de mensajes de red.
@@ -1571,6 +1576,7 @@ Para uniones etiquetadas (el patrón más común y seguro), la documentación de
 cubrir tanto la unión como la estructura contenedora:
 
 :::{code-block} c
+:class: dropdown
 :linenos:
 /**
  * Tipo de dato polimórfico que puede contener diferentes tipos de valores.

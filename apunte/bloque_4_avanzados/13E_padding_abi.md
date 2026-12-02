@@ -428,7 +428,8 @@ Calculá la diferencia de consumo de memoria RAM en megabytes.
 
 #### Solución comentada
 
-```c
+```{code-block} c
+:class: dropdown
 #include <stdio.h>
 #include <stdlib.h>
 

@@ -180,6 +180,7 @@ void pila_push(pila_t *p, int dato);
 **Archivo de Implementación (`pila.c`):**
 
 :::{code-block}c
+:class: dropdown
 :linenos:
 #include "pila.h"
 #include <assert.h>

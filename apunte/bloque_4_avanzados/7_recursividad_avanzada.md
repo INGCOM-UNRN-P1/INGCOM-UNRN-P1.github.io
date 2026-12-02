@@ -223,6 +223,7 @@ declaramos el arreglo de entrada como `const` dado que la función no modifica
 sus elementos (regla {ref}`0x3007h`).
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <stddef.h>
 #include <stdio.h>
@@ -367,6 +368,7 @@ los tamaños e índices se definen utilizando el tipo `size_t` (regla
 {ref}`0x3010h`).
 
 ```{code-block} c
+:class: dropdown
 :linenos:
 #include <stdio.h>
 #include <stdlib.h>
