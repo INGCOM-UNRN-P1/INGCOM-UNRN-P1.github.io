@@ -1111,16 +1111,18 @@ matriz[i * columnas + j] = 42;
 - Para llegar a la fila `i`, saltamos `i * columnas` elementos
 - Luego avanzamos `j` columnas dentro de esa fila
 
-:::{figure} 6/matriz_mapeo.svg
+:::{dibu}
 :label: fig-matriz-mapeo
-:align: center
-:width: 90%
+:caption: Mapeo entre la representación lógica 2D y la memoria lineal contigua: la posición `(1, 2)` queda en el índice `1 * 4 + 2 = 6`.
 
-Mapeo entre la representación lógica 2D y la memoria lineal contigua.
-
+type: matrix
+variant: mapping
+storage: heap
+name: matriz
+values: [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11]]
+trace: "1,2"
 :::
-<!-- {figure} 6/matriz_mapeo.svg -->
-<!-- {figure} 2/matriz_mapeo.svg -->
+<!-- {dibu} fig-matriz-mapeo -->
 
 ##### Liberación
 

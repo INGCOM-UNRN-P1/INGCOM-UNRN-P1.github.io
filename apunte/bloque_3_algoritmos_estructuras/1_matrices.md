@@ -130,10 +130,11 @@ secuencia, como un arreglo: `[f0c0, f0c1, f0c2, f0c3, f1c0, f1c1, ...]`.
 :caption: Disposición física contigua de una matriz 2D en memoria RAM (*Row-Major order*).
 
 type: matrix
-title: "Matriz 2D en memoria (Row-Major)"
-variant: flat
+variant: mapping
+name: mi_matriz
 values: [[1, 2, 3], [4, 5, 6]]
-showLogical: true
+showAddresses: true
+trace: "1,2"
 :::
 <!-- {dibu} fig-matriz-2d-memoria -->
 
