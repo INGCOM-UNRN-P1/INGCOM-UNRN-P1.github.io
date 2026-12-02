@@ -6,7 +6,7 @@ subtitle: 'Álgebra de Boole, operadores lógicos y de bits, y conjuntos represe
 
 > **Público**: Estudiantes de Programación Estructurada.
 >
-> **Prerrequisitos**: tipos enteros, operadores aritméticos de C y [lógica proposicional](../../guias/proposicional.md).
+> **Prerrequisitos**: tipos enteros, operadores aritméticos de C y lógica proposicional.
 >
 > **Objetivos**:
 > 1. Traducir proposiciones lógicas a expresiones idiomáticas en C y simplificarlas mediante las leyes del álgebra de Boole.
