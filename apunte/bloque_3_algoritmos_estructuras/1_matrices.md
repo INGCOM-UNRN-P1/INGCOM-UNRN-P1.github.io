@@ -1178,6 +1178,7 @@ FIN FUNCIÓN
 :::
 <!-- {code-block}pseudocode -->
 
+(matrices-dinamicas-en-el-heap)=
 ### Matrices Dinámicas en el Heap
 
 Cuando las dimensiones de una matriz no se conocen en tiempo de compilación y no

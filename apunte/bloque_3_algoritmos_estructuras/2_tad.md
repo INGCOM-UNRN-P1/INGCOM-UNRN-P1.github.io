@@ -2893,12 +2893,6 @@ TAD (Tipo Abstracto de Datos)
 : Modelo matemático para tipos de datos definidos por su comportamiento y
 operaciones.
 
-Pila (Stack)
-: Estructura de datos LIFO.
-
-Cola (Queue)
-: Estructura de datos FIFO.
-
 Encapsulación
 : Ocultamiento de la representación de datos del cliente.
 

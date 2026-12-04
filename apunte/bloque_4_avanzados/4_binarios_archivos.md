@@ -519,9 +519,6 @@ Al volver a abrir el archivo en otra ejecución o en otra máquina, esa direcci�
 
 `ftell`
 : Retorna la posición actual (offset en bytes desde el inicio) del cursor dentro del flujo de archivo.
-
-Endianness
-: Ordenamiento de los bytes que componen una palabra numérica multibyte en la arquitectura del microprocesador (Little-endian vs Big-endian).
 :::
 
 ## Síntesis y Resumen
