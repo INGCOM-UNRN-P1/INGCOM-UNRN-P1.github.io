@@ -2,7 +2,7 @@
 title: "Manual de Referencia: nostromo"
 subtitle: "Nostromo — Sandbox de Ejecución Segura en Linux con Bubblewrap y Test Runner"
 author: "Cátedra de Algoritmos y Programación"
-date: "2026-08-31"
+date: "2026-12-04"
 ---
 
 (manual-nostromo)=
@@ -10,12 +10,12 @@ date: "2026-08-31"
 
 :::{note} Resumen Técnico del Satélite
 
-**Rol en el ecosistema:** Ejecución confinada y segura de binarios C en
+**Versión documentada:** `2027-A.0` (`2026-12-02`) · **Rol en el ecosistema:** Ejecución confinada y segura de binarios C en
 contenedores ligeros sin privilegios mediante Bubblewrap (`bwrap`) y cuotas
 `setrlimit`. Control estricto de tiempo de pared (`--timeout`), tiempo de CPU,
 memoria RAM máxima (`--memory`), límite de escritura a disco (16 MB) y evaluación
 automatizada de suites de casos de prueba `.in` / `.out` con diagnóstico forense
-integrado de crashes vía `hal`.
+integrado de fallas vía `hal`.
 
 :::
 <!-- {note} Resumen Técnico del Satélite -->
@@ -27,11 +27,11 @@ integrado de crashes vía `hal`.
 
 Durante el aprendizaje de la programación en C, los programas desarrollados por
 los estudiantes suelen incurrir en condiciones de falla críticas:
-- Bucles infinitos que congelan la terminal y saturan el 100% de los núcleos de
+- Lazos infinitos que congelan la terminal y saturan el 100% de los núcleos de
   la CPU.
 - Fugas o peticiones desmedidas de memoria que activan el *Out-Of-Memory Killer*
   (OOM) del kernel de Linux, cerrando aplicaciones del sistema operativo.
-- Bucles de impresión descontrolados que llenan el almacenamiento en disco en
+- Lazos de impresión descontrolados que llenan el almacenamiento en disco en
   pocos segundos.
 - Accesos no controlados o accidentales al sistema de archivos del usuario.
 
@@ -65,9 +65,9 @@ Los principios rectores de `nostromo` son:
 
 ::::{important}
 
-En sistemas Linux, el aislamiento fuerte de `nostromo` depende de los binarios
-nativos de **Bubblewrap** (`bwrap`). Verificá instalar los paquetes del sistema
-antes de invocar la herramienta.
+`nostromo` requiere **Python $\ge 3.11$**. En sistemas Linux, el aislamiento
+fuerte depende además de los binarios nativos de **Bubblewrap** (`bwrap`).
+Verificá instalar los paquetes del sistema antes de invocar la herramienta.
 
 ::::
 <!-- {important} -->
@@ -132,7 +132,7 @@ sudo dnf install -y \
 
 ``` bash
 # Nota: Bubblewrap es exclusivo de Linux (namespaces de kernel).
-# En macOS o entornos BSD se utiliza la degradación por timeout y límites de proceso.
+# En macOS o entornos BSD se utiliza la degradación por tiempo límite y límites de proceso.
 brew install gcc python uv
 ```
 <!-- bash -->
@@ -149,7 +149,7 @@ sudo apt install -y bubblewrap gcc
 
 # En el Entorno Portable (MSYS2 UCRT64):
 # Bubblewrap no existe en la API Win32 nativa. nostromo ejecuta los binarios
-# acotados por el timeout y resuelve automáticamente los ejecutables .exe.
+# acotados por tiempo límite y resuelve automáticamente los ejecutables .exe.
 ```
 <!-- {code-block} bash -->
 
@@ -233,10 +233,13 @@ nostromo doctor
 <!-- {code-block} bash -->
 
 #### Componentes Verificados por `nostromo doctor`:
-- **Bubblewrap (`bwrap`)**: Comprueba que el binario `bwrap` esté en el `$PATH`
-  y pueda crear namespaces de usuario. En distribuciones con AppArmor
-  restrictivo (como Ubuntu $\ge 23.10$), verifica si los *unprivileged user
-  namespaces* están permitidos.
+- **Python Runtime**: Versión $\ge 3.11$.
+- **Bubblewrap (`bwrap`) y chequeo real `bwrap_funciona`**: Comprueba no solo
+  que `bwrap` esté en el `$PATH`, sino que arranque realmente creando namespaces
+  de usuario sin privilegios (importante en distribuciones con AppArmor
+  restrictivo como Ubuntu $\ge 23.10$). En Windows, donde `bwrap` no existe de
+  forma nativa, su ausencia se reporta como `ADVERTENCIA` (no `ERROR`) y
+  `nostromo doctor` retorna `0`.
 - **`python3` del sistema**: Revisa la disponibilidad de un intérprete en
   `/usr/bin/python3` o `/bin/python3`, necesario para el lanzador interno de
   medición de CPU y memoria (`rusage`).
@@ -248,9 +251,9 @@ nostromo doctor
 
 | Alerta de `nostromo doctor` | Causa Raíz | Acción Correctiva Inmediata |
 | :--- | :--- | :--- |
-| `❌ Bubblewrap (bwrap) ausente` | Paquete del sistema no instalado | Ejecutá `sudo apt install bubblewrap` o `sudo pacman -S bubblewrap`. |
-| `❌ bwrap no arranca (user namespaces)` | Restricción de AppArmor o sysctl | Habilitá namespaces con `sudo sysctl -w kernel.unprivileged_userns_clone=1` o configurá la regla de AppArmor. |
-| `⚠️ Perfil de examen No disponible` | Arquitectura no soportada o falta seccomp | El modo examen solo corre en `x86_64` y `aarch64` con `bwrap` y Python de sistema disponibles. |
+| `❌ Bubblewrap (bwrap) ausente` *(en Linux)* | Paquete del sistema no instalado | Ejecutá `sudo apt install bubblewrap` o `sudo pacman -S bubblewrap`. En Windows es `ADVERTENCIA` (exit `0`). |
+| `❌ bwrap no arranca (user namespaces)` | Falló la prueba real `bwrap_funciona` por AppArmor o sysctl | Habilitá namespaces con `sudo sysctl -w kernel.unprivileged_userns_clone=1` o configurá la regla de AppArmor. |
+| `⚠️ Perfil de examen No disponible` | Arquitectura no soportada o falta seccomp | El modo examen solo corre en `x86_64` y `aarch64` con `bwrap` operativo y Python de sistema disponibles. |
 
 ---
 
@@ -306,7 +309,7 @@ nostromo run ./bin/calculadora 10 20
 ```
 
 ``` text
-[bold green]--- STDOUT ---[/bold green]
+--- STDOUT ---
 El resultado es: 30
 ```
 
@@ -315,9 +318,9 @@ Si el programa colapsa por una división por cero:
 nostromo run ./bin/calculadora 10 0
 ```
 ``` text
-[bold yellow]--- STDERR ---[/bold yellow]
-[red][/red]
-[bold red]Terminado con señal / error: FPE (12.4 ms, CPU: 820 μs, RSS: 3840 KB)[/bold red]
+--- STDERR ---
+
+Terminado con señal / error: FPE (12.4 ms, CPU: 820 μs, RSS: 3840 KB)
 ```
 
 ---
@@ -350,10 +353,19 @@ nostromo test <binario> <directorio_de_casos> [BANDERAS]
   Repetible para múltiples filtros.
 - `--etiqueta <tag>`: Ejecuta únicamente los casos marcados con dicha etiqueta en
   su archivo auxiliar `<nombre>.tags`.
-- `--no-hal`: Desactiva el diagnóstico forense automático de crashes con HAL.
+- `--aislamiento <estandar|examen>`: Aplica el mismo perfil de sandbox que en
+  `nostromo run` a cada caso de la suite (`estandar` por defecto; `examen` para
+  confinamiento estricto sin red ni degradación).
+- `--no-hal`: Desactiva el diagnóstico forense automático de fallas con HAL.
 - `--md`, `--output-md`, `-o <archivo>`: Genera la sección Markdown estructurada
   para Dredd.
 - `--json`: Emite el reporte consolidado en JSON.
+
+Ante cada discrepancia (`FAIL (DIFF)`), `nostromo test` genera una **diferencia
+pedagógica detallada** que señala la línea y columna exacta de la primera
+divergencia, visibiliza espacios en blanco (`·`) y tabulaciones (`→`), distingue
+diferencias solo de mayúsculas/minúsculas o tolerancias numéricas, e informa
+explícitamente líneas faltantes o sobrantes.
 
 #### Ejemplo de Salida de Evaluación:
 ``` text
@@ -389,12 +401,13 @@ nostromo stress <binario> <archivo.in_o_directorio> [BANDERAS]
 - `--iterations`, `-n <int>`: Cantidad de iteraciones consecutivas (por defecto: `100`).
 - `--out`, `-o <archivo.out>`: Archivo de salida esperada para validar que el
   resultado sea determinista en cada ciclo.
-- `--timeout`, `-t <float>`: Timeout máximo por iteración (por defecto: `2.0s`).
+- `--timeout`, `-t <float>`: Tiempo límite máximo por iteración (por defecto: `2.0s`).
 - `--memory`, `-m <int>`: Límite de memoria por iteración (por defecto: `128 MB`).
 - `--json`: Salida en JSON.
 
 `nostromo stress` compara el consumo de memoria RSS inicial contra el final. Si
-la memoria crece persistentemente por encima del 50% con respecto al inicio,
+la memoria crece persistentemente por encima del **50%** con respecto al inicio
+**y** el incremento absoluto supera los **1024 KB** (`rss_final - rss_inicial > 1024`),
 emite la advertencia `⚠️ Posible fuga detectada`.
 
 ---
@@ -448,12 +461,13 @@ Dentro del contenedor se aplican límites estrictos por llamada al sistema:
 - **Límite de Memoria (`RLIMIT_AS` y `RLIMIT_DATA`)**: Aplica la cuota
   `memoria_mb * 1024 * 1024`. Todo desborde en peticiones `malloc()` o `brk()`
   falla inmediatamente con `ENOMEM` en lugar de congelar el equipo.
-  - *Compatibilidad con AddressSanitizer*: Si el binario fue compilado con
-    `libasan` / `-fsanitize=address`, `nostromo` detecta los símbolos de ASan y
-    preserva `RLIMIT_AS`, evitando colisiones con la asignación masiva de
+  - *Compatibilidad con AddressSanitizer / UBSan*: `nostromo` inspecciona el
+    binario por bloques para detectar de forma robusta la presencia de
+    `libasan` / `-fsanitize=address` y `libubsan` / `-fsanitize=undefined` y
+    preservar `RLIMIT_AS`, evitando colisiones con la asignación masiva de
     *Shadow Memory* de Clang/GCC.
 - **Límite de Tamaño de Archivo (`RLIMIT_FSIZE`)**: Fijado en 16 Megabytes. Si un
-  alumno entra en un bucle que imprime millones de caracteres con `printf()` o
+  alumno entra en un lazo que imprime millones de caracteres con `printf()` o
   escribe a un archivo en disco, el kernel interrumpe el proceso con la señal
   `SIGXFSZ` (`FILE_SIZE_LIMIT`).
 - **Core Dumps Gigantes (`RLIMIT_CORE`)**: Se configura en `(0, 0)` durante las
@@ -475,7 +489,7 @@ invocado con `python3 -S -E` dentro de un montaje temporal.
   crítica (`SEGFAULT`, `ABORT`, `FPE`), `nostromo` convoca automáticamente a
   `hal run <binario>` para desensamblar el fallo y emitir la causa raíz:
   ``` text
-  💥 Crash detectado en 'caso_limite'
+  💥 Falla detectada en 'caso_limite'
   ┌────────────────────────────────────────────────────────────────────────┐
   │ Diagnóstico Forense de HAL:                                            │
   │ Desreferencia de puntero NULL en matriz.c:42                           │
@@ -526,9 +540,9 @@ Si necesitás que un script reciba directamente el retorno del programa:
 (manual-nostromo-tutorial)=
 ## 4. Tutorial Paso a Paso con Ejemplos Reales
 
-### Flujo 1: Confinamiento de un Bucle Infinito
+### Flujo 1: Confinamiento de un Lazo Infinito
 
-Supongamos que tenés un programa `src/bucle.c` con un lazo sin condición de
+Supongamos que tenés un programa `src/lazo.c` con un lazo sin condición de
 corte:
 
 ```{code-block} c
@@ -549,8 +563,8 @@ int main(void) {
 Compilalo y ejecutalo bajo `nostromo` acotándolo a 1.5 segundos:
 
 ```{code-block} bash
-gcc -O0 src/bucle.c -o bin/bucle
-nostromo run ./bin/bucle --timeout 1.5
+gcc -O0 src/lazo.c -o bin/lazo
+nostromo run ./bin/lazo --timeout 1.5
 ```
 <!-- {code-block} bash -->
 
@@ -696,7 +710,7 @@ TEST_DIR    ?= testcases
 TIMEOUT     ?= 2.0
 MEMORY_MB   ?= 64
 
-# Ejecución segura individual protegida ante bucles y fugas
+# Ejecución segura individual protegida ante lazos y fugas
 run-safe: $(TARGET)
 	@echo "=== [NOSTROMO] Ejecutando $(TARGET) en Sandbox ($(TIMEOUT)s, $(MEMORY_MB)MB) ==="
 	nostromo run $(TARGET) --timeout $(TIMEOUT) --memory $(MEMORY_MB)
@@ -738,9 +752,12 @@ El motor de `nostromo` integra componentes de bajo nivel de Linux:
 3. **Mapeador de Señales**: Traduce códigos de salida de terminación del kernel
    ($128 + \text{señal}$) en diagnósticos claros: `SEGFAULT` (11), `ABORT` (6),
    `FPE` (8), `CPU_LIMIT` (24) o `FILE_SIZE_LIMIT` (25).
-4. **Normalizador y Evaluador Diff**: Normaliza retornos de carro (`\r\n` a `\n`),
-   elimina espacios en blanco superfluos al final de las líneas y aplica
-   comparación con tolerancia epsilon si fue solicitada.
+4. **Normalizador y Evaluador Diff Pedagógico**: Normaliza retornos de carro
+   (`\r\n` a `\n`), elimina espacios en blanco superfluos al final de las
+   líneas, aplica comparación con tolerancia epsilon si fue solicitada y reporta
+   diferencias pedagógicas detalladas (línea y columna exacta, espacios `·`,
+   tabulaciones `→`, mayúsculas, diferencias numéricas y líneas
+   faltantes/sobrantes).
 
 ---
 
@@ -806,5 +823,24 @@ print(f"Salida: {stdout.strip()}")
 ```
 <!-- {code-block} python -->
 
-Para más detalles sobre la creación de reglas y extensiones, consultá la
-[Guía de Extensión y Creación de Plugins](ripley.md).
+Cuando necesitás aislar una herramienta del sistema (por ejemplo el compilador
+`gcc` durante un autograder) con directorios explícitos de lectura y escritura,
+usá `ejecutar_comando_aislado(...)`:
+
+```{code-block} python
+from pathlib import Path
+from nostromo.core.sandbox import ejecutar_comando_aislado
+
+res = ejecutar_comando_aislado(
+    cmd=["gcc", "-std=c11", "-Wall", "src/main.c", "-o", "build/app"],
+    legibles=[Path("src")],
+    escribibles=[Path("build")],
+    directorio=Path("."),
+    timeout_segundos=20.0,
+    memoria_mb=1024,
+)
+```
+<!-- {code-block} python -->
+
+Para más detalles sobre la orquestación de satélites y plugins en el ecosistema,
+consultá el [Manual de Referencia de Ripley (orquestador y sistema de plugins)](ripley.md).

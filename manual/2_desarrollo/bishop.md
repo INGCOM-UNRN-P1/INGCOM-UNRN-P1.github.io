@@ -2,7 +2,7 @@
 title: "Manual de Referencia: bishop"
 subtitle: "Bishop — Visualizador Pedagógico de Memoria Stack & Heap en ASCII, HTML y Mermaid"
 author: "Cátedra de Algoritmos y Programación"
-date: "2026-08-31"
+date: "2026-12-04"
 ---
 
 (manual-bishop)=
@@ -10,7 +10,7 @@ date: "2026-08-31"
 
 :::{note} Resumen Técnico del Satélite
 
-**Rol en el ecosistema:** Inspección dinámica de memoria en tiempo de ejecución para código C mediante GDB y DWARF: renderiza marcos de pila (Stack Frames), variables locales, referencias de punteros y bloques del Heap. Genera trazas paso a paso navegables en HTML («Python Tutor para C»), diagramas estructurales de TDAs (listas y árboles) en Mermaid y Typst, esquemas de alineación de `struct` (layout) y auditorías automatizadas de fugas y punteros colgantes.
+**Versión documentada:** `2027-A.0` (`2026-12-02`) · **Rol en el ecosistema:** Inspección dinámica de memoria en tiempo de ejecución para código C mediante la API Python de GDB y símbolos DWARF: renderiza marcos de pila (Stack Frames), variables locales, referencias de punteros y bloques del Heap. Genera trazas paso a paso navegables en HTML («Python Tutor para C»), diagramas estructurales de TDAs (listas y árboles) en Mermaid y Typst, esquemas de alineación de `struct` (layout), scripts interactivos para GDB (`gdb-script`) y auditorías automatizadas de fugas y punteros colgantes.
 
 :::
 <!-- {note} Resumen Técnico del Satélite -->
@@ -22,7 +22,7 @@ date: "2026-08-31"
 
 La herramienta **`bishop`** forma parte del ecosistema oficial de software de la cátedra de Programación 1 (UNRN). Su diseño atiende a la dificultad pedagógica más pronunciada en la materia: comprender el modelo de memoria de C, la dirección de crecimiento del stack, el ciclo de vida de los punteros y la memoria dinámica reservada en el heap.
 
-1. **Evidencia Técnica Directa**: Todo dato visualizado proviene de la memoria real del proceso instrumentado bajo el depurador GDB con símbolos DWARF `-g3`.
+1. **Evidencia Técnica Directa**: Todo dato visualizado proviene de la memoria real del proceso instrumentado bajo la API Python de GDB con símbolos DWARF `-g -O0`.
 2. **Acción Correctiva Concreta**: Cada puntero huérfano, solapamiento de buffer o dangling pointer se señala con su dirección hexadecimal exacta y la variable culpable.
 3. **Autonomía del Estudiante**: Permite «ver» la memoria paso a paso en el navegador o en la propia terminal, sin necesidad de comandos crípticos de GDB.
 4. **Objetividad Docente**: Estandariza la evaluación de manejo de punteros y memoria dinámica en Dredd y Ripley.
@@ -34,7 +34,7 @@ La herramienta **`bishop`** forma parte del ecosistema oficial de software de la
 
 ::::{important}
 
-Para proveer la reproducibilidad técnica de la cátedra, verificá instalar las dependencias nativas del sistema operativo antes de instalar el paquete Python. `bishop` requiere obligatoriamente `gcc` y `gdb`.
+Para proveer la reproducibilidad técnica de la cátedra, verificá contar con **Python $\ge 3.11$** e instalar las dependencias nativas del sistema operativo antes de instalar el paquete Python. `bishop` requiere únicamente `gcc` y `gdb` (con soporte Python) como binarios del sistema.
 
 ::::
 <!-- {important} -->
@@ -50,45 +50,26 @@ Instalá los paquetes del sistema requeridos según tu distribución o entorno:
 ```{code-block} bash
 :linenos:
 sudo apt update && sudo apt install -y \
-    build-essential \
     gcc \
     gdb \
-    valgrind \
-    clang-format \
-    libclang-dev \
-    bubblewrap \
-    typst \
-    graphviz \
     python3-pip \
     python3-venv
-
 ```
-<!-- {code-block} bash -->
 
 :::
-<!-- {tab-item} Ubuntu / Debian -->
 
 :::{tab-item} Arch Linux / Manjaro
 
 ```{code-block} bash
 :linenos:
 sudo pacman -S --needed \
-    base-devel \
     gcc \
     gdb \
-    valgrind \
-    clang \
-    bubblewrap \
-    typst \
-    graphviz \
     python-pip \
     uv
-
 ```
-<!-- {code-block} bash -->
 
 :::
-<!-- {tab-item} Arch Linux / Manjaro -->
 
 :::{tab-item} Fedora / RHEL
 
@@ -96,47 +77,32 @@ sudo pacman -S --needed \
 :linenos:
 sudo dnf install -y \
     gcc \
-    gcc-c++ \
     gdb \
-    valgrind \
-    clang-tools-extra \
-    bubblewrap \
-    typst \
-    graphviz \
     python3-pip
-
 ```
-<!-- {code-block} bash -->
 
 :::
-<!-- {tab-item} Fedora / RHEL -->
 
 :::{tab-item} macOS (Homebrew)
 
-``` bash
-brew install gcc gdb clang-format typst graphviz uv
+```{code-block} bash
+brew install gcc gdb uv
 ```
-<!-- bash -->
 
 :::
-<!-- {tab-item} macOS (Homebrew) -->
 
 :::{tab-item} Windows (WSL2 Recomendado / MSYS2)
 
 ```{code-block} bash
 :linenos:
 # En WSL2 (Ubuntu): utilizar los paquetes de Ubuntu/Debian arriba.
-# En MSYS2 MINGW64:
+# En MSYS2 UCRT64:
 pacman -S --needed \
-    mingw-w64-x86_64-gcc \
-    mingw-w64-x86_64-gdb \
-    mingw-w64-x86_64-clang-tools-extra
-
+    mingw-w64-ucrt-x86_64-gcc \
+    mingw-w64-ucrt-x86_64-gdb
 ```
-<!-- {code-block} bash -->
 
 :::
-<!-- {tab-item} Windows (WSL2 Recomendado / MSYS2) -->
 
 ::::
 <!-- {tab-set} -->
@@ -145,49 +111,46 @@ pacman -S --needed \
 
 ### 2.2 Métodos de Instalación de `bishop`
 
-Instalá `bishop` mediante cualquiera de los siguientes métodos estándar:
+Instalá `bishop` mediante cualquiera de los siguientes métodos estándar. Si querés que `bishop` delegue la compilación en `daedalus` como biblioteca del ecosistema, incluí el extra opcional `[ecosistema]` (sin ese extra usa el fallback directo con `gcc -g -O0 -std=c11 ... -lm`):
 
 ::::{tab-set}
 
 :::{tab-item} uv tool (Recomendado)
 
-``` bash
-# Instalación aislada de alta velocidad desde el repositorio oficial:
+```{code-block} bash
+# Instalación aislada desde el repositorio oficial:
 uv tool install git+https://github.com/INGCOM-UNRN-P1/bishop
 
-# O en modo editable dentro del clon local del repositorio:
-uv tool install . --editable
+# Con integración opcional del ecosistema (daedalus):
+uv tool install "bishop[ecosistema] @ git+https://github.com/INGCOM-UNRN-P1/bishop"
 ```
-<!-- bash -->
 
 :::
-<!-- {tab-item} uv tool (Recomendado) -->
 
 :::{tab-item} pip / venv
 
-``` bash
-# Crear y activar un entorno virtual
+```{code-block} bash
+# Crear y activar un entorno virtual (Python >= 3.11)
 python3 -m venv .venv
 source .venv/bin/activate
 
-# Instalar en modo editable para desarrollo
-pip install -e .
+# Instalar desde el repositorio oficial
+pip install git+https://github.com/INGCOM-UNRN-P1/bishop
+
+# O con el extra opcional [ecosistema] (daedalus):
+pip install "bishop[ecosistema] @ git+https://github.com/INGCOM-UNRN-P1/bishop"
 ```
-<!-- bash -->
 
 :::
-<!-- {tab-item} pip / venv -->
 
 :::{tab-item} pipx
 
-``` bash
+```{code-block} bash
 # Instalación global aislada en tu PATH
 pipx install git+https://github.com/INGCOM-UNRN-P1/bishop
 ```
-<!-- bash -->
 
 :::
-<!-- {tab-item} pipx -->
 
 ::::
 <!-- {tab-set} -->
@@ -219,9 +182,9 @@ bishop doctor
 <!-- {code-block} bash -->
 
 #### Componentes Auditados por el Diagnóstico:
-- **Python Runtime**: Versión $\ge 3.10$.
-- **Compilador GCC**: Presencia en `PATH` para compilar código fuente con `-g3` e instrumentación de memoria.
-- **Depurador GDB**: Presencia en `PATH` y soporte de API Python interna para inspección de memoria en tiempo de ejecución.
+- **Python Runtime**: Versión $\ge 3.11$.
+- **Compilador GCC**: Presencia en `PATH` para compilar código fuente con `-g -O0` (fallback `gcc -g -O0 -std=c11 ... -lm`).
+- **Depurador GDB**: Presencia en `PATH` y soporte de API Python interna (único motor de inspección dinámica de memoria; si no está disponible, `bishop` cae a dibujo estático del fuente emitiendo un aviso por `stderr`).
 
 Podés solicitar el informe en JSON estructurado:
 
@@ -237,7 +200,7 @@ bishop doctor --json
 
 ::::{important} Regla Fundamental de Entrada
 
-`bishop` inspecciona **archivos de código fuente C** (`.c` o `.h`), **NO binarios precompilados**. Si le pasás un binario compilado (ej: `./bin/programa`), `bishop` abortará de inmediato con error explicando que necesita el archivo fuente para compilarlo internamente con los símbolos de depuración DWARF completos (`-g3 -O0`).
+`bishop` inspecciona **archivos de código fuente C** (`.c` o `.h`), **NO binarios precompilados**. Si le pasás un binario compilado (ej: `./bin/programa`), `bishop` abortará de inmediato con error explicando que necesita el archivo fuente para compilarlo internamente con símbolos de depuración DWARF (`-g -O0`).
 
 ::::
 <!-- {important} -->
@@ -246,27 +209,28 @@ bishop doctor --json
 
 | Subcomando | Propósito y Efecto |
 | :--- | :--- |
-| `bishop trace <fuente.c>` | Traza la ejecución del programa y renderiza el estado vivo del Stack y Heap. |
+| `bishop trace <fuente.c> [ARGUMENTOS...]` | Traza la ejecución del programa (pasando argumentos opcionales a `argv`) y renderiza el estado vivo del Stack y Heap. |
 | `bishop diagram <fuente.c\|datos.json>` | Genera diagramas de memoria o de TDAs (árboles y listas) en Mermaid, Typst o ASCII. |
-| `bishop layout <archivo.c\|.h>` | Visualiza el layout byte a byte de un `struct`, destacando el relleno de alineación (*padding*). |
-| `bishop audit <fuente.c>` | Audita anomalías críticas: punteros colgantes (*dangling*), fugas de memoria y solapamientos. |
-| `bishop ascii <fuente.c>` | Muestra marcos de Stack y relaciones de punteros con flechas ASCII en terminal. |
-| `bishop beginner <fuente.c>` | Modo simplificado para principiantes con descripciones en lenguaje natural rioplatense. |
-| `bishop heap <fuente.c>` | Auditoría exclusiva del Heap: bloques activos, tamaños y punteros asociados. |
-| `bishop heap-map <fuente.c>` | Mapa visual de fragmentación del Heap (bloques libres vs ocupados). |
-| `bishop diff <fuente.c>` | Compara la memoria antes y después de una invocación de función. |
-| `bishop snapshot <fuente.c>` | Captura una instantánea exacta de memoria en un número de línea específico. |
-| `bishop report <fuente.c>` | Genera la sección Markdown para integración con Dredd. |
-| `bishop doctor` | Verifica las dependencias operativas del entorno (Python, GCC, GDB). |
+| `bishop layout <archivo.c\|.h>` | Visualiza el layout byte a byte de un `struct`, destacando el relleno de alineación (*padding*) según `--abi`. |
+| `bishop audit <fuente.c>` | Audita anomalías críticas: punteros colgantes (*dangling*), fugas de memoria y solapamientos (admite `--json`). |
+| `bishop ascii <fuente.c>` | Muestra marcos de Stack y relaciones de punteros con flechas ASCII en terminal (admite `--json`). |
+| `bishop beginner <fuente.c>` | Modo simplificado para principiantes con descripciones en lenguaje natural rioplatense (admite `--json`). |
+| `bishop heap <fuente.c>` | Auditoría exclusiva del Heap: bloques activos, tamaños y punteros asociados (admite `--json`). |
+| `bishop heap-map <fuente.c>` | Mapa visual de fragmentación del Heap (bloques libres vs ocupados; admite `--json`). |
+| `bishop diff <fuente.c>` | Compara la memoria antes y después de una invocación de función (admite `--json`). |
+| `bishop snapshot <fuente.c>` | Captura una instantánea exacta de memoria en un número de línea específico (admite `--json`). |
+| `bishop report <fuente.c>` | Genera la sección Markdown para integración con Dredd (admite `--json`). |
+| `bishop gdb-script` | Imprime la ruta a `gdb_memoria.py` para cargarlo en GDB con `source` (comandos `bishop-seguir` y `bishop-memoria`). |
+| `bishop doctor` | Verifica las dependencias operativas del entorno (Python $\ge 3.11$, GCC, GDB con Python). |
 
 ---
 
 ### 3.2 Subcomando `bishop trace`
 
-Ejecuta el código fuente instrumentado bajo GDB y renderiza la memoria.
+Ejecuta el código fuente instrumentado bajo GDB y renderiza la memoria. Admite argumentos posicionales `[ARGUMENTOS...]` que se reenvían como `argv` al programa trazado:
 
 ```{code-block} bash
-bishop trace ejercicio.c
+bishop trace ejercicio.c -- arg1 arg2
 ```
 <!-- {code-block} bash -->
 
@@ -305,17 +269,17 @@ bishop trace tp1.c --html traza.html
 ```
 <!-- {code-block} bash -->
 
-#### Diagnóstico Forense de Crashes con `--hasta-falla`
+#### Diagnóstico Forense de Fallas con `--hasta-falla`
 
-Cuando un programa termina abruptamente con `Segmentation fault` tras ejecutar un bucle extenso, una traza normal guardaría únicamente los primeros 300 pasos y se perdería el momento de la caída.
+Cuando un programa termina abruptamente con `Segmentation fault` tras ejecutar un lazo extenso, una traza normal guardaría únicamente los primeros 300 pasos y se perdería el momento de la caída.
 
 Con `--hasta-falla`, `bishop` ejecuta el programa en **dos pasadas idénticas**:
 - En la primera pasada, cuenta los pasos totales hasta la señal fatal (`SIGSEGV`, `SIGABRT`).
 - En la segunda pasada, guarda la ventana final de los últimos `--max-steps` pasos previos a la muerte del proceso.
-- La página web abre automáticamente en el paso exacto del crash y resalta la instrucción que provocó la falta.
+- La página web abre automáticamente en el paso exacto de la falla y resalta la instrucción que provocó la falta.
 
 ```{code-block} bash
-bishop trace algoritmo_roto.c --hasta-falla --html crash.html
+bishop trace algoritmo_roto.c --hasta-falla --html falla.html
 ```
 <!-- {code-block} bash -->
 
@@ -361,12 +325,14 @@ bishop diagram arbol.c --tda arbol --raiz raiz_arbol --formato typst -o arbol.ty
 ```
 <!-- {code-block} bash -->
 
-También podés alimentar `bishop diagram` directamente con un archivo `.json` descriptivo sin compilar código C:
+También podés alimentar `bishop diagram` directamente con un archivo `.json` descriptivo sin compilar código C. Para `--tda arbol`, el nodo raíz se representa directamente como objeto:
 
 ```{code-block} json
-{"nombre": "arbol", "raiz": {"dato": 10, "izq": {"dato": 5}, "der": {"dato": 15}}}
+{"dato": 8, "izq": {"dato": 3, "izq": null, "der": null}, "der": null}
 ```
 <!-- {code-block} json -->
+
+Para `--tda lista`, podés pasar un arreglo directo (`[1, 2, 3]`) o un objeto con lista doblemente enlazada (`{"valores": [1, 2, 3], "doble": true}`).
 
 Invocalo así:
 
@@ -379,15 +345,16 @@ bishop diagram datos.json --tda arbol --formato mermaid
 
 ### 3.5 Subcomando `bishop layout`
 
-Inspecciona la disposición en memoria física byte a byte de un `struct` en C, calculando el relleno de alineación (*padding*) introducido por la arquitectura (x86_64 o ARM):
+Inspecciona la disposición en memoria física byte a byte de un `struct` en C, calculando el relleno de alineación (*padding*) según la ABI elegida:
 
 ```{code-block} bash
-bishop layout registros.h --struct Alumno --formato ascii
+bishop layout registros.h --struct Alumno --abi x86_64 --formato ascii
 ```
 <!-- {code-block} bash -->
 
 #### Opciones de Layout
 - `-s, --struct <nombre>`: Nombre de la estructura a inspeccionar (obligatorio si el archivo define varios structs).
+- `--abi <abi>`: Arquitectura/ABI de referencia para calcular tamaños y alineación. Valores admitidos: `x86_64`, `x86_64-windows`, `i386`, `aarch64`, `riscv64`.
 - `-f, --formato <mermaid|typst|ascii>`: Formato del esquema visual (por defecto: `mermaid`).
 - `--por-fila <N>`: Número de bytes mostrados por fila (por defecto: 8 bytes).
 - `-o, --output <path>`: Guarda el esquema en un archivo de salida.
@@ -396,7 +363,7 @@ bishop layout registros.h --struct Alumno --formato ascii
 
 ### 3.6 Subcomando `bishop audit`
 
-Ejecuta una auditoría estricta de memoria sobre el código C e informa anomalías:
+Ejecuta una auditoría estricta de memoria sobre el código C e informa anomalías (admite `--json` para consumo automatizado):
 
 1. **Punteros Colgantes (*Dangling Pointers*)**: Punteros que siguen apuntando a bloques del Heap ya liberados con `free()`, o a variables locales de funciones que ya retornaron.
 2. **Bloques Huérfanos (*Memory Leaks*)**: Bloques de memoria asignados dinámicamente que perdieron todo puntero de referencia en el stack.
@@ -412,14 +379,18 @@ Si se detectan anomalías, `bishop audit` sale con código de retorno `1`. Si la
 
 ---
 
-### 3.7 Subcomandos Auxiliares de Inspección
+### 3.7 Subcomandos Auxiliares de Inspección y `bishop gdb-script`
 
-- **`bishop ascii <fuente.c> [-b corte]`**: Dibuja en la terminal el stack y el heap con caracteres de caja ANSI y flechas ASCII.
-- **`bishop beginner <fuente.c> [-b corte]`**: Ofrece una narración pedagógica para principiantes explicando qué variable contiene qué valor y qué significa cada dirección.
-- **`bishop heap <fuente.c> [-b corte]`**: Imprime una tabla Rich detallando cada bloque dinámico reservado, su tamaño en bytes y qué puntero lo referencia.
-- **`bishop heap-map <fuente.c> [-b corte]`**: Renderiza un mapa de caracteres que visualiza la fragmentación del montículo.
-- **`bishop diff <fuente.c> -a <linea_antes> -d <linea_despues>`**: Calcula el delta de memoria producido por una función: marcos de pila creados y destruidos, bytes asignados en el heap y bloques liberados.
-- **`bishop snapshot <fuente.c> -l <linea>`**: Captura y muestra el estado de la memoria detenido exactamente en la línea indicada.
+Todos los subcomandos de inspección abajo admiten la bandera `--json` para emitir el resultado estructurado:
+
+- **`bishop ascii <fuente.c> [-b corte] [--json]`**: Dibuja en la terminal el stack y el heap con caracteres de caja ANSI y flechas ASCII.
+- **`bishop beginner <fuente.c> [-b corte] [--json]`**: Ofrece una narración pedagógica para principiantes explicando qué variable contiene qué valor y qué significa cada dirección.
+- **`bishop heap <fuente.c> [-b corte] [--json]`**: Imprime una tabla Rich detallando cada bloque dinámico reservado, su tamaño en bytes y qué puntero lo referencia.
+- **`bishop heap-map <fuente.c> [-b corte] [--json]`**: Renderiza un mapa de caracteres que visualiza la fragmentación del montículo.
+- **`bishop diff <fuente.c> -a <linea_antes> -d <linea_despues> [--json]`**: Calcula el delta de memoria producido por una función: marcos de pila creados y destruidos, bytes asignados en el heap y bloques liberados.
+- **`bishop snapshot <fuente.c> -l <linea> [--json]`**: Captura y muestra el estado de la memoria detenido exactamente en la línea indicada.
+- **`bishop report <fuente.c> [-o salida.md] [--json]`**: Genera la sección Markdown para Dredd o el reporte estructurado en JSON.
+- **`bishop gdb-script`**: Imprime la ruta absoluta del script `gdb_memoria.py` empaquetado con `bishop` para cargarlo en una sesión interactiva de GDB (`source $(bishop gdb-script)`). Una vez cargado, habilita los comandos de GDB `bishop-seguir [RAIZ]` y `bishop-memoria ARCHIVO`, y permite la integración en vivo con **`jonesy`** mientras depurás paso a paso.
 
 ---
 
@@ -438,7 +409,7 @@ Si se detectan anomalías, `bishop audit` sale con código de retorno `1`. Si la
 | `0` | **Éxito**: Ejecución completada sin errores y auditoría limpia de memoria. | Todo el flujo se completó de forma determinista. |
 | `1` | **Anomalías detectadas o tipo de archivo inválido**: Se encontraron fugas o punteros colgantes en `audit`, o se pasó un binario ejecutable en lugar de un código fuente `.c`. | Pasar el archivo fuente `.c` o corregir los punteros y llamadas a `free()`. |
 | `2` | **Error de ejecución o compilación**: Sintaxis CLI errónea, archivo fuente inexistente, código C que no compila con `gcc`, o GDB no disponible. | Verificar sintaxis de compilación con `daedalus compile` o ejecutar `bishop doctor`. |
-| `>2` | **Falla interna**: Excepción no recuperable del sistema o timeout excedido en GDB. | Revisar permisos del depurador o consultar `bishop doctor`. |
+| `>2` | **Falla interna**: Excepción no recuperable del sistema o tiempo límite excedido en GDB. | Revisar permisos del depurador o consultar `bishop doctor`. |
 
 ---
 
@@ -497,7 +468,7 @@ Salida en terminal:
 Al abrir `memoria_demo.html` en el navegador web:
 - Podés pulsar la tecla $\rightarrow$ para ver cómo `numeros` en el frame de `main` pasa de apuntar a basura a referenciar el bloque del heap `0x55555556b2a0`.
 - Al ingresar a `duplicar_valores`, se apila un nuevo marco en el Stack con el parámetro `vector` apuntando a la misma dirección del Heap.
-- Cada multiplicación en el bucle actualiza el contenido del bloque del Heap en tiempo real.
+- Cada multiplicación en el lazo actualiza el contenido del bloque del Heap en tiempo real.
 - Al ejecutarse `free(numeros)`, el bloque pasa a estado liberado.
 - Al asignarse `numeros = NULL`, la flecha desaparece de la interfaz.
 
@@ -689,11 +660,11 @@ trace-html:
 	bishop trace src/main.c --html build/trazas/traza.html
 	@echo "Abrí build/trazas/traza.html en tu navegador."
 
-# Diagnosticar crash con captura forense automática
-trace-crash:
+# Diagnosticar falla con captura forense automática
+trace-falla:
 	@echo "=== [BISHOP] Trazando hasta la falla ==="
 	@mkdir -p build/trazas
-	bishop trace src/main.c --hasta-falla --html build/trazas/crash.html
+	bishop trace src/main.c --hasta-falla --html build/trazas/falla.html
 
 # Auditar punteros colgantes y fugas de memoria
 audit-memoria:
@@ -705,7 +676,7 @@ layout-structs:
 	@echo "=== [BISHOP] Diagramando layout de estructuras ==="
 	bishop layout include/tda.h --struct Nodo --formato ascii
 
-.PHONY: trace-html trace-crash audit-memoria layout-structs
+.PHONY: trace-html trace-falla audit-memoria layout-structs
 ```
 <!-- {code-block} makefile -->
 
@@ -722,7 +693,7 @@ A continuación se describen los mensajes y diagnósticos más habituales emitid
 | **`Error: no se registró ningún paso`** | El punto de corte indicado en `--break` nunca fue alcanzado durante la ejecución. | Verificá si la función indicada es efectivamente llamada desde `main()`. |
 | **`⚠️ PUNTERO COLGANTE (Dangling Pointer)`** | Una variable tipo puntero conserva la dirección de un bloque que ya fue liberado con `free()`. | Inmediatamente después de llamar a `free(p);`, asigná `p = NULL;`. |
 | **`⚠️ BLOQUE HUÉRFANO (FUGA / Memory Leak)`** | Se asignó memoria con `malloc()` pero el puntero que guardaba su dirección fue sobrescrito o se perdió sin llamar a `free()`. | Asegurate de invocar a `free(p)` antes de que la variable de referencia salga de su ámbito. |
-| **`⚠️ SOLAPAMIENTO DE BUFFER`** | Se escribieron más bytes de los declarados en un arreglo local del stack, dañando variables contiguas. | Verificá los índices de tus bucles para evitar escribir fuera de rango (`buffer[N]`). |
+| **`⚠️ SOLAPAMIENTO DE BUFFER`** | Se escribieron más bytes de los declarados en un arreglo local del stack, dañando variables contiguas. | Verificá los índices de tus lazos para evitar escribir fuera de rango (`buffer[N]`). |
 | **`Terminó por SIGSEGV`** | El programa intentó desreferenciar un puntero `NULL`, una dirección desalineada o memoria no asignada. | Usá la bandera `--hasta-falla` para inspeccionar la línea exacta donde se produjo el acceso inválido. |
 
 ---
@@ -732,8 +703,9 @@ A continuación se describen los mensajes y diagnósticos más habituales emitid
 
 La herramienta **`bishop`** implementa un pipeline de inspección de alta fidelidad:
 
-- **Compilación Dinámica Automática:** Bishop compila el archivo `.c` al vuelo utilizando `gcc` con las banderas `-g3 -O0 -fno-omit-frame-pointer`, garantizando la emisión exhaustiva de metadatos de depuración DWARF.
-- **Instrumentación GDB/MI:** Se comunica con GDB a través del protocolo Machine Interface (MI) y la API Python interna del depurador.
+- **Compilación Dinámica Automática:** Bishop compila el archivo `.c` al vuelo utilizando `daedalus` (si está instalado el extra `[ecosistema]`) o el fallback directo `gcc -g -O0 -std=c11 ... -lm`, garantizando la emisión de símbolos de depuración DWARF sin optimizaciones que alteren las variables locales.
+- **Motor Único sobre la API Python de GDB:** La **API Python interna de GDB es el único motor de memoria** (no se utiliza el protocolo GDB/MI). Si GDB o su soporte Python no están disponibles en el sistema, `bishop` degrada a un dibujo estático a partir del código fuente y emite un aviso explícito por `stderr`.
+- **Seguimiento del Heap en Vivo:** En Linux lee el rango real del heap desde `/proc/<pid>/maps` y mide el tamaño usable de cada bloque mediante `malloc_usable_size` (glibc) o `_msize` (Windows). Además instala breakpoints internos no bloqueantes en `malloc`, `calloc`, `realloc`, `free` (y `strdup`/`strndup`) para registrar cada reserva y liberación sin frenar la ejecución del alumno.
 - **Extracción de Frames:** Consulta la tabla de símbolos y registros del procesador (`$rsp`, `$rbp`) para mapear cada variable local con su tipo exacto, tamaño y dirección de memoria.
 - **Heurística de Punteros:** Inspecciona el valor almacenado en cada variable puntero y lo clasifica automáticamente:
   - Puntero a Pila: Dirección contenida entre los límites del Stack Frame.
@@ -759,12 +731,12 @@ Ninguna herramienta opera de forma aislada. **`bishop`** forma parte del pipelin
 
 graph TD
     SRC[Código C del Estudiante] --> BSH[Bishop: Inspector de Memoria]
-    BSH -->|Compilación con -g3| GCC[GCC Toolchain]
-    BSH -->|Inspección en Caliente| GDB[GDB Python API & DWARF]
+    BSH -->|Compilación con -g -O0| GCC[GCC Toolchain]
+    BSH -->|API Python de GDB| GDB[GDB Python API & DWARF]
     BSH -->|Trazas HTML Interactivas| WEB[Navegador del Alumno]
     BSH -->|Diagramas TDA Mermaid/Typst| MYST[Apuntes y Evaluaciones]
     BSH -->|Reportes de Fugas y Punteros| DREDD[Dredd: Corrección Docente]
-    BSH -->|Análisis Forense en Crashes| HAL[Hal: Diagnóstico de Segfaults]
+    BSH -->|Análisis Forense en Fallas| HAL[Hal: Diagnóstico de Segfaults]
 
 ::::
 <!-- {mermaid} -->
@@ -794,4 +766,4 @@ spunkmeyer check src/main.c && bishop audit src/main.c && bishop trace src/main.
 
 Para extender `bishop`, crear visualizadores personalizados para nuevos tipos de datos abstractos o interactuar directamente con su API:
 
-- 👉 **Consultá la guía completa:** [Guía de Extensión y Creación de Plugins](ripley.md)
+- 👉 **Orquestación en el ecosistema:** [Manual de Referencia de Ripley (orquestador y sistema de plugins)](ripley.md)

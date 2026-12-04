@@ -2,7 +2,7 @@
 title: "Manual de Referencia: ripley"
 subtitle: "Ripley — Linter Pedagógico de Reglas Institucionales 0xXXXXh y Microkernel de Auditoría"
 author: "Cátedra de Algoritmos y Programación"
-date: "2026-08-31"
+date: "2026-12-04"
 ---
 
 (manual-ripley)=
@@ -10,9 +10,7 @@ date: "2026-08-31"
 
 :::{note} Resumen Técnico del Satélite
 
-**Rol en el ecosistema:** Linter central de cátedra que ejecuta el catálogo
-completo de reglas pedagógicas 0xXXXXh (estilo, modularidad, seguridad,
-antipatrones) y orquesta plugins desacoplados.
+**Versión documentada:** `2027-A.0` (`2026-12-02`) · **Rol en el ecosistema:** Orquestador y linter central de cátedra que ejecuta el catálogo canónico V2 de 176 reglas pedagógicas `0xXXXXh` (con soporte multilenguaje para `c`, `python` y `java`), delega compilación/sandbox en `daedalus` + `nostromo` y documentación en `tetsuo`, y coordina plugins desacoplados vía `importlib.metadata`.
 
 :::
 <!-- {note} Resumen Técnico del Satélite -->
@@ -42,8 +40,7 @@ cátedra. Su diseño sigue principios pedagógicos rigurosos:
 
 ::::{important}
 
-Para proveer la reproducibilidad técnica de la cátedra, verificá instalar las
-dependencias nativas del sistema operativo antes de instalar el paquete Python.
+`ripley` requiere **Python $\ge 3.11$**. Para proveer la reproducibilidad técnica de la cátedra, verificá instalar las dependencias nativas del sistema operativo antes de instalar el paquete Python.
 
 ::::
 <!-- {important} -->
@@ -135,17 +132,14 @@ brew install gcc gdb clang-format typst graphviz uv
 ```{code-block} bash
 :linenos:
 # En WSL2 (Ubuntu): utilizar los paquetes de Ubuntu/Debian arriba.
-# En MSYS2 MINGW64:
+# En MSYS2 UCRT64:
 pacman -S --needed \
-    mingw-w64-x86_64-gcc \
-    mingw-w64-x86_64-gdb \
-    mingw-w64-x86_64-clang-tools-extra
-
+    mingw-w64-ucrt-x86_64-gcc \
+    mingw-w64-ucrt-x86_64-gdb \
+    mingw-w64-ucrt-x86_64-clang-tools-extra
 ```
-<!-- {code-block} bash -->
 
 :::
-<!-- {tab-item} Windows (MSYS2 / WSL2) -->
 
 ::::
 <!-- {tab-set} -->
@@ -154,49 +148,56 @@ pacman -S --needed \
 
 ### 2.2 Métodos de Instalación de `ripley`
 
-Podés instalar `ripley` mediante cualquiera de los siguientes métodos estándar:
+La instalación provee dos ejecutables: **`ripley`** (CLI completa) y **`ripley-check`** (binario estudiantil acotado a los subcomandos del alumno). Para integrar `daedalus` y `nostromo` como bibliotecas en memoria, instalá con el extra opcional **`[ecosistema]`**:
 
 ::::{tab-set}
 
 :::{tab-item} uv tool (Recomendado)
 
-``` bash
-# Instalación aislada de alta velocidad con uv
-uv tool install . --editable
+```{code-block} bash
+# Instalación aislada desde el repositorio oficial:
+uv tool install git+https://github.com/INGCOM-UNRN-P1/ripley
 
-# O instalar todo el ecosistema de herramientas de la cátedra en lote:
-source ./install_tools.sh
+# Con el extra [ecosistema] (daedalus + nostromo):
+uv tool install "ripley[ecosistema] @ git+https://github.com/INGCOM-UNRN-P1/ripley"
 ```
-<!-- bash -->
 
 :::
-<!-- {tab-item} uv tool (Recomendado) -->
 
 :::{tab-item} pip / venv
 
-``` bash
-# Crear y activar un entorno virtual
+```{code-block} bash
+# Crear y activar un entorno virtual (Python >= 3.11)
 python3 -m venv .venv
 source .venv/bin/activate
 
-# Instalar en modo editable para desarrollo
-pip install -e .
+# Instalar desde el repositorio oficial
+pip install git+https://github.com/INGCOM-UNRN-P1/ripley
+
+# O con el extra [ecosistema] (daedalus + nostromo):
+pip install "ripley[ecosistema] @ git+https://github.com/INGCOM-UNRN-P1/ripley"
 ```
-<!-- bash -->
 
 :::
-<!-- {tab-item} pip / venv -->
 
 :::{tab-item} pipx
 
-``` bash
+```{code-block} bash
 # Instalación global aislada en tu PATH
-pipx install --editable .
+pipx install git+https://github.com/INGCOM-UNRN-P1/ripley
 ```
-<!-- bash -->
 
 :::
-<!-- {tab-item} pipx -->
+
+:::{tab-item} Zipapp Standalone (ripley.pyz)
+
+```{code-block} bash
+# Descarga directa sin instalar paquetes (solo requiere Python >= 3.11):
+curl -fL https://github.com/ingcom-unrn-p1/ripley/releases/latest/download/ripley.pyz -o ripley.pyz
+python3 ripley.pyz check .
+```
+
+:::
 
 ::::
 <!-- {tab-set} -->
@@ -212,9 +213,8 @@ flags y archivos. Para configurarlo permanentemente en tu shell:
 # Configuración automática en Bash / Zsh / Fish
 ripley --install-completion
 
-# Para cargar el autocompletado en la sesión actual de inmediato:
-source ./install_tools.sh
-
+# Recargá tu sesión de shell:
+source ~/.bashrc  # o ~/.zshrc
 ````
 <!-- {code-block} bash -->
 
@@ -265,12 +265,24 @@ ripley doctor
 | `check` | `ripley check [OPCIONES] [target]` | Verificación estática y dinámica unificada (AST, reglas P1, compilación y ASan). |
 | `doctor` | `ripley doctor [--json]` | Diagnóstico de herramientas externas requeridas (`gcc`, `clang`, `valgrind`, `bwrap`). |
 | `run` | `ripley run <fuentes.c...> -p <paquete.ripkg>` | Verificación contra paquetes de práctica cerrados de cátedra. |
-| `diff-check` | `ripley diff-check [--base <git-ref>]` | Verificación incremental acotada a diferencias respecto a una rama o commit base. |
-| `watch` | `ripley watch [target]` | Modo Live TDD continuo: recompila y ejecuta checks al guardar archivos. |
-| `explain` | `ripley explain <regla>` | Explica el fundamento pedagógico y prescribe la solución de una regla 0xXXXXh. |
-| `gcc-explain` | `ripley gcc-explain "<stderr>"` | Traduce diagnósticos crípticos de compilador GCC/Clang a explicaciones didácticas. |
+| `show` | `ripley show <paquete.ripkg> [-e] [-p] [-t]` | Inspecciona un paquete `.ripkg` mostrando consigna (`--enunciado`), pistas (`--pistas`) y casos públicos (`--tests`). |
+| `diff-check` | `ripley diff-check [--base\|-b <git-ref>] [--json]` | Verificación incremental acotada a cambios respecto a una rama o commit base (retorna código `2` si el directorio no es un repo git). |
+| `watch` | `ripley watch [target] [-p <paquete.ripkg>]` | Modo Live TDD continuo: recompila y ejecuta checks al guardar archivos. |
+| `explain` | `ripley explain <regla>` | Explica el fundamento pedagógico y prescribe la solución de una regla `0xXXXXh` (resuelve alias V1 automáticamente). |
+| `gcc-explain` | `ripley gcc-explain [archivo\|-] [--json]` | Traduce diagnósticos crípticos de compilador GCC/ld a explicaciones didácticas en español. |
+| `analyze` | `ripley analyze [target] [--format json] [--html <ruta>]` | Emite análisis estructurado JSON y/o tablero interactivo HTML con badges de cátedra. |
+| `report` | `ripley report [target] [-o <salida.md>]` | Genera directamente la sección Markdown de Ripley para integración con `dredd`. |
+| `badge` | `ripley badge [target] [-o <badge.svg>] [-l <etiqueta>]` | Genera un badge SVG reflejando el estado de calidad del proyecto. |
+| `lsp` | `ripley lsp` | Inicia el servidor Language Server Protocol (LSP) por `stdio` para diagnóstico en editores. |
+| `fix-interactive` | `ripley fix-interactive <archivo.c> [--auto\|-y]` | Aplica auto-correcciones pedagógicas para vicios comunes de C. |
+| `style-check` | `ripley style-check <archivos...>` | Verifica conformidad estilística directa contra el estándar oficial de la cátedra. |
+| `history` | `ripley history [target]` | Muestra el historial de evolución de corrección de errores del estudiante. |
 | `checks` | `ripley checks list [--scope student\|teacher\|all]` | Lista el catálogo unificado de verificaciones y disponibilidad por herramientas. |
 | `plugins` | `ripley plugins <list\|dispatch\|git-hook>` | Gestión de plugins locales, ejecución manual de hooks y shims de git. |
+
+:::{note} Subcomandos Docentes
+El binario estudiantil `ripley-check` expone únicamente los subcomandos de la tabla anterior. El comando completo `ripley` agrega los subcomandos docentes `evaluate` (evaluación masiva contra rúbricas), `template` (`init`, `skeleton`, `list`, `check`), `testcase` (`skeleton`, `list`, `check`) y `practica` (`init`, `list`, `sync`, `pack`, `show`, `graphics-capture`, `graphics-eval`).
+:::
 
 ---
 
@@ -292,8 +304,8 @@ ripley check [OPCIONES] [target]
 | `--profile`, `-p` | `strict` \| `relaxed` \| `exam` | `strict` | Perfil de rigurosidad evaluativa. `exam` trata toda advertencia como fallo bloqueante; `relaxed` tolera advertencias no críticas. |
 | `--json` | Booleano | `false` | Emite el reporte de auditoría en formato JSON estructurado hacia `stdout` (alias de `--format json`). |
 | `--format` | `rich` \| `json` \| `sarif` | `rich` | Selecciona el motor de visualización del reporte. |
-| `--sarif` | `<ruta.sarif>` | Ninguno | Exporta diagnósticos según el estándar OASIS SARIF v2.1.0 para GitHub Code Scanning. |
-| `--md`, `-o` | `<ruta.md>` | Ninguno | Genera un reporte Markdown con secciones `<details>` y marcador `dredd-section` para informes docentes y PRs. |
+| `--sarif` | `<ruta.sarif>` | Ninguno | Exporta diagnósticos según el estándar OASIS SARIF v2.1.0 (combinable con `--md` en la misma corrida; incluye rutas relativas a `%SRCROOT%`, enlaces al apunte y errores de compilación). |
+| `--md`, `--output-md`, `-o` | `<ruta.md>` | Ninguno | Genera un reporte Markdown con veredicto del perfil, secciones `<details>` colapsables (incluyendo «📚 Para estudiar») y marcador `dredd-section`. |
 | `--html` | `<ruta.html>` | Ninguno | Genera un informe web interactivo con badges de cátedra y visualización gráfica del puntaje. |
 | `--socratic`, `-s` | Booleano | `false` | Modo tutor socrático: muestra pistas conceptuales progresivas en lugar de la solución directa. |
 | `--pista` | Booleano | `false` | Oculta números de línea exactos de error en compilación y ejecución, forzando deducción por función y tipo. |
@@ -306,7 +318,7 @@ ripley check [OPCIONES] [target]
 | `--exit-zero` | Booleano | `false` | Fuerza código de retorno `0` aunque existan violaciones graves o fallos de compilación. |
 
 :::{important}
-En la arquitectura de Ripley, los checks rápidos de AST (`ast.deprecated_api`, `ast.backward_goto`, `ast.loop_termination`, `ast.string_literal_write`, `ast.enum_bitmask`) se ejecutan de forma instantánea tanto en `ripley check` como en el despachador de pre-commit (`ripley plugins dispatch pre_commit_git`) y en el loop de `ripley watch`.
+En la arquitectura de Ripley, los checks rápidos de AST (`ast.deprecated_api`, `ast.backward_goto`, `ast.loop_termination`, `ast.string_literal_write`, `ast.enum_bitmask`) se ejecutan de forma instantánea tanto en `ripley check` como en el despachador de pre-commit (`ripley plugins dispatch pre_commit_git`) y en el lazo de `ripley watch`.
 :::
 <!-- {important} -->
 
@@ -394,7 +406,7 @@ Ripley se rige por códigos de terminación POSIX estrictos para integrarse en M
 | :---: | :--- | :--- |
 | **`0`** | **Aprobado (Éxito)** | Compilación exitosa, pruebas aprobadas, y cero errores de AST. Si no se usa `--strict`, se admiten advertencias menores. |
 | **`1`** | **Rechazado (Bloqueo)** | • Error de compilación GCC/Clang.<br/>• Pruebas funcionales fallidas o memory leaks.<br/>• Violación de reglas AST con severidad `ERROR`.<br/>• Violación de reglas AST con severidad `ADVERTENCIA` si se activó `--strict` o perfil `exam`.<br/>• Fallo en cota asintótica de `--bench` o comportamiento indefinido en `--strict-ub`.<br/>• En `ripley doctor`: falta `gcc` en `$PATH`. |
-| **`2`** | **Error de Invocación** | Argumento CLI no reconocido, target inexistente o hook desconocido en `plugins dispatch`. |
+| **`2`** | **Error de Invocación** | Argumento CLI no reconocido, target inexistente, hook desconocido en `plugins dispatch`, o ejecución de `diff-check` fuera de un repositorio git. |
 
 Si pasás el flag `--exit-zero`, el comando retorna código `0` aun cuando existan errores de código, reservado únicamente para recopiladores de métricas no bloqueantes.
 
@@ -406,13 +418,36 @@ Ripley genera devoluciones técnicas con diagnósticos accionables en múltiples
 
 1. **Rich Console (Por defecto)**: Tablas ANSI en terminal, diagnósticos traducidos de GCC en español, punteros visuales al archivo y sugerencias pedagógicas con código corregido.
 2. **JSON Estructurado (`--json` / `--format json`)**:
-   Objeto con claves `schema_version`, `compilation`, `ast_findings` (lista de hallazgos con severidad, archivo, línea, regla y sugerencia), `tests` y `metrics` (`ast_findings_count`, `ast_errors_count`, `ast_warnings_count`).
+   Objeto con `schema_version`, `compilation`, `hallazgos` (con rutas relativas, severidad, archivo, línea, código de regla y sugerencia), `ast_findings`, `tests` y `metrics`.
 3. **SARIF 2.1.0 (`--sarif ruta.sarif`)**:
-   Estándar de análisis estático consumible por GitHub Code Scanning, GitLab CI y VS Code SARIF Viewer.
-4. **Markdown (`--md reporte.md`)**:
-   Documento con resumen ejecutivo de estado y bloques colapsables `<details>` listos para publicarse como comentario en Pull Requests de GitHub o informes integrados de `dredd`.
+   Estándar de análisis estático consumible por GitHub Code Scanning, GitLab CI y VS Code SARIF Viewer. Puede emitirse **en la misma corrida que `--md`**, normaliza rutas relativas a `%SRCROOT%`, incluye enlaces directos al apunte y reporta también errores de compilación.
+4. **Markdown (`--md` / `--output-md reporte.md`)**:
+   Documento con el veredicto del perfil evaluado, bloques colapsables `<details>` (incluyendo la sección **«📚 Para estudiar»** con referencias al apunte) y marcador `dredd-section` listo para Pull Requests de GitHub o informes de `dredd`.
 5. **HTML Interactivo (`--html informe.html`)**:
    Tablero autocontenido con desglose de puntaje sobre 10 puntos, resumen visual de reglas respetadas y badges pedagógicos de cátedra.
+
+---
+
+### 3.7 Configuración (`ripley.toml`), Exclusiones y Supresiones
+
+Podés configurar el comportamiento por proyecto mediante un archivo `ripley.toml` en la raíz del repositorio:
+
+```{code-block} toml
+[general]
+pistas = true                  # Equivalente a activar P1_PISTA=1 en el entorno
+
+[reglas]
+ignorar = ["0x0007h"]          # Códigos de regla a omitir globalmente en el proyecto
+
+[actividad]
+tema = "punteros"              # Perfil temático de la práctica
+satelites = ["gaff", "kaneda", "spunkmeyer"]
+```
+<!-- {code-block} toml -->
+
+- **Exclusión de archivos (`.ripleyignore`)**: Lista patrones de rutas (sintaxis tipo `.gitignore`) que `ripley` omitirá durante el análisis.
+- **Supresión puntual en línea**: Agregá `// ripley:disable-line=<codigo>` al final de una línea específica para suprimir una regla justificada en ese punto.
+- **Catálogos multilenguaje**: Además del catálogo principal de **C**, `ripley` soporta catálogos de reglas para **`python`** y **`java`**.
 
 ---
 
@@ -453,7 +488,7 @@ ripley check src/ include/
 │ Archivo:L:C  │ Regla   │ Descripción del Diagnóstico                            │
 ├──────────────┼─────────┼────────────────────────────────────────────────────────┤
 │ proc.c:3:5   │ 0x1001h │ Estructura de control 'if' sin bloque explícito '{}'.  │
-│ proc.c:1:23  │ 0x000Bh │ Llave de apertura en estilo K&R (exigido: Allman).     │
+│ proc.c:1:23  │ 0x0007h │ Llave de apertura en estilo K&R (exigido: Allman).     │
 └──────────────┴─────────┴────────────────────────────────────────────────────────┘
 💡 Ejecutá 'ripley explain 0x1001h' para ver el ejemplo correcto y fundamento.
 
@@ -462,9 +497,11 @@ ripley check src/ include/
 
 ::::{note}
 
-Prestá atención a la explicación pedagógica generada: la herramienta no solo
-señala la línea del problema, sino que explica la causa raíz y el impacto en
-memoria o arquitectura.
+El catálogo actual corresponde a la **versión V2** de **176 reglas canónicas**
+sincronizadas con `gaff` (por ejemplo, estilo Allman pasó a `0x0007h`). Si
+invocás `ripley explain` o configurás `[reglas] ignorar` con un código de la
+numeración anterior V1 (como `0x000Bh`), `ripley` resuelve automáticamente el
+alias V1 → V2.
 
 ::::
 <!-- {note} -->
@@ -619,14 +656,19 @@ clean:
 
 La herramienta **`ripley`** implementa un motor de alta precisión basado en:
 
-- **Tecnología Núcleo:** `Python Microkernel Architecture + Pluggy Dynamic
-  Plugin System + Multi-Format Reporter (Rich, JSON, MD)`.
+- **Tecnología Núcleo:** Microkernel Python con descubrimiento de plugins vía
+  `importlib.metadata` entry-points (`ripley.plugins`), adaptadores híbridos
+  `SatellitePluginAdapter` (llamada en memoria o *CLI fallback*) y generadores
+  de reportes multiformato (Rich, JSON, SARIF 2.1.0, Markdown, HTML).
+- **Delegación en el Ecosistema:** Delega la compilación y ejecución aislada en
+  `daedalus` + `nostromo`, y la auditoría de documentación en `tetsuo` (en
+  reemplazo de `esper`, ya retirado del ecosistema).
+- **Catálogos Multilenguaje y Reglas V2:** Mantiene el catálogo unificado V2 de
+  176 reglas canónicas sincronizadas con `gaff` (con resolución de alias V1) y
+  soporte de catálogos para `c`, `python` y `java`.
 - **Aislamiento y Determinismo:** Diseñada para operar sin efectos colaterales
   en entornos de integración continua (CI), terminales de estudiantes y
   servidores docentes headless.
-- **Manejo de Errores Pedagógico:** Todo fallo de sintaxis, memoria o lógica se
-  traduce en una acción prescriptiva concreta con su respectiva justificación
-  técnica.
 
 ---
 
@@ -650,7 +692,7 @@ graph TD
     GAF[Gaff: Estilo 0x00XXh] --> RIP
     SPK[Spunkmeyer: Antipatrones 0x10XXh] --> RIP
     MOT[Motoko: Modularidad 0x20XXh] --> RIP
-    KND[Kaneda: Seguridad 0x30XXh] --> RIP
+    KND[Kaneda: Seguridad KAN001-KAN007] --> RIP
     ZHO[Zhora: Macros 0x40XXh] --> RIP
     RIP -->|Evaluación Unificada| DRD[Dredd: Autograding Masivo]
     RIP -->|Reporte Pedagógico| TERM[Terminal del Estudiante]
@@ -666,7 +708,7 @@ graph TD
 | **Salidas (Outputs)** | - `dredd (orquestación masiva)`
 - `Estudiante (diagnósticos en terminal)` | Informes Markdown, diagnósticos
   Rich, JSON, actas |
-| **Sincronización** | `gaff`, `spunkmeyer`, `kaneda`, `zhora`, `motoko`, `wierzbowski`, `dredd` | Validación cruzada, flags compartidos y autofix |
+| **Sincronización** | `daedalus`, `nostromo`, `gaff`, `spunkmeyer`, `kaneda`, `zhora`, `motoko`, `wierzbowski`, `tetsuo`, `dredd` | Compilación/sandbox, validación cruzada, flags compartidos y autofix |
 
 ### Pipeline de Integración Recomendado
 
@@ -686,7 +728,7 @@ ripley check src/ include/ --md reporte_auditoria.md
 ## 9. Extensión, Desarrollo de Plugins y API Python
 
 Para crear tus propias reglas, conectores de evaluación o integrar `ripley`
-programáticamente en pipelines de CI/CD:
-
-- 👉 **Consultá la guía completa:** [Guía de Extensión y Creación de
-  Plugins](ripley.md)
+programáticamente en pipelines de CI/CD, registrá tu paquete en el grupo de
+entry-points `ripley.plugins` (ver sección **3.4 Sistema de Plugins y
+Entry-Points** arriba) o agregá scripts de hook en el directorio `plugins/` de
+tu repositorio y verificalos con `ripley plugins list`.

@@ -2,7 +2,7 @@
 title: "Manual de Referencia: kaneda"
 subtitle: "Kaneda — Auditor Estático de Seguridad en C y Detección de Funciones Inseguras Prohibidas"
 author: "Cátedra de Algoritmos y Programación"
-date: "2026-08-31"
+date: "2026-12-04"
 ---
 
 (manual-kaneda)=
@@ -10,11 +10,12 @@ date: "2026-08-31"
 
 :::{note} Resumen Técnico del Satélite
 
-**Rol en el ecosistema:** Auditoría estática y pedagógica de vulnerabilidades en
+**Versión documentada:** `2027-A.0` (`2026-12-02`) · **Rol en el ecosistema:** Auditoría estática y pedagógica de vulnerabilidades en
 C: detección terminante y prohibición de `gets()`, `strcpy()`, `strcat()`,
 `sprintf()`, lecturas sin límite con `scanf("%s")`, vulnerabilidades de Format
 String (`printf(var)`), inyección de comandos vía `system()`/`popen()` y
-llamadas al sistema restringidas no autorizadas (`fork()`, sockets).
+llamadas al sistema restringidas no autorizadas (`fork()`, sockets). Emite
+exclusivamente códigos `KAN001`–`KAN007`.
 
 :::
 <!-- {note} Resumen Técnico del Satélite -->
@@ -55,7 +56,7 @@ El diseño pedagógico de `kaneda` se rige por los siguientes principios:
 ::::{important}
 
 Para garantizar el funcionamiento óptimo de `kaneda`, verificá contar con
-Python 3.10 o superior y las bibliotecas nativas del sistema antes de proceder.
+Python 3.11 o superior y las bibliotecas nativas del sistema antes de proceder.
 
 ::::
 <!-- {important} -->
@@ -213,7 +214,7 @@ kaneda doctor
 <!-- {code-block} bash -->
 
 #### Componentes Verificados por `kaneda doctor`:
-- **Python Runtime**: Requiere versión $\ge 3.10$.
+- **Python Runtime**: Requiere versión $\ge 3.11$.
 - **Tree-Sitter C Grammar**: Valida que la gramática C de Tree-Sitter
   (`tree_sitter_c` y `tree_sitter`) esté compilada e interprete el AST sin
   fallas.
@@ -225,7 +226,7 @@ kaneda doctor
 | Componente | Estado | Causa Raíz | Acción Correctiva |
 | :--- | :---: | :--- | :--- |
 | **Tree-Sitter C Grammar** | `ERROR` | Paquete faltante o corrupto | Ejecutá `pip install tree-sitter tree-sitter-c` o reinstalá con `uv tool install --reinstall`. |
-| **Python Runtime** | `ERROR` | Versión obsoleta ($< 3.10$) | Actualizá el intérprete Python de tu distribución a Python 3.10 o superior. |
+| **Python Runtime** | `ERROR` | Versión obsoleta ($< 3.11$) | Actualizá el intérprete Python de tu distribución a Python 3.11 o superior. |
 | **Compilador GCC** | `ADVERTENCIA` | Binario `gcc` ausente en `$PATH` | Instalá `build-essential` (Ubuntu/Debian) o `base-devel` (Arch Linux). |
 
 ---
@@ -233,15 +234,15 @@ kaneda doctor
 (manual-kaneda-comandos)=
 ## 3. Referencia Completa de Comandos CLI y Catálogo de Seguridad
 
-`kaneda` proporciona una interfaz de línea de comandos estricta y predecible. A
+`kaneda` implementa el contrato CLI común del ecosistema vía **`yutani`**: soporta `-h`/`--help` y `-v`/`--version` en toda la interfaz, y ante rutas inexistentes finaliza con código de salida `2`. A
 continuación se detalla la sintaxis exhaustiva de cada subcomando:
 
 | Subcomando | Sintaxis Canónica | Propósito Principal |
 | :--- | :--- | :--- |
 | **`audit`** | `kaneda audit <rutas...> [opciones]` | Audita archivos `.c`/`.h` o directorios recursivos buscando funciones vulnerables. |
-| **`report`** | `kaneda report <rutas...> [-o salida.md]` | Genera directamente la sección Markdown estandarizada para Dredd. |
-| **`rules`** | `kaneda rules [--json]` | Lista el catálogo versionado de reglas de seguridad auditadas con sus CWE. |
-| **`explain`** | `kaneda explain <CODIGO>` | Explica en detalle el riesgo de una regla, con su CWE y ejemplos antes/después. |
+| **`report`** | `kaneda report <rutas...> [-o salida.md]` | Genera directamente la sección Markdown estandarizada para Dredd (también retorna `1` si hay vulnerabilidades). |
+| **`rules`** | `kaneda rules [--json \| -j]` | Lista el catálogo versionado de reglas de seguridad auditadas con sus CWE (`version_catalogo: "1.1.0"` en JSON). |
+| **`explain`** | `kaneda explain <CODIGO>` | Explica en detalle el riesgo de una regla, con su CWE, enlace al apunte y ejemplos antes/después. |
 | **`doctor`** | `kaneda doctor [--json]` | Audita el entorno de ejecución y gramáticas sintácticas. |
 
 ---
@@ -260,17 +261,18 @@ kaneda audit [ARCHIVOS_O_DIRECTORIOS...] [BANDERAS]
 - `<rutas...>` (*argumento obligatorio*): Lista de archivos (`ejercicio.c`) o
   directorios (`src/`, `include/`) a auditar.
 - `--json`: Emite el resultado completo de la auditoría en formato JSON
-  estructurado por la salida estándar (`stdout`), ideal para scripts de CI y
-  herramientas externas.
+  estructurado por la salida estándar (`stdout`), incluyendo las colecciones
+  `hallazgos` y `suprimidas` (cada una con su motivo de supresión).
 - `--md`, `--output-md`, `-o <archivo>`: Genera una sección de reporte en
   formato Markdown conforme al contrato de Dredd (`dredd-section`), guardándola
   en el archivo indicado.
-- `--strict`: Aceptada por compatibilidad; cualquier hallazgo no suprimido ya
-  provoca que el comando finalice con código de salida `1`.
+- `--strict` *(flag oculto, solo compatibilidad)*: No produce ningún efecto
+  adicional; cualquier hallazgo no suprimido ya provoca que el comando finalice
+  con código de salida `1`.
 
 #### Ejemplo de Salida en Consola:
 ``` text
-🚨 Se detectaron 2 problemas de seguridad:
+⚠️ Se detectaron 2 problemas de seguridad:
 
 ┌──────────────────┬────────┬───────────┬──────────────────────────────────┬────────────────────────────────────────────────────────┐
 │ Ubicación        │ Código │ Severidad │ Detalle                          │ Sugerencia de Remediación                              │
@@ -312,7 +314,7 @@ Salida pedagógica generada por `explain`:
 │ snprintf(destino, sizeof(destino), "%s", origen);                              │
 │                                                                                │
 │ CWE-120: https://cwe.mitre.org/data/definitions/120.html                       │
-│ Regla 0x5004h del apunte                                                       │
+│ Regla 0x5004h del apunte: https://ingcom-unrn-p1.github.io/x5004h            │
 │                                                                                │
 │ Si en una línea es correcto, suprimilo con un motivo:                          │
 │ // kaneda:ignore KAN002 <motivo>                                               │
@@ -324,8 +326,10 @@ Salida pedagógica generada por `explain`:
 ### 3.3 Catálogo Exhaustivo de Reglas de Seguridad (`KAN001` - `KAN007`)
 
 `kaneda` es la fuente de verdad definitiva en el ecosistema sobre funciones
-inseguras en C. Sus diagnósticos corresponden a los siguientes códigos
-estandarizados:
+inseguras en C. **Emití y consultá siempre los códigos `KAN001`–`KAN007`**:
+`kaneda` **no** emite códigos `0x30XXh` (cada regla enlaza a la regla de cátedra
+correspondiente del apunte cuando existe). Con `kaneda rules --json` (o `-j`)
+exportás el catálogo versionado (`version_catalogo: "1.1.0"`):
 
 | Código | Severidad | CWE | Regla Cátedra | Función / Patrón Auditado | Riesgo Técnico en Memoria |
 | :---: | :---: | :---: | :---: | :--- | :--- |
@@ -480,8 +484,8 @@ su integración en scripts, Makefiles y GitHub Actions:
 | Código de Salida | Estado Semántico | Causa y Condición |
 | :---: | :--- | :--- |
 | **`0`** | **Éxito / Código Seguro** | Auditoría superada: 0 funciones vulnerables detectadas (o todas debidamente suprimidas con motivo). En `doctor`: dependencias operativas. |
-| **`1`** | **Fallo de Seguridad** | Se detectaron una o más vulnerabilidades activas (`KAN001`-`KAN007`) sin suprimir. En `doctor`: dependencia crítica ausente. |
-| **`2`** | **Error de Argumentos** | Error de invocación CLI: ruta inexistente, opción no reconocida, o código de regla inválido en `kaneda explain`. |
+| **`1`** | **Fallo de Seguridad** | En `audit` y `report`: se detectaron una o más vulnerabilidades activas (`KAN001`-`KAN007`) sin suprimir. En `doctor`: dependencia crítica ausente. |
+| **`2`** | **Error de Argumentos** | Contrato CLI común (`yutani`): archivo o ruta inexistente, opción no reconocida, o código de regla inválido en `kaneda explain`. |
 
 ---
 
@@ -740,12 +744,16 @@ en gramáticas formales y AST:
    automáticamente los bloques inactivos bajo `#if 0 ... #endif`. Esto evita
    reportar falsos positivos sobre código descartado intencionalmente por el
    estudiante.
-3. **Inspección de `call_expression`**: Recorre los nodos de llamada a función
-   inspeccionando el identificador del llamador y los tipos de los argumentos
-   presentes en el AST.
-4. **Despacho Desacoplado**: Los resultados son convertidos al modelo
-   `ReporteSeguridad`, listos para alimentar a los formateadores Rich, las salidas
-   JSON o la integración como plugin de `ripley`.
+3. **Consultas Tree-Sitter (`Query` / `QueryCursor`) y Deduplicación**: En lugar
+   de recorrer el árbol con recursión profunda (susceptible a desbordar la pila
+   de Python en expresiones muy anidadas), ejecuta consultas compiladas con
+   `Query` y `QueryCursor` sobre nodos `call_expression`, inspeccionando el
+   identificador del llamador y los tipos de argumentos, y deduplica hallazgos
+   por línea para evitar reportes repetidos.
+4. **Despacho Desacoplado**: Los resultados se convierten al modelo
+   `ReporteSeguridad` (con `hallazgos` y `suprimidas` con motivo en JSON), listo
+   para alimentar a los formateadores Rich, las salidas JSON o la integración
+   como plugin de `ripley`.
 
 ---
 
@@ -805,5 +813,5 @@ else:
 ```
 <!-- {code-block} python -->
 
-Para más detalles sobre la creación de reglas y extensiones, consultá la
-[Guía de Extensión y Creación de Plugins](ripley.md).
+Para más detalles sobre la orquestación de satélites y plugins en el ecosistema,
+consultá el [Manual de Referencia de Ripley (orquestador y sistema de plugins)](ripley.md).
