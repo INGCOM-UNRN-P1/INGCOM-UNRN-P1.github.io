@@ -2,7 +2,7 @@
 title: "Manual de Referencia: hal"
 subtitle: "Hal — Asistente Forense de Core Dumps y Análisis Post-Mortem de Segfaults en C"
 author: "Cátedra de Algoritmos y Programación"
-date: "2026-08-31"
+date: "2026-12-04"
 ---
 
 (manual-hal)=
@@ -10,9 +10,9 @@ date: "2026-08-31"
 
 :::{admonition} Resumen Técnico del Satélite
 :class: note
-**Rol en el ecosistema:** Responsabilidad `R-B6`. Diagnóstico forense automático post-mortem de caídas fatales
-(`SIGSEGV`, `SIGABRT`, `SIGFPE`, `SIGILL`, `SIGBUS`), análisis de volcados de memoria (core dumps), extracción
-de trazas de ejecución (backtraces) con GDB en modo batch y explicación didáctica en español rioplatense.
+**Versión documentada:** `2027-A.0` (`2026-12-02`) · **Rol en el ecosistema:** Responsabilidad `R-B6`. Diagnóstico forense automático post-mortem de fallas fatales
+(`SIGSEGV`, `SIGABRT`, `SIGFPE`, `SIGILL`, `SIGBUS`), programas terminados con código de error distinto de cero, análisis de volcados de memoria (core dumps), extracción
+de trazas de ejecución (backtraces) mediante la API Python de GDB y explicación didáctica en español rioplatense.
 :::
 
 ---
@@ -38,11 +38,13 @@ del procesador, la pila y la memoria para traducir la causa técnica a un diagn�
 
 ### Alcance y Fronteras de Responsabilidad
 - **Qué cubre `hal`**:
-  - Compilación automática (si se proporciona un archivo `.c`) y ejecución bajo GDB en modo batch.
-  - Diagnóstico de caídas por señales fatales (`SIGSEGV`, `SIGABRT`, `SIGFPE`, `SIGILL`, `SIGBUS`).
+  - Compilación automática (si se proporciona un archivo `.c`) y ejecución supervisada bajo la API Python de GDB (con modo de respaldo si GDB o su soporte Python no están disponibles).
+  - Diagnóstico de fallas por señales fatales (`SIGSEGV`, `SIGABRT`, `SIGFPE`, `SIGILL`, `SIGBUS`) y en Windows nativo (MSYS2 UCRT64) mediante excepciones NT (`0xC0000005`, `0xC00000FD`, `0xC0000094`, `0xC000001D`).
+  - Detección de programas que finalizan sin señal fatal pero con código de salida distinto de cero (`EXIT_FAILURE`, hallazgo `codigo-de-error`).
   - Identificación de punteros `NULL`, punteros salvajes con patrones basura (`0xbaad`, `0xcccc`, etc.) y accesos inválidos.
-  - Análisis detallado del tamaño de marcos de activación en la pila frente a los límites del sistema (`ulimit -s`).
-  - Navegación interactiva paso a paso del crash (`hal replay`) y volcado de registros de CPU (`hal registers`).
+  - Análisis detallado del tamaño de marcos de activación en la pila frente a los límites del sistema (`ulimit -s` en Linux o `1 MiB` por defecto en Windows), combinando consulta estática a `sebastian`.
+  - Sugerencia automática del comando `bishop trace --hasta-falla --html` ante fallas en archivos `.c`.
+  - Navegación interactiva paso a paso de la falla (`hal replay`) y volcado de registros de CPU (`hal registers`).
   - Decodificación y traducción de reportes de Valgrind Memcheck (`hal valgrind`).
   - Auditoría de descriptores de archivo huérfanos (`hal check-fds`).
   - Inyección de fallas controladas de memoria en runtime mediante integración con `vasquez`.
@@ -59,7 +61,7 @@ del procesador, la pila y la memoria para traducir la causa técnica a un diagn�
 
 ### 2.1 Requisitos Previos del Sistema
 
-`hal` requiere Linux (nativo o WSL2) junto con el compilador `gcc`, el depurador `gdb` y la herramienta `valgrind`.
+`hal` funciona en **Linux** (nativo o WSL2) y en **Windows nativo (MSYS2 UCRT64)**. Requiere **Python $\ge 3.11$** y el compilador **`gcc`**; las demás herramientas (`gdb` con soporte Python, `valgrind` y `addr2line`) son opcionales, aunque se recomienda instalar `gdb` con Python para obtener trazas de llamadas y valores de variables.
 
 ::::{tab-set}
 
@@ -104,10 +106,17 @@ sudo dnf install -y \
 ```
 :::
 
-:::{tab-item} Windows (MSYS2 / WSL2)
-::::{important}
-En Windows nativo (MSYS2 UCRT64), `gdb` y `gcc` funcionan directamente. Sin embargo, `valgrind` no existe en Windows.
-Para contar con soporte forense integral y diagnóstico con Valgrind, utilizá el entorno de la cátedra bajo **WSL2** (Ubuntu).
+:::{tab-item} Windows (MSYS2 UCRT64)
+```{code-block} bash
+:linenos:
+pacman -S --needed \
+    mingw-w64-ucrt-x86_64-gcc \
+    mingw-w64-ucrt-x86_64-gdb \
+    mingw-w64-ucrt-x86_64-binutils \
+    mingw-w64-ucrt-x86_64-python
+```
+::::{note}
+En **Windows nativo (MSYS2 UCRT64)**, `hal` opera directamente sin necesidad de WSL2: resuelve automáticamente ejecutables `.exe` (acepta `prog` cuando existe `prog.exe`), lee la dirección de falla desde `$_siginfo.AccessViolationInformation.Address` en GDB y traduce excepciones NT de Windows (`0xC0000005` → `SIGSEGV`, `0xC00000FD` → desbordamiento de pila, `0xC0000094` → `SIGFPE`, `0xC000001D` → `SIGILL`). Solo `valgrind` (usado por `hal valgrind`) requiere Linux o WSL2.
 ::::
 :::
 
@@ -117,13 +126,16 @@ Para contar con soporte forense integral y diagnóstico con Valgrind, utilizá e
 
 ### 2.2 Métodos de Instalación
 
-Instalá `hal` mediante el gestor de paquetes de alto rendimiento `uv`:
+Instalá `hal` mediante `uv` con el extra `[ecosistema]` para habilitar la integración directa como biblioteca con `daedalus`, `nostromo`, `vasquez` y `sebastian`:
 
 ::::{tab-set}
 
 :::{tab-item} uv tool (Recomendado)
 ```{code-block} bash
-# Instalación individual desde el repositorio oficial:
+# Instalación con integración completa del ecosistema:
+uv tool install "hal[ecosistema] @ git+https://github.com/INGCOM-UNRN-P1/hal"
+
+# Instalación mínima sin extra [ecosistema]:
 uv tool install git+https://github.com/INGCOM-UNRN-P1/hal
 
 # O a través del orquestador unificado de cátedra:
@@ -135,18 +147,22 @@ mother instalar --perfil estudiante
 ```{code-block} bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install git+https://github.com/INGCOM-UNRN-P1/hal.git
+pip install "hal[ecosistema] @ git+https://github.com/INGCOM-UNRN-P1/hal.git"
 ```
 :::
 
 ::::
 
+:::{admonition} ¿Qué ocurre si instalás `hal` sin el extra `[ecosistema]`?
+:class: note
+Sin `[ecosistema]`, `hal` funciona igualmente usando su camino propio: compila directamente con `gcc`, ejecuta sin el sandbox de `nostromo`, consulta a `sebastian` por línea de comandos solo si está instalado en tu `PATH` y busca `libvasquez_inject_*.so` únicamente en `~/.cache/vasquez/`.
+:::
+
 ---
 
 ### 2.3 Verificación del Entorno con `doctor`
 
-Ejecutá `hal doctor` para comprobar que el depurador GDB, el compilador GCC, addr2line y Valgrind estén
-correctamente instalados y configurados en tu PATH:
+Ejecutá `hal doctor` para comprobar el estado de GCC, GDB (incluido su soporte de Python), `addr2line` y Valgrind en tu `PATH`:
 
 ```{code-block} bash
 hal doctor
@@ -159,56 +175,62 @@ hal doctor --json
 
 | Componente | Requerido | Función dentro de HAL |
 | :--- | :---: | :--- |
-| **Python Runtime** | Sí ($\ge 3.10$) | Motor CLI y parseo de trazas forenses. |
-| **Compilador GCC** | Sí | Compilación transparente de archivos `.c` con banderas `-g -O0`. |
-| **Depurador GDB** | Sí | Ejecución batch, extracción de backtrace, inspección de registros y evaluación de variables. |
-| **addr2line** | Sí | Traducción de direcciones hexadecimales de memoria a archivo y línea fuente. |
+| **Python Runtime** | Sí ($\ge 3.11$) | Motor CLI y procesamiento de diagnósticos forenses. |
+| **Compilador GCC** | Sí | Único binario externo obligatorio (`hal doctor` devuelve `0` si `gcc` está presente). Compila archivos `.c` con `-g -O0`. |
+| **Depurador GDB** | Opcional | Recomendado para ejecutar el programa y capturar contexto de fallas. |
+| **GDB con Python (`gdb (Python)`)** | Opcional | Verifica que `gdb` incluya la API de Python (`gdb -nx -batch -ex "python print('hal-ok')"`). Sin ella no se puede extraer la traza de marcos ni variables locales. |
 | **Valgrind** | Opcional | Detección profunda de fugas y accesos inválidos procesados por `hal valgrind`. |
+| **addr2line** | Opcional | Traducción de direcciones hexadecimales de memoria a archivo y línea fuente (`hal resolve-addr`). |
 
 ---
 
 (manual-hal-comandos)=
 ## 3. Referencia Detallada de Comandos CLI
 
-La interfaz de `hal` provee herramientas forenses completas tanto para el trabajo diario del alumno en la terminal
-como para la integración batch en correctores automáticos.
+La interfaz de `hal` provee herramientas forenses completas tanto para el trabajo diario del estudiante en la terminal
+como para la integración batch en correctores automáticos. Implementa el contrato CLI común de **`yutani`**:
+acepta `-h` / `--help` para la ayuda en español y `-v` / `--version` para consultar la versión instalada (`2027-A.0`).
 
 ### Tabla General de Subcomandos
 
 | Subcomando | Propósito y Comportamiento |
 | :--- | :--- |
-| `hal run <objetivo>` | Compila (si es `.c`), ejecuta bajo GDB batch y emite el diagnóstico pedagógico del fallo. |
-| `hal check <objetivo>` | Alias canónico de `hal run`. Utilizado por orquestadores y pipelines de verificación. |
-| `hal explain <objetivo>` | Ejecuta el programa y explica la caída; con `--resumen`, sintetiza en cuatro renglones sin jerga. |
-| `hal inspect <binario>` | Ejecuta e inspecciona un binario ya compilado ante posibles fallos de ejecución. |
+| `hal run <objetivo> [args...]` | Compila (si es `.c`), ejecuta bajo GDB (API Python) y emite el diagnóstico pedagógico de la falla o código de error. |
+| `hal check <objetivo> [args...]` | Alias canónico de `hal run`. Utilizado por orquestadores y pipelines de verificación. |
+| `hal explain <objetivo> [args...]` | Ejecuta el programa y explica la falla; con `--resumen`, sintetiza en cuatro renglones sin jerga. |
+| `hal inspect <binario>` | Ejecuta e inspecciona un binario ya compilado ante posibles fallas de ejecución. |
 | `hal struct <objetivo> <nombre>` | Vuelca e inspecciona los campos y punteros internos de una estructura (`struct`) en memoria. |
 | `hal inspect-struct` | Alias formal de `hal struct`. |
-| `hal replay <objetivo>` | Re-ejecuta el crash permitiendo navegar paso a paso los marcos de la pila en terminal Rich. |
-| `hal registers <objetivo>` | Muestra los valores de los registros de CPU (RAX, RSP, RIP, RBP, flags) al momento del crash. |
+| `hal replay <objetivo>` | Re-ejecuta la falla mostrando la traza forense en terminal Rich. |
+| `hal registers <objetivo>` | Muestra los valores de los registros de CPU (RAX, RSP, RIP, RBP, flags) al momento de la falla. |
 | `hal check-fds <fuente.c>` | Audita aperturas de archivos (`FILE*`, `fopen`, `open`) y reporta descriptores no cerrados. |
 | `hal inspect-globals <binario>` | Inspecciona variables estáticas y globales en los segmentos `.data` y `.bss`. |
 | `hal resolve-addr <binario> <dir>` | Traduce una dirección de memoria hexadecimal a archivo, línea y función mediante símbolos DWARF. |
-| `hal valgrind` / `parse-valgrind` | Parsea la salida de Valgrind Memcheck y traduce violaciones de memoria a explicaciones claras. |
-| `hal generate-reproducer <objetivo>` | Genera un script autónomo en Bash (`reproducer.sh`) que recrea exactamente las condiciones del fallo. |
+| `hal valgrind [log_file]` / `parse-valgrind` | Parsea un archivo o `stdin` con salida de Valgrind Memcheck y traduce violaciones de memoria a explicaciones claras. |
+| `hal generate-reproducer <objetivo>` | Genera un script autónomo en Bash (`reproducer.sh`) que recrea exactamente las condiciones de la falla. |
 | `hal report <objetivo>` | Genera la sección Markdown estándar de Dredd (`dredd-section`) o exporta a HTML/Discussions. |
-| `hal advice` | Imprime el catálogo de buenas prácticas y defensas de programación para evitar caídas. |
-| `hal doctor` | Verifica el estado de las herramientas del sistema (GCC, GDB, Valgrind, addr2line). |
-| `hal schema` | Imprime el esquema formal JSON Schema para la salida estructurada de fallos. |
+| `hal advice` | Imprime el catálogo de buenas prácticas y defensas de programación para evitar fallas. |
+| `hal doctor` | Verifica el estado de las herramientas del sistema (GCC, GDB, GDB con Python, Valgrind, addr2line). |
+| `hal schema` | Imprime el esquema formal JSON Schema para la salida estructurada de fallas. |
 
 ---
 
 ### 3.1 `hal run` / `hal check`
 
 Es el comando principal de trabajo del estudiante. Acepta un archivo fuente C (`.c`) o un ejecutable precompilado.
-Si se pasa un `.c`, lo compila automáticamente con símbolos de depuración (`-g -O0`) y lo ejecuta en un entorno
-supervisado por GDB.
+Si se pasa un `.c`, lo compila automáticamente con símbolos de depuración (`-g -O0`) y lo ejecuta supervisado mediante
+la API Python de GDB. Los argumentos del programa evaluado se pasan como **argumentos posicionales** después del objetivo
+(no existe `--args` en `run`/`check`; esa opción es exclusiva de `generate-reproducer`).
 
 ```{code-block} bash
 # Uso estándar sobre código fuente:
 hal run programa.c
 
-# Con argumentos para el programa y datos por entrada estándar:
-hal run programa.c --args "archivo.txt 100" --stdin "opcion_1\n"
+# Con argumentos posicionales para el programa y datos por entrada estándar:
+hal run programa.c archivo.txt 100 --stdin "opcion_1\n"
+
+# Usar un binario alternativo de GDB:
+hal run programa.c --gdb /usr/local/bin/gdb
 
 # Generar script de GDB para continuar depurando a mano:
 hal run programa.c --gdb-script depurar.gdb
@@ -217,23 +239,34 @@ hal run programa.c --gdb-script depurar.gdb
 hal run programa.c --traza-html fallo_bishop.html
 ```
 
+Cuando un archivo `.c` sufre una falla fatal (y no está activo `--pista`), `hal` incluye automáticamente en el diagnóstico
+(terminal, Markdown, JSON y script de GDB) el comando sugerido de `bishop trace --hasta-falla --html` para visualizar
+paso a paso cómo se llegó a la falla (agregando `--limite-pila 64` en casos de desbordamiento de pila por recursión).
+
 #### Opciones y Banderas de `hal run` / `hal check`
 
 | Opción / Bandera | Tipo | Descripción |
 | :--- | :---: | :--- |
-| `objetivo` | `Path` | Archivo `.c` o binario ejecutable (obligatorio). |
-| `--args` | `Texto` | Argumentos de línea de comandos que se le pasan al binario evaluado. |
+| `objetivo` | `Path` | Archivo `.c` o binario ejecutable (obligatorio). En Windows acepta `prog` si existe `prog.exe`. |
+| `args...` | `Texto...` | Argumentos posicionales de línea de comandos que se pasan al programa evaluado. |
 | `--stdin`, `-i` | `Texto` | Cadena de texto suministrada como entrada estándar (`stdin`). |
+| `--gdb` | `Texto` | Ruta a un binario alternativo de GDB (si no se usa el del `PATH`). |
 | `--json` | `Flag` | Emite el reporte de diagnóstico estructurado en formato JSON estándar. |
-| `--md`, `-o` | `Path` | Exporta la sección de reporte en formato Markdown compatible con Dredd. |
+| `--md`, `--output-md`, `-o` | `Path` | Exporta la sección de reporte en formato Markdown compatible con Dredd. |
 | `--html` | `Path` | Exporta un reporte interactivo autocontenido en HTML. |
 | `--discussion-md` | `Path` | Genera una plantilla Markdown lista para publicar en el foro de consultas (GitHub Discussions). |
-| `--gdb-script` | `Path` | Escribe un script `.gdb` que recrea los breakpoints y se detiene exactamente en el crash. |
+| `--gdb-script` | `Path` | Escribe un script `.gdb` que se detiene exactamente donde ocurrió la falla (solo en `run`/`check`). |
 | `--traza-html` | `Path` | Invoca a `bishop` para generar una visualización paso a paso de la memoria hasta la falla. |
-| `--pista` | `Flag` | Activa el modo pista: informa la señal y la función culpable, omitiendo la línea y corrección. |
+| `--pista` | `Flag` | Activa el modo pista: informa la señal y la función culpable, omitiendo la línea, los valores y la corrección. |
 | `--all-frames` | `Flag` | Muestra marcos de biblioteca de sistema (`libc`, `glibc`) que normalmente se ocultan. |
-| `--struct`, `-s` | `Texto` | Nombre de variable o puntero a `struct` a inspeccionar en el marco de la caída. |
+| `--struct`, `-s` | `Texto` | Nombre de variable o puntero a `struct` a inspeccionar en el marco de la falla. |
 | `--advice` | `Flag` | Incluye consejos pedagógicos adicionales en la salida de terminal. |
+| `--inject-vasquez` | `Flag` | Activa la inyección de fallas de memoria dinámica con `vasquez` vía `LD_PRELOAD`. |
+| `--fail-malloc-at` | `Entero` | Fuerza que la N-ésima llamada a `malloc` devuelva `NULL`. |
+| `--fail-realloc-at` | `Entero` | Fuerza que la N-ésima llamada a `realloc` devuelva `NULL`. |
+| `--fail-calloc-at` | `Entero` | Fuerza que la N-ésima llamada a `calloc` devuelva `NULL`. |
+| `--cascade`, `--vasquez-cascade` | `Flag` | Tras el primer fallo inyectado, hace fallar todas las reservas posteriores. |
+| `--garbage-memory`, `--vasquez-garbage` | `Flag` | Rellena bloques asignados con bytes basura para detectar lecturas sin inicializar. |
 
 #### Inyección de Fallas de Memoria (Integración con Vasquez)
 `hal run` permite auditar cómo reacciona tu código cuando el sistema operativo deniega memoria dinámica:
@@ -242,25 +275,29 @@ hal run programa.c --traza-html fallo_bishop.html
 # Forzar que la 1° llamada a malloc devuelva NULL:
 hal run tp.c --inject-vasquez --fail-malloc-at 1
 
-# Forzar fallo en la 2° llamada a realloc:
+# Forzar fallo en la 2° llamada a realloc o en la 1° a calloc:
 hal run tp.c --inject-vasquez --fail-realloc-at 2
+hal run tp.c --inject-vasquez --fail-calloc-at 1
 
-# Fallos en cascada: tras el primer fallo, todos los malloc/realloc posteriores fallan:
-hal run tp.c --inject-vasquez --fail-malloc-at 1 --cascade
+# Fallos en cascada (alias --vasquez-cascade): tras el primer fallo, todos los siguientes fallan:
+hal run tp.c --inject-vasquez --fail-malloc-at 1 --vasquez-cascade
 
-# Envenenar la memoria asignada con bytes basura (0xAA) para desenmascarar lecturas sin inicializar:
-hal run tp.c --inject-vasquez --garbage-memory
+# Envenenar la memoria asignada con bytes basura (alias --vasquez-garbage):
+hal run tp.c --inject-vasquez --vasquez-garbage
 ```
 
 ---
 
 ### 3.2 `hal explain`
 
-Diseñado para consultas rápidas en el laboratorio. Con la bandera `--resumen`, descarta el lenguaje técnico del
-sistema operativo y entrega una explicación en 4 renglones orientada al código C del estudiante:
+Diseñado para consultas rápidas en el laboratorio. Acepta argumentos posicionales `args` para el programa evaluado,
+entrada estándar (`--stdin` / `-i`), salida estructurada (`--json`) y modo evaluativo (`--pista`). Con la bandera
+`--resumen`, descarta la jerga del sistema operativo y entrega una explicación en cuatro renglones orientada al código C:
 
 ```{code-block} bash
 hal explain tp.c --resumen
+hal explain tp.c arg1 arg2 --stdin "10\n" --resumen --json
+hal explain tp.c --pista
 ```
 
 Ejemplo de salida:
@@ -276,8 +313,8 @@ Para repasar: https://ingcom-unrn-p1.github.io/punteros
 
 ### 3.3 `hal replay` y `hal registers`
 
-Cuando un crash ocurre en medio de una estructura de llamadas compleja, `hal replay` permite volver a ejecutar
-el programa y navegar interactivamente entre los marcos de activación:
+Cuando una falla ocurre en medio de una estructura de llamadas compleja, `hal replay` permite volver a ejecutar
+el programa y revisar la traza forense en terminal Rich:
 
 ```{code-block} bash
 hal replay tp.c
@@ -322,12 +359,12 @@ hal check-fds src/archivos.c
 ### 3.6 `hal valgrind` / `hal parse-valgrind`
 
 Valgrind Memcheck es el estándar para detectar fugas y accesos ilegales, pero sus volcados crudos son extensos
-y difíciles de leer. `hal valgrind` interpreta el reporte y traduce cada violación:
+y difíciles de leer. `hal valgrind` interpreta el reporte (pasado como argumento posicional `log_file` o por `stdin`) y traduce cada violación:
 
 ```{code-block} bash
-# Correr Valgrind volcando a archivo y traducir con hal:
+# Correr Valgrind volcando a archivo y traducir con hal (argumento posicional):
 valgrind --leak-check=full ./mi_programa 2> valgrind.log
-hal valgrind --log-file valgrind.log
+hal valgrind valgrind.log
 
 # O directamente por tubería (pipe):
 valgrind --leak-check=full ./mi_programa 2>&1 | hal valgrind
@@ -338,11 +375,11 @@ valgrind --leak-check=full ./mi_programa 2>&1 | hal valgrind
 ### 3.7 `hal generate-reproducer`
 
 Genera un script en Bash autocontenido (`reproducer.sh`) que recopila el código C, las banderas de compilación,
-las variables de entorno y la entrada estándar exacta para que cualquier compañero o docente pueda recrear el fallo
+los argumentos (`--args` / `-a`) y la entrada estándar exacta (`--stdin` / `-i`) para que cualquier compañero o docente pueda recrear la falla
 sin diferencias de entorno:
 
 ```{code-block} bash
-hal generate-reproducer tp.c -o crash_repro.sh --stdin "datos_de_prueba"
+hal generate-reproducer tp.c -o crash_repro.sh --args "archivo.txt 100" --stdin "datos_de_prueba"
 chmod +x crash_repro.sh
 ./crash_repro.sh
 ```
@@ -352,7 +389,7 @@ chmod +x crash_repro.sh
 ### 3.8 Análisis Forense de Core Dumps Post-Mortem
 
 Cuando un binario colapsa de forma imprevista fuera del entorno de depuración, el kernel de Linux puede generar
-un archivo `core` (volcado de memoria del proceso al momento de la caída).
+un archivo `core` (volcado de memoria del proceso al momento de la falla).
 
 #### Habilitación de Core Dumps en Linux
 Por defecto, la mayoría de las distribuciones establecen un tamaño máximo de core dump de cero (`ulimit -c 0`).
@@ -362,21 +399,21 @@ Para habilitar la generación de volcados en tu terminal:
 # Permitir core dumps de tamaño ilimitado en la sesión actual:
 ulimit -c unlimited
 
-# Ejecutar el programa para producir el volcado ante un fallo:
+# Ejecutar el programa para producir el volcado ante una falla:
 ./bin/programa_con_fallo
 # El sistema reporta: Segmentation fault (core dumped)
 ```
 
 #### Inspección con HAL y GDB
 Una vez generado el archivo core, podés depurarlo post-mortem mediante GDB batch o generar un script de depuración
-interactiva con HAL:
+interactiva con `hal run` (la opción `--gdb-script` pertenece a `run`/`check`, no a `inspect`):
 
 ```{code-block} bash
 # Depurar el core dump con GDB batch:
 gdb --batch -ex "bt full" -ex "info registers" ./bin/programa_con_fallo core
 
-# O usar hal inspect con generación de script para fijar el entorno:
-hal inspect ./bin/programa_con_fallo --gdb-script depurar.gdb
+# O usar hal run para generar un script de GDB detenido en la falla:
+hal run ./bin/programa_con_fallo --gdb-script depurar.gdb
 gdb -x depurar.gdb ./bin/programa_con_fallo
 ```
 
@@ -386,12 +423,12 @@ gdb -x depurar.gdb ./bin/programa_con_fallo
 ## 4. Variables de Entorno y Configuración
 
 `hal` respeta variables de entorno estándar que permiten controlar su comportamiento en terminales de estudiantes
-y servidores de evaluación continua:
+y servidores de evaluación continua. Para especificar un binario alternativo de GDB, usá la opción CLI `--gdb <ruta>`
+(no existe variable `GDB_PATH`).
 
 | Variable de Entorno | Valores Válidos | Efecto Técnico |
 | :--- | :---: | :--- |
 | `P1_PISTA` | `1`, `0` | Si vale `1`, activa el modo pista para evaluaciones (equivalente a pasar `--pista`). Oculta el número de línea, la variable culpable y la sugerencia de corrección. |
-| `GDB_PATH` | Ruta a ejecutable | Permite especificar un binario alternativo de GDB si no se encuentra en el PATH estándar. |
 | `LD_PRELOAD` | Ruta a `.so` | Utilizado internamente con `libvasquez_inject.so` al habilitar `--inject-vasquez`. |
 | `NO_COLOR` | `1` | Desactiva colores ANSI y formato Rich en la terminal. |
 
@@ -405,10 +442,9 @@ de la cátedra:
 
 | Código | Estado | Significado Técnico |
 | :---: | :---: | :--- |
-| `0` | **Éxito (Clean)** | El programa ejecutó y finalizó sin caídas por señales fatales (`SIGSEGV`, `SIGABRT`, etc.) y sin errores de uso. En `hal doctor`, indica que todas las dependencias requeridas están operativas. |
-| `1` | **Fallo Detectado** | Se detectó una caída catastrófica (`crash`), una violación de memoria, o hallazgos pedagógicos que requieren corrección por parte del alumno. |
+| `0` | **Éxito (Clean)** | El programa ejecutó y finalizó con código `0`, sin fallas por señal fatal ni errores internos de HAL. En `hal doctor`, indica que `gcc` está operativo. |
+| `1` | **Falla o Error Detectado** | Devuelve `1` si hubo falla fatal (`es_crash`), si el programa terminó con código distinto de cero (`termino_con_error`, p. ej. `EXIT_FAILURE`), o si `tipo_senal == "ERROR"` (falla de compilación, tiempo límite excedido o entrada inválida). En `hal doctor`, indica que falta `gcc`. |
 | `2` | **Error de Sintaxis / Uso** | Argumentos incorrectos en la línea de comandos, bandera desconocida o archivo fuente/binario no encontrado. |
-| `>2` | **Error del Sistema** | Falla interna no recuperable del entorno, tiempo límite de compilación/GDB excedido o binario de sistema ausente. |
 
 ---
 
@@ -479,7 +515,7 @@ Dirección de memoria inválida: 0x0000000000000000 (SEGV_MAPERR)
 int main(void) {
     // Las cadenas literales residen en el segmento .rodata (sólo lectura)
     char *mensaje = "hola mundo";
-    mensaje[0] = 'H'; // Crash: violación de permisos de página
+    mensaje[0] = 'H'; // Falla: violación de permisos de página
     return 0;
 }
 ```
@@ -538,16 +574,20 @@ Ubicación: canary.c:6 en función 'procesar_clave()'
 
 ---
 
-### Caso 4: Falla de la Pila por Recursión Infinita vs. Marco Sobredimensionado
+### Caso 4: Falla de la Pila (Recursión Infinita, Marco Sobredimensionado o Búfer Local Desbordado)
 
-`hal` inspecciona el consumo de la pila midiendo con GDB el tamaño de cada marco y contrastándolo con el límite
-del sistema (`ulimit -s`):
+`hal` inspecciona el consumo real de la pila midiendo con GDB el tamaño en bytes de cada marco (distancia entre `$sp`
+de marcos consecutivos), lo contrasta con el límite del sistema (`ulimit -s`, habitualmente 8 MiB en Linux; 1 MiB en
+Windows) y consulta estáticamente a **`sebastian`** (como biblioteca con el extra `[ecosistema]`, o por CLI si está en
+el `PATH`) para saber si una función recursiva tiene caso base:
 
 | Causa Identificada | Mecanismo Físico | Diagnóstico y Acción Correctiva |
 | :--- | :--- | :--- |
-| **`recursion-sin-caso-base`** | Miles de llamadas idénticas acumuladas. | La función recursiva carece de condición de corte (`if (n <= 0) return ...`). |
-| **`caso-base-inalcanzable`** | Existe condición de corte, pero el paso recursivo no converge hacia ella. | Verificá el decremento/incremento de los parámetros (ej. llamaste con `f(n)` en lugar de `f(n - 1)`). |
-| **`arreglo-local-demasiado-grande`** | Un solo marco excede el límite de la pila (ej. `int v[10000000];` en `main`). | La pila del sistema suele ser de 8 MiB (1 MiB en Windows). Asigná estructuras gigantes en el Heap mediante `malloc()`. |
+| **`recursion-sin-caso-base`** | Miles de llamadas idénticas acumuladas y `sebastian` confirma que falta caso base. | La función recursiva carece de condición de corte (`if (n <= 0) return ...`). |
+| **`caso-base-inalcanzable`** | `sebastian` detecta caso base, pero los argumentos no convergen hacia él. | Verificá el avance de los parámetros (ej. llamaste con `f(n)` en lugar de `f(n - 1)`, o salteaste `n == 0` restando de a 2). |
+| **`recursion-infinita`** | Miles de llamadas acumuladas cuando no se pudo consultar `sebastian` (p. ej. binario sin `.c` o sin `sebastian`). | Revisá que exista un caso base alcanzable y que cada llamada recursiva achique el problema; si es demasiado profunda, reescribila con un lazo. |
+| **`arreglo-local-demasiado-grande`** | Un solo marco excede el límite de la pila (ej. `int v[10000000];` en `main`). | La pila del sistema suele ser de 8 MiB (1 MiB en Windows). Asigná estructuras grandes en el Heap mediante `malloc()`. |
+| **`desborde-de-buffer-local`** | La pila no se llenó; se escribió más allá de un arreglo local y se corrompió el marco (canario o dirección de retorno). | Acotá todas las escrituras al tamaño del arreglo (`sizeof(buf) - 1`, `snprintf`, `strncpy`) y revisá los índices de los lazos. |
 
 ---
 
@@ -557,7 +597,7 @@ del sistema (`ulimit -s`):
 ```{code-block} c
 :linenos:
 int calcular_modulo(int total, int partes) {
-    return total % partes; // Crash si partes == 0
+    return total % partes; // Falla si partes == 0
 }
 
 int main(void) {
@@ -580,6 +620,29 @@ Ubicación: div_zero.c:2 en función 'calcular_modulo()'
   if (partes == 0) {
       // Manejar error o retornar valor centinela
   }
+```
+
+---
+
+### Caso 6: Programa que Termina con Código de Error Distinto de Cero (`EXIT_FAILURE`)
+
+Cuando el programa no sufre ninguna señal fatal pero finaliza retornando un código distinto de `0` (por ejemplo,
+`return EXIT_FAILURE;` o `exit(1)`), `hal` no lo reporta como ejecución limpia: muestra un **panel amarillo**
+(*Terminó con Error*), registra el hallazgo **`codigo-de-error`** en el JSON/Markdown y devuelve **código de salida `1`**.
+
+```{code-block} c
+:linenos:
+#include <stdlib.h>
+
+int main(void) {
+    return EXIT_FAILURE;
+}
+```
+
+```{code-block} text
+⚠ Terminó con Error
+  El programa finalizó con código de salida 1 (distinto de 0), sin señal fatal.
+  Hallazgo: codigo-de-error
 ```
 
 ---
@@ -616,7 +679,7 @@ explain: $(TARGET)
 check-fds:
 	hal check-fds $(SRCS)
 
-# Generar script de reproducción en caso de crash:
+# Generar script de reproducción en caso de falla:
 repro: $(TARGET)
 	hal generate-reproducer $(TARGET) -o crash_repro.sh
 	@echo "Script reproductor generado en crash_repro.sh"
@@ -639,14 +702,16 @@ clean:
 
 | Señal / Error del Sistema | Código Interno | Manifestación Típica en C | Causa Raíz Frecuente | Acción Correctiva Inmediata |
 | :--- | :--- | :--- | :--- | :--- |
-| `SIGSEGV` | `SEGV_MAPERR` | `ptr->campo` o `*ptr` | Puntero `NULL` (0x0) o puntero sin inicializar. | Verificá `ptr != NULL` antes de acceder; inicializá con `NULL` al declarar. |
-| `SIGSEGV` | `SEGV_ACCERR` | `str[0] = 'a'` | Intento de escritura en literal de cadena `.rodata`. | Declarar como array modificable: `char str[] = "texto";`. |
-| `SIGSEGV` | `pila:recursion` | `f(x)` recursiva | Recursión sin caso base o parámetro que no decrementa. | Asegurar caso base claro (`if (n <= 1) return;`) y avance hacia el corte. |
-| `SIGSEGV` | `pila:arreglo-grande` | `int v[5000000]` | Arreglo local que excede el tamaño del stack (8 MB). | Reservar en Heap con `malloc(N * sizeof(int))` y luego `free()`. |
-| `SIGABRT` | `__stack_chk_fail` | `strcpy(buf, largo)` | Desborde de arreglo local que destruye la dirección de retorno. | Utilizar funciones con límite de tamaño: `snprintf` o `strncpy`. |
+| `SIGSEGV` (`0xC0000005` en Windows) | `SEGV_MAPERR` | `ptr->campo` o `*ptr` | Puntero `NULL` (0x0) o puntero sin inicializar. | Verificá `ptr != NULL` antes de acceder; inicializá con `NULL` al declarar. |
+| `SIGSEGV` (`0xC0000005` en Windows) | `SEGV_ACCERR` | `str[0] = 'a'` | Intento de escritura en literal de cadena `.rodata`. | Declarar como arreglo modificable: `char str[] = "texto";`. |
+| `SIGSEGV` (`0xC00000FD` en Windows) | `recursion-sin-caso-base` / `caso-base-inalcanzable` / `recursion-infinita` | `f(x)` recursiva | Recursión sin caso base o parámetro que no converge. | Asegurar caso base claro (`if (n <= 1) return;`) y avance hacia el corte. |
+| `SIGSEGV` (`0xC00000FD` en Windows) | `arreglo-local-demasiado-grande` | `int v[5000000]` | Arreglo local que excede el tamaño de la pila (8 MiB en Linux / 1 MiB en Windows). | Reservar en Heap con `malloc(N * sizeof(int))` y luego `free()`. |
+| `SIGSEGV` / `SIGABRT` | `desborde-de-buffer-local` / `__stack_chk_fail` | `strcpy(buf, largo)` | Desborde de arreglo local que pisa el canario o la dirección de retorno. | Utilizar funciones con límite de tamaño: `snprintf` o `strncpy`. |
 | `SIGABRT` | `malloc_printerr` | `free(ptr)` | Doble liberación (`double free`) o liberación de puntero no dinámico. | Asignar `ptr = NULL;` inmediatamente tras `free(ptr)`. |
-| `SIGFPE` | `FPE_INTDIV` | `a / b` o `a % b` | Divisor entero con valor 0. | Validar que el denominador no sea cero antes de operar. |
+| `SIGFPE` (`0xC0000094` en Windows) | `FPE_INTDIV` | `a / b` o `a % b` | Divisor entero con valor 0. | Validar que el denominador no sea cero antes de operar. |
+| `SIGILL` (`0xC000001D` en Windows) | `ILL_ILLOPC` | Instrucción ilegal | Salto a dirección inválida o pila corrompida. | Verificar punteros a función y desbordes de arreglos locales. |
 | `SIGBUS` | `BUS_ADRALN` | Cast indebido | Acceso a memoria con puntero desalineado según la arquitectura. | Evitar conversiones arbitrarias entre punteros de distinto tipo. |
+| Código de salida ≠ 0 | `codigo-de-error` | `return EXIT_FAILURE;` | El programa finalizó sin señal fatal pero reportando error al sistema. | Revisar las condiciones de error y el valor retornado por `main()`. |
 
 ---
 
@@ -717,12 +782,20 @@ hal check-fds src/config.c
 `hal` no intenta reinventar un depurador desde cero; articula herramientas probadas de sistemas operativos
 mediante un motor forense inteligente:
 
-- **Motor de Control GDB Batch**: Genera dinámicamente secuencias de comandos para GDB (`set pagination off`,
-  `backtrace full 30`, `info registers`, `info locals`), capturando la salida en un proceso hijo aislado.
+- **Motor de Captura vía API Python de GDB**: Invoca a GDB con `gdb -nx -batch -iex "set auto-load off" -x gdb_captura.py`,
+  pasándole la configuración y recibiendo el resultado en archivos JSON referenciados mediante la variable interna
+  `HAL_CAPTURA_CONFIG`. Como no se parsea texto de consola, la salida `printf` del programa queda completamente separada
+  y nunca puede falsear el diagnóstico. Si `gdb` no está instalado o carece de soporte Python, `hal` aplica un modo de
+  respaldo (fallback) ejecutando el binario directamente (o vía `nostromo`) para informar al menos la señal fatal o el
+  código de salida.
+- **Soporte Multiplataforma (Linux y Windows MSYS2 UCRT64)**: Resuelve automáticamente binarios `.exe`, lee
+  `$_siginfo.AccessViolationInformation.Address` en Windows y traduce excepciones NT (`0xC0000005`, `0xC00000FD`,
+  `0xC0000094`, `0xC000001D`) a la misma taxonomía de fallas que en Linux.
 - **Parser de Símbolos DWARF y ELF**: Extrae información de tipos, offsets de estructuras y nombres de variables
   a partir de la tabla de depuración generada por GCC.
-- **Motor de Diagnóstico Taxonómico**: Analiza la combinación de señal, subcódigo (`si_code`), dirección de memoria,
-  valores de registros y contexto del código fuente para clasificar la falla según la taxonomía oficial de cátedra.
+- **Motor de Diagnóstico Taxonómico y Pila**: Analiza la combinación de señal, subcódigo (`si_code`), dirección de memoria,
+  valores de registros, tamaño de marcos de pila (con consulta estática a `sebastian`) y contexto del código fuente para
+  clasificar la falla según la taxonomía oficial de cátedra.
 - **Formateador Dual**: Emite vistas enriquecidas con paneles y colores para terminales humanas (Rich) o contratos
   estrictos en JSON para el orquestador `ripley` y el evaluador docente `dredd`.
 
@@ -731,13 +804,14 @@ mediante un motor forense inteligente:
 ::::{mermaid}
 graph TD
     PROG[Código C del Estudiante] -->|Compilación -g -O0| BIN[Binario con Símbolos]
-    BIN -->|Ejecución Supervisada| GDB[GDB en Modo Batch]
-    GDB -->|Crash: Señal Fatal| HAL[HAL: Motor Forense Post-Mortem]
+    BIN -->|Ejecución Supervisada| GDB[GDB con API Python / gdb_captura.py]
+    GDB -->|Falla: Señal Fatal o Exit != 0| HAL[HAL: Motor Forense Post-Mortem]
     HAL -->|Backtrace + Variables + Registros| TAX[Taxonomía de Fallas de Cátedra]
     TAX -->|Salida Educativa| TERM[Terminal del Alumno: Rich / --resumen]
     TAX -->|Contrato JSON v1.0.0| RIP[Ripley / CI]
     TAX -->|Sección Markdown| DRD[Dredd: Informe alumno_rN.md]
     HAL -.->|Inyección de Fallas| VASQ[Vasquez LD_PRELOAD]
+    HAL -.->|Análisis de Caso Base| SEB[Sebastian Estático]
     HAL -.->|Traza Paso a Paso| BISH[Bishop Visualizador]
 ::::
 
@@ -748,6 +822,6 @@ graph TD
 
 `hal` se integra como plugin nativo en el ecosistema de evaluación:
 - Está registrado en el catálogo de satélites de `ripley` bajo el identificador `hal`.
-- Emite secciones de reporte conformes a la especificación `dredd-section` (`<!-- dredd-section: hal, tool=hal, version=0.1.0, status=... -->`).
+- Emite secciones de reporte conformes a la especificación `dredd-section` (`<!-- dredd-section: hal, tool=hal, version=1.0.0, status=... -->`).
 
 Para extender sus capacidades o programar verificadores personalizados, consultá la [Guía de Extensión y Creación de Plugins](../2_desarrollo/ripley.md).
