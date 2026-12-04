@@ -2,7 +2,7 @@
 title: "Manual de Referencia: spunkmeyer"
 subtitle: "Spunkmeyer — Detector de Antipatrones de Programación y Vicios Didácticos en C"
 author: "Cátedra de Algoritmos y Programación"
-date: "2026-08-31"
+date: "2026-12-04"
 ---
 
 (manual-spunkmeyer)=
@@ -10,7 +10,9 @@ date: "2026-08-31"
 
 :::{note} Resumen Técnico del Satélite
 
-**Rol en el ecosistema:** Detección estática mediante Tree-Sitter AST de más de 65 antipatrones didácticos y vicios de programación típicos en estudiantes: casteo innecesario de `malloc()`, lazos `while (!feof(f))`, comparaciones redundantes `if (cond == true)`, punteros a variables locales devueltos desde el stack, y desbordamientos previsibles.
+**Versión documentada:** `2027-A.0` (`2026-12-02`)
+
+**Rol en el ecosistema:** Detección estática mediante Tree-Sitter AST de 68 antipatrones didácticos (con alias hasta `AP081`) y vicios de programación típicos en estudiantes: casteo innecesario de `malloc()`, lazos `while (!feof(f))`, comparaciones redundantes `if (cond == true)`, punteros a variables locales devueltos desde el stack, `srand()` en un lazo (`AP078`), `EOF` en `char` (`AP080`) y comparaciones encadenadas `a < b < c` (`AP081`).
 
 :::
 <!-- {note} Resumen Técnico del Satélite -->
@@ -34,14 +36,14 @@ La herramienta **`spunkmeyer`** forma parte del ecosistema oficial de software d
 
 ::::{important}
 
-Para proveer la reproducibilidad técnica de la cátedra, verificá instalar las dependencias nativas del sistema operativo antes de instalar el paquete Python.
+`spunkmeyer` **no requiere binarios externos** (ni `gcc`, ni `clang`, ni `valgrind`). Solo necesita **Python $\ge 3.11$**; los paquetes `tree-sitter` y `tree-sitter-c` se instalan automáticamente como dependencias Python con wheels precompilados.
 
 ::::
 <!-- {important} -->
 
 ### 2.1 Requisitos Previos del Sistema
 
-Instalá los paquetes del sistema requeridos según tu distribución o entorno:
+Verificá contar con Python $\ge 3.11$ y `uv` (o `pip`/`pipx`) según tu sistema operativo:
 
 ::::{tab-set}
 
@@ -50,147 +52,95 @@ Instalá los paquetes del sistema requeridos según tu distribución o entorno:
 ```{code-block} bash
 :linenos:
 sudo apt update && sudo apt install -y \
-    build-essential \
-    gcc \
-    gdb \
-    valgrind \
-    clang-format \
-    libclang-dev \
-    bubblewrap \
-    typst \
-    graphviz \
-    python3-pip \
+    python3 \
     python3-venv
-
 ```
-<!-- {code-block} bash -->
 
 :::
-<!-- {tab-item} Ubuntu / Debian -->
 
 :::{tab-item} Arch Linux / Manjaro
 
 ```{code-block} bash
 :linenos:
 sudo pacman -S --needed \
-    base-devel \
-    gcc \
-    gdb \
-    valgrind \
-    clang \
-    bubblewrap \
-    typst \
-    graphviz \
-    python-pip \
+    python \
     uv
-
 ```
-<!-- {code-block} bash -->
 
 :::
-<!-- {tab-item} Arch Linux / Manjaro -->
 
 :::{tab-item} Fedora / RHEL
 
 ```{code-block} bash
 :linenos:
 sudo dnf install -y \
-    gcc \
-    gcc-c++ \
-    gdb \
-    valgrind \
-    clang-tools-extra \
-    bubblewrap \
-    typst \
-    graphviz \
+    python3 \
     python3-pip
-
 ```
-<!-- {code-block} bash -->
 
 :::
-<!-- {tab-item} Fedora / RHEL -->
 
 :::{tab-item} macOS (Homebrew)
 
-``` bash
-brew install gcc gdb clang-format typst graphviz uv
+```{code-block} bash
+brew install python uv
 ```
-<!-- bash -->
 
 :::
-<!-- {tab-item} macOS (Homebrew) -->
 
-:::{tab-item} Windows (MSYS2 / WSL2)
+:::{tab-item} Windows (WSL2 / PowerShell)
 
 ```{code-block} bash
-:linenos:
-# En WSL2 (Ubuntu): utilizar los paquetes de Ubuntu/Debian arriba.
-# En MSYS2 MINGW64:
-pacman -S --needed \
-    mingw-w64-x86_64-gcc \
-    mingw-w64-x86_64-gdb \
-    mingw-w64-x86_64-clang-tools-extra
-
+# En WSL2 (Ubuntu): usá los paquetes de Ubuntu/Debian arriba.
+# En Windows nativo (PowerShell): instalá Python >= 3.11 y uv:
+winget install --id Python.Python.3.12 -e
+winget install --id astral-sh.uv -e
 ```
-<!-- {code-block} bash -->
 
 :::
-<!-- {tab-item} Windows (MSYS2 / WSL2) -->
 
 ::::
-<!-- {tab-set} -->
 
 ---
 
 ### 2.2 Métodos de Instalación de `spunkmeyer`
 
-Podés instalar `spunkmeyer` mediante cualquiera de los siguientes métodos estándar:
+Podés instalar `spunkmeyer` (`2027-A.0`) directamente desde el repositorio oficial de la cátedra:
 
 ::::{tab-set}
 
 :::{tab-item} uv tool (Recomendado)
 
-``` bash
+```{code-block} bash
 # Instalación aislada de alta velocidad desde el repositorio oficial:
 uv tool install git+https://github.com/INGCOM-UNRN-P1/spunkmeyer
-
-# O en modo editable dentro del clon local de desarrollo:
-uv tool install . --editable
 ```
-<!-- bash -->
 
 :::
-<!-- {tab-item} uv tool (Recomendado) -->
 
 :::{tab-item} pip / venv
 
-``` bash
-# Crear y activar un entorno virtual
+```{code-block} bash
+# Crear y activar un entorno virtual (Python >= 3.11)
 python3 -m venv .venv
 source .venv/bin/activate
 
-# Instalar en modo editable para desarrollo
-pip install -e .
+# Instalar desde el repositorio oficial
+pip install git+https://github.com/INGCOM-UNRN-P1/spunkmeyer
 ```
-<!-- bash -->
 
 :::
-<!-- {tab-item} pip / venv -->
 
 :::{tab-item} pipx
 
-``` bash
+```{code-block} bash
 # Instalación global aislada en tu PATH
 pipx install git+https://github.com/INGCOM-UNRN-P1/spunkmeyer
 ```
-<!-- bash -->
 
 :::
-<!-- {tab-item} pipx -->
 
 ::::
-<!-- {tab-set} -->
 
 ---
 
@@ -219,8 +169,8 @@ spunkmeyer doctor
 <!-- {code-block} bash -->
 
 Comprobaciones ejecutadas por el diagnóstico:
-- **Parser Tree-Sitter C**: Valida que la gramática C AST esté compilada y disponible para el runtime de Python.
-- **Entorno Python**: Comprueba la versión mínima de Python ($\ge 3.10$).
+- **Parser Tree-Sitter C**: Valida que la gramática C AST (`tree-sitter` + `tree-sitter-c`) esté disponible para el runtime de Python.
+- **Entorno Python**: Comprueba la versión mínima de Python ($\ge 3.11$).
 
 Podés emitir este diagnóstico como JSON versionado (`schema_version: "1.0.0"`) usando la bandera `--json`:
 
@@ -244,9 +194,9 @@ A continuación se detallan exhaustivamente la sintaxis, los subcomandos, las op
 | `spunkmeyer detect <rutas...>` | Comando base de detección estática mediante AST Tree-Sitter. |
 | `spunkmeyer explain <codigo>` | Explica en profundidad un antipatrón, con opción de autoevaluación socrática (`--quiz`). |
 | `spunkmeyer catalog` | Muestra el catálogo completo de reglas, alias canónicos y descripciones. |
-| `spunkmeyer report <rutas...>` | Genera la sección Markdown estandarizada para el informe de Dredd. |
-| `spunkmeyer correlate-hal <rutas...> --crash-json <crash.json>` | Cruza antipatrones estáticos con el informe post-mortem forense de caídas emitido por `hal`. |
-| `spunkmeyer diff-versions <dir_v1> <dir_v2>` | Compara dos entregas o versiones para auditar la evolución pedagógica del estudiante. |
+| `spunkmeyer report <rutas...>` | Genera la sección Markdown estandarizada para el informe de Dredd (con bloques `<details>` antes/después). |
+| `spunkmeyer correlate-hal <rutas...> --crash-json <falla.json>` | Cruza antipatrones estáticos con el informe post-mortem forense de fallas emitido por `hal`. |
+| `spunkmeyer diff-versions <dir_v1> <dir_v2>` | Compara dos entregas o versiones para auditar la evolución pedagógica del estudiante (admite `--json`). |
 | `spunkmeyer doctor` | Audita la operatividad de las dependencias sintácticas locales. |
 
 ---
@@ -265,9 +215,9 @@ spunkmeyer check src/ main.c
 | Bandera / Opción | Tipo | Por Defecto | Descripción |
 | :--- | :---: | :---: | :--- |
 | `--ejemplos`, `-e` | Flag | `False` | Muestra paneles con el código incorrecto (Antes) y la versión idiomática recomendada (Después) para cada antipatrón hallado. |
-| `--sin-compartidos` | Flag | `False` | Omite antipatrones compartidos que también son detectados por `gaff` (evita redundancias si corrés ambas herramientas en cascada). |
-| `--json` | Flag | `False` | Emite el reporte consolidado en JSON estricto (`stdout`). |
-| `--md`, `--output-md`, `-o <path>` | Path | `None` | Guarda el informe en Markdown con el bloque de integración de Dredd. |
+| `--sin-compartidos` | Flag | `False` | Omite reglas cuyo dueño canónico en `MATRIZ_CONCORDANCIA` no es `spunkmeyer` (incluye reglas compartidas con `gaff`, `kaneda` y `zhora`) para evitar reportes duplicados en pipelines encadenados. |
+| `--json` | Flag | `False` | Emite el reporte consolidado en JSON estricto (`stdout`), incluyendo la lista normalizada `hallazgos` y los campos de matriz de concordancia (`dueno`, `tambien_en_gaff`, `tambien_en_kaneda`, `tambien_en_zhora`). |
+| `--md`, `--output-md`, `-o <path>` | Path | `None` | Guarda el informe en Markdown con el bloque de integración de Dredd y bloques `<details>` desplegables con ejemplos antes/después. |
 | `--sarif` | Flag | `False` | Emite el reporte en formato OASIS SARIF 2.1.0 para integración con GitHub Actions y visores SARIF en VS Code. |
 | `--rules`, `-r <archivo.yaml>` | Path | `None` | Carga un archivo YAML que restringe el análisis a un subconjunto de reglas activas para el trabajo práctico. |
 
@@ -277,15 +227,18 @@ spunkmeyer check src/ main.c
 
 En el motor interno de `spunkmeyer`, cada antipatrón catalogado posee una severidad calculada:
 
-1. **`warning` (Advertencia didáctica)**: Malas prácticas que no impiden la compilación ni provocan una caída inmediata, pero violan convenciones pedagógicas o degradan la legibilidad (ej: casteo redundante de `malloc()`, comparaciones `== true`, o chequeos antes de `free()`).
-2. **`error` (Riesgo arquitectónico o de memoria crítico)**: Antipatrones que provocan **comportamiento indefinido (Undefined Behavior)**, fugas de recursos, vulnerabilidades de buffer overflow o fallos de segmentación directos:
+1. **`warning` (Advertencia didáctica)**: Malas prácticas que no impiden la compilación ni provocan una falla inmediata, pero violan convenciones pedagógicas o degradan la legibilidad (ej: casteo redundante de `malloc()`, comparaciones `== true`, o chequeos antes de `free()`).
+2. **`error` (Riesgo arquitectónico o de memoria crítico)**: Los 10 códigos críticos de antipatrones que provocan **comportamiento indefinido (Undefined Behavior)**, fugas de recursos, vulnerabilidades de seguridad o fallas de segmentación directos:
    - `0x3001h` (`AP010`): Uso de memoria dinámica sin validar retorno contra `NULL`.
    - `0x3002h` (`AP003`): Retorno de puntero a variable local del stack (*Dangling Stack Pointer*).
+   - `0x300Ch`: Acceso fuera de límites de arreglos o uso de punteros tras liberación.
+   - `0x3014h`: Doble liberación de memoria (*double free*) sobre el mismo puntero.
    - `0x3015h` (`AP024`): Sobrescritura directa de puntero en llamada a `realloc(ptr, ...)`.
    - `0x4001h` (`AP059`): Omisión de verificación de retorno `NULL` en `fopen()`.
    - `0x4006h` (`AP007`): Invocación a `fflush(stdin)` (comportamiento indefinido según ISO C).
-   - `0x400ah` (`AP049`): Lectura con `scanf("%s")` sin especificador de ancho en buffer fijo.
+   - `0x400Ah` (`AP049`): Lectura con `scanf("%s")` sin especificador de ancho en buffer fijo.
    - `0x5008h` (`AP019`): Invocación a la función prohibida `gets()`.
+   - `0x5015h`: Invocación al intérprete de comandos mediante `system()` o `popen()`.
 
 ---
 
@@ -315,7 +268,7 @@ spunkmeyer explain AP001 --quiz
 
 ### 3.5 Subcomando `spunkmeyer catalog`
 
-Imprime la tabla completa de los 68 antipatrones didácticos soportados, con sus códigos, alias, explicaciones y sugerencias:
+Imprime la tabla completa de las 68 entradas del catálogo de antipatrones didácticos soportados (con alias hasta `AP081`, incluyendo `AP078`, `AP080` y `AP081` incorporados en `2027-A.0`), junto a sus códigos, explicaciones y sugerencias:
 
 ```{code-block} bash
 spunkmeyer catalog
@@ -333,14 +286,14 @@ spunkmeyer catalog --json > catalogo_spunkmeyer.json
 
 ### 3.6 Subcomando `spunkmeyer correlate-hal`
 
-Cruza el informe forense post-mortem generado por `hal` tras un fallo de segmentación con los antipatrones detectados estáticamente en el código fuente. Permite identificar de inmediato si un crash en una línea específica se debió a un vicio conceptual:
+Cruza el informe forense post-mortem generado por `hal` tras una falla de segmentación con los antipatrones detectados estáticamente en el código fuente. Permite identificar de inmediato si una falla en una línea específica se debió a un vicio conceptual:
 
 ```{code-block} bash
-# Ejecutar HAL y capturar el informe JSON del crash
-hal run ./bin/ejercicio --json > crash_report.json
+# Ejecutar HAL y capturar el informe JSON de la falla
+hal run ./bin/ejercicio --json > falla_report.json
 
 # Correlacionar con los antipatrones del código fuente
-spunkmeyer correlate-hal src/ --crash-json crash_report.json
+spunkmeyer correlate-hal src/ --crash-json falla_report.json
 ```
 <!-- {code-block} bash -->
 
@@ -348,10 +301,11 @@ spunkmeyer correlate-hal src/ --crash-json crash_report.json
 
 ### 3.7 Subcomando `spunkmeyer diff-versions`
 
-Audita la evolución pedagógica entre dos momentos del desarrollo (por ejemplo, entre la primera entrega del trabajo práctico y la reentrega corregida):
+Audita la evolución pedagógica entre dos momentos del desarrollo (por ejemplo, entre la primera entrega del trabajo práctico y la reentrega corregida). Admite `--json` para emitir el comparativo estructurado:
 
 ```{code-block} bash
 spunkmeyer diff-versions entrega_v1/ entrega_v2/
+spunkmeyer diff-versions entrega_v1/ entrega_v2/ --json
 ```
 <!-- {code-block} bash -->
 
@@ -424,8 +378,7 @@ spunkmeyer check src/ --rules reglas_tp.yaml
 | :---: | :--- | :--- |
 | `0` | **Éxito absoluto**: Código limpio sin antipatrones detectados. | Proceder a la siguiente etapa del flujo (compilación o entrega). |
 | `1` | **Antipatrones detectados**: Se encontraron advertencias pedagógicas en los archivos auditados. | Corregir los vicios señalados o consultar `spunkmeyer explain <codigo>`. |
-| `2` | **Error de invocación o datos**: Parámetros de CLI inválidos, archivo C inexistente o código inexistente en `explain`. | Revisar la ruta de los archivos pasados como argumento. |
-| `>2` | **Falla del sistema**: Excepción interna no controlada o falla crítica al cargar la gramática Tree-Sitter. | Ejecutar `spunkmeyer doctor` para verificar el entorno. |
+| `2` | **Error de invocación o datos**: Parámetros de CLI inválidos, archivo C inexistente o código inexistente en `explain`. | Revisar la ruta de los archivos o el código consultado. |
 
 ---
 
@@ -658,7 +611,7 @@ spunkmeyer explain AP002 --quiz
 spunkmeyer explain AP002 --quiz
 # Analizá la opción (1): feof() únicamente devuelve true luego de que una función
 # de lectura intentó leer bytes inexistentes y falló. Por ello, usarlo en la cabecera
-# del bucle produce la duplicación del último registro.
+# del lazo produce la duplicación del último registro.
 ```
 <!-- bash -->
 
@@ -741,7 +694,7 @@ La siguiente tabla resume los antipatrones más frecuentes cometidos por estudia
 | Alias / Código | Antipatrón | Severidad | Código Incorrecto | Código Idiomático Correcto |
 | :--- | :--- | :---: | :--- | :--- |
 | **`AP001`** (`0x300Ah`) | Casteo redundante de `malloc()` | `warning` | `int *v = (int *)malloc(n);` | `int *v = malloc(n);` |
-| **`AP002`** (`0x4002h`) | Control de bucle con `while(!feof(f))` | `warning` | `while (!feof(f)) { fread(&x, 1, 1, f); }` | `while (fread(&x, 1, 1, f) == 1) { ... }` |
+| **`AP002`** (`0x4002h`) | Control de lazo con `while(!feof(f))` | `warning` | `while (!feof(f)) { fread(&x, 1, 1, f); }` | `while (fread(&x, 1, 1, f) == 1) { ... }` |
 | **`AP003`** (`0x3002h`) | Retorno de puntero a local (Dangling Stack) | `error` | `int* fn() { int x = 5; return &x; }` | `int* fn() { int *x = malloc(sizeof(*x)); return x; }` |
 | **`AP004`** (`0x3008h`) | Chequeo redundante antes de `free()` | `warning` | `if (ptr != NULL) free(ptr);` | `free(ptr);` |
 | **`AP005`** (`0x1005h`) | Comparación booleana explícita | `warning` | `if (es_valido == true)` | `if (es_valido)` |
@@ -752,17 +705,20 @@ La siguiente tabla resume los antipatrones más frecuentes cometidos por estudia
 | **`AP019`** (`0x5008h`) | Invocación a función insegura `gets()` | `error` | `gets(buffer);` | `fgets(buffer, sizeof(buffer), stdin);` |
 | **`AP024`** (`0x3015h`) | Sobrescritura directa en `realloc()` | `error` | `p = realloc(p, nuevo_tam);` | `void *t = realloc(p, tam); if (t) p = t;` |
 | **`AP059`** (`0x4001h`) | Falta de chequeo `NULL` en `fopen()` | `error` | `FILE *f = fopen("x", "r"); getc(f);` | `FILE *f = fopen("x", "r"); if (!f) return;` |
+| **`AP078`** (`0x2019h`) | `srand()` dentro de un lazo | `warning` | `for (int i = 0; i < n; i++) { srand(time(NULL)); r = rand(); }` | Invocá `srand(time(NULL));` una sola vez al inicio de `main()`. |
+| **`AP080`** (`0x4010h`) | `EOF` guardado en una variable `char` | `warning` | `char c; while ((c = getchar()) != EOF)` | `int c; while ((c = getchar()) != EOF)` |
+| **`AP081`** (`0x101Dh`) | Comparaciones encadenadas (`a < b < c`) | `warning` | `if (0 < x < 10)` | `if (0 < x && x < 10)` |
 
 ---
 
 (manual-spunkmeyer-arquitectura)=
 ## 8. Arquitectura Interna y Mecanismo Técnico
 
-La herramienta **`spunkmeyer`** implementa un motor de análisis estático rápido y determinista:
+La herramienta **`spunkmeyer`** (`2027-A.0`) implementa un motor de análisis estático rápido y determinista:
 
-- **Tecnología Núcleo:** Árbol de sintaxis abstracta (**Tree-Sitter C AST Grammar**). A diferencia de linters basados en expresiones regulares simples, Spunkmeyer parsea la estructura gramatical real del código C.
+- **Tecnología Núcleo:** Árbol de sintaxis abstracta (**Tree-Sitter C AST Grammar**) con **consultas Tree-Sitter declarativas sin recursión** (`QueryCursor`), evitando desbordamientos de pila sobre archivos largos y parseando la estructura gramatical real del código C.
 - **Enmascaramiento Previo:** Un preprocesador léxico enmascara comentarios de línea/bloque y secciones `#if 0 ... #endif` para evitar falsos positivos en código no compilado.
-- **Taxonomía Canónica:** Los antipatrones poseen una doble codificación: códigos hexadecimales de cátedra (`0x300Ah`, `0x4002h`) y alias didácticos secuenciales (`AP001` a `AP068`).
+- **Taxonomía Canónica y Concordancia:** El catálogo cuenta con **68 entradas** con doble codificación —códigos hexadecimales de cátedra (`0x300Ah`, `0x4002h`) y alias didácticos hasta `AP081`— y una `MATRIZ_CONCORDANCIA` que declara el dueño canónico (`dueno`) y la superposición con otros satélites (`tambien_en_gaff`, `tambien_en_kaneda`, `tambien_en_zhora`).
 - **Aislamiento y Determinismo:** No requiere compilador binario instalado para escanear código (no ejecuta el programa), lo que permite un análisis instantáneo en cualquier entorno.
 
 ---
@@ -785,9 +741,9 @@ graph TD
     SRC[Código C del Estudiante] --> SPK[Spunkmeyer: Detector de Antipatrones]
     SPK -->|Árbol AST| TS[Tree-Sitter C Parser]
     SPK -->|Exportación Markdown| DREDD[Dredd: Rúbrica y Evaluación]
-    SPK -->|Correlación de Crashes| HAL[Hal: Forense de Segfaults]
+    SPK -->|Correlación de Fallas| HAL[Hal: Forense de Segfaults]
     SPK -->|Satélite Registrado| RIP[Ripley: Orquestador Integral]
-    SPK -->|Omitir compartidos| GAF[Gaff: Linter de Estilo]
+    SPK -->|Omitir compartidos| GAF[Gaff / Kaneda / Zhora]
 
 ::::
 <!-- {mermaid} -->
@@ -796,9 +752,9 @@ graph TD
 
 | Canal | Herramientas Conectadas | Tipo de Datos Transferidos |
 | :--- | :--- | :--- |
-| **Entradas (Inputs)** | Código fuente C (`.c`, `.h`), archivo JSON de crash de `hal`, reglas YAML. | Archivos de texto C, AST nodes, informes JSON de caída forense. |
-| **Salidas (Outputs)** | `dredd` (reportes Markdown), `ripley` (verificación unificada), terminal del estudiante. | Secciones Markdown (`<!-- dredd-section -->`), JSON estructurado, SARIF 2.1.0. |
-| **Sincronización** | `gaff`, `hal`, `ripley` | Bandera `--sin-compartidos` para evitar duplicación con `gaff`, cruce causal con `hal`. |
+| **Entradas (Inputs)** | Código fuente C (`.c`, `.h`), archivo JSON de falla de `hal`, reglas YAML. | Archivos de texto C, AST nodes, informes JSON de falla forense. |
+| **Salidas (Outputs)** | `dredd` (reportes Markdown con `<details>` antes/después), `ripley` (verificación unificada), terminal del estudiante. | Secciones Markdown (`<!-- dredd-section -->`), JSON estructurado (`hallazgos` + concordancia), SARIF 2.1.0. |
+| **Sincronización** | `gaff`, `kaneda`, `zhora`, `hal`, `ripley` | Bandera `--sin-compartidos` según `MATRIZ_CONCORDANCIA` para evitar duplicación con `gaff`, `kaneda` y `zhora`; cruce causal con `hal`. |
 
 ### Pipeline de Integración Recomendado
 

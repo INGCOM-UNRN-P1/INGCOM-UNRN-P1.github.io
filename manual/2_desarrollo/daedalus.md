@@ -2,7 +2,7 @@
 title: "Manual de Referencia: daedalus"
 subtitle: "Daedalus — Compilador Asistido con Cátedra Flags y Traducción de Diagnósticos GCC/Clang"
 author: "Cátedra de Algoritmos y Programación"
-date: "2026-08-31"
+date: "2026-12-04"
 ---
 
 (manual-daedalus)=
@@ -10,9 +10,9 @@ date: "2026-08-31"
 
 :::{note} Resumen Técnico del Satélite
 
-**Rol en el ecosistema:** Compilador pedagógico que aplica los flags de cátedra
-(-std=c11, -Wall, -Wextra, -Werror, -pedantic) y traduce mensajes crípticos del
-compilador a español claro con explicaciones didácticas.
+**Versión documentada:** `2027-A.0` (`2026-12-02`)
+
+**Rol en el ecosistema:** Compilador pedagógico que aplica los flags de cátedra (`-std=c11 -Wall -Wextra -pedantic -Wconversion -Werror=implicit-function-declaration -Werror=return-type -g -O0`, con `-lm` al final) y traduce mensajes crípticos del compilador a español claro con explicaciones didácticas.
 
 :::
 <!-- {note} Resumen Técnico del Satélite -->
@@ -50,7 +50,7 @@ dependencias nativas del sistema operativo antes de instalar el paquete Python.
 
 ### 2.1 Requisitos Previos del Sistema
 
-Instalá los paquetes del sistema requeridos según tu distribución o entorno:
+`daedalus` requiere **Python $\ge 3.11$**, **`uv`** (o `pip`/`pipx`) y un toolchain C con **`gcc`**, **`make`** y **`ld`** (`clang` y `gdb` son opcionales). Instalá los paquetes mínimos del sistema según tu distribución o entorno:
 
 ::::{tab-set}
 
@@ -61,21 +61,12 @@ Instalá los paquetes del sistema requeridos según tu distribución o entorno:
 sudo apt update && sudo apt install -y \
     build-essential \
     gcc \
-    gdb \
-    valgrind \
-    clang-format \
-    libclang-dev \
-    bubblewrap \
-    typst \
-    graphviz \
-    python3-pip \
+    make \
+    python3 \
     python3-venv
-
 ```
-<!-- {code-block} bash -->
 
 :::
-<!-- {tab-item} Ubuntu / Debian -->
 
 :::{tab-item} Arch Linux / Manjaro
 
@@ -84,20 +75,12 @@ sudo apt update && sudo apt install -y \
 sudo pacman -S --needed \
     base-devel \
     gcc \
-    gdb \
-    valgrind \
-    clang \
-    bubblewrap \
-    typst \
-    graphviz \
-    python-pip \
+    make \
+    python \
     uv
-
 ```
-<!-- {code-block} bash -->
 
 :::
-<!-- {tab-item} Arch Linux / Manjaro -->
 
 :::{tab-item} Fedora / RHEL
 
@@ -105,102 +88,76 @@ sudo pacman -S --needed \
 :linenos:
 sudo dnf install -y \
     gcc \
-    gcc-c++ \
-    gdb \
-    valgrind \
-    clang-tools-extra \
-    bubblewrap \
-    typst \
-    graphviz \
+    make \
+    python3 \
     python3-pip
-
 ```
-<!-- {code-block} bash -->
 
 :::
-<!-- {tab-item} Fedora / RHEL -->
 
 :::{tab-item} macOS (Homebrew)
 
-``` bash
-brew install gcc gdb clang-format typst graphviz uv
+```{code-block} bash
+brew install gcc make uv
 ```
-<!-- bash -->
 
 :::
-<!-- {tab-item} macOS (Homebrew) -->
 
 :::{tab-item} Windows (MSYS2 / WSL2)
 
 ```{code-block} bash
 :linenos:
-# En WSL2 (Ubuntu): utilizar los paquetes de Ubuntu/Debian arriba.
-# En MSYS2 MINGW64:
+# En WSL2 (Ubuntu): usá los paquetes de Ubuntu/Debian arriba.
+# En MSYS2 UCRT64:
 pacman -S --needed \
-    mingw-w64-x86_64-gcc \
-    mingw-w64-x86_64-gdb \
-    mingw-w64-x86_64-clang-tools-extra
-
+    mingw-w64-ucrt-x86_64-gcc \
+    mingw-w64-ucrt-x86_64-make
 ```
-<!-- {code-block} bash -->
 
 :::
-<!-- {tab-item} Windows (MSYS2 / WSL2) -->
 
 ::::
-<!-- {tab-set} -->
 
 ---
 
 ### 2.2 Métodos de Instalación de `daedalus`
 
-Podés instalar `daedalus` mediante cualquiera de los siguientes métodos
-estándar:
+Podés instalar `daedalus` (`2027-A.0`) directamente desde el repositorio oficial de la cátedra:
 
 ::::{tab-set}
 
 :::{tab-item} uv tool (Recomendado)
 
-``` bash
+```{code-block} bash
 # Instalación aislada de alta velocidad con uv
-uv tool install . --editable
-
-# O instalar todo el ecosistema de herramientas de la cátedra en lote:
-source ./install_tools.sh
+uv tool install git+https://github.com/INGCOM-UNRN-P1/daedalus
 ```
-<!-- bash -->
 
 :::
-<!-- {tab-item} uv tool (Recomendado) -->
 
 :::{tab-item} pip / venv
 
-``` bash
-# Crear y activar un entorno virtual
+```{code-block} bash
+# Crear y activar un entorno virtual (Python >= 3.11)
 python3 -m venv .venv
 source .venv/bin/activate
 
-# Instalar en modo editable para desarrollo
-pip install -e .
+# Instalar desde el repositorio oficial
+pip install git+https://github.com/INGCOM-UNRN-P1/daedalus
 ```
-<!-- bash -->
 
 :::
-<!-- {tab-item} pip / venv -->
 
 :::{tab-item} pipx
 
-``` bash
+```{code-block} bash
 # Instalación global aislada en tu PATH
-pipx install --editable .
+pipx install git+https://github.com/INGCOM-UNRN-P1/daedalus
 ```
-<!-- bash -->
 
 :::
-<!-- {tab-item} pipx -->
 
 ::::
-<!-- {tab-set} -->
 
 ---
 
@@ -213,9 +170,8 @@ flags y archivos. Para configurarlo permanentemente en tu shell:
 # Configuración automática en Bash / Zsh / Fish
 daedalus --install-completion
 
-# Para cargar el autocompletado en la sesión actual de inmediato:
-source ./install_tools.sh
-
+# Recargá tu shell para activar el autocompletado de inmediato:
+source ~/.bashrc  # o ~/.zshrc
 ````
 <!-- {code-block} bash -->
 
@@ -229,30 +185,30 @@ Ejecutalo para auditar el estado del entorno:
 ````{code-block} bash
 daedalus doctor
 
+# Salida estructurada en JSON (schema_version: "1.0.0"):
+daedalus doctor --json
 ````
 <!-- {code-block} bash -->
 
 #### Comprobaciones Ejecutadas por el Diagnóstico:
-- **Compilador C**: Verifica disponibilidad de `gcc` o `clang` con soporte de
-  estándares C11 y C23.
-- **Depurador y Core Dumps**: Comprueba que `gdb` esté instalado y que `ulimit
-  -c` permita generación de core dumps.
-- **Herramientas de Memoria**: Valida la presencia de `valgrind` y librerías
-  `libasan`/`libubsan`.
-- **Formateo y Estilo**: Verifica el binario `clang-format` (versión 16+).
-- **Sandboxing de Kernel**: Audita permisos no privilegiados de `bwrap`
-  (Bubblewrap namespaces).
-- **Generador de Tipografía y Documentos**: Comprueba `typst` ($\ge 0.11$) y
-  `dot` (Graphviz).
+
+| Dependencia | Criticidad | Qué verifica |
+| :--- | :---: | :--- |
+| **`gcc`** | Requerida | Presencia del compilador GCC en el `PATH` y versión disponible. |
+| **`clang`** | Opcional | Presencia de Clang como backend alternativo (`--compiler clang`). |
+| **`make`** | Requerida | Disponibilidad de GNU Make para compilación y auditoría de `Makefile`. |
+| **`gdb`** | Opcional | Disponibilidad del depurador GNU para depurar binarios compilados con `-g`. |
+| **`ld`** | Requerida | Enlazador del sistema necesario para construir ejecutables. |
+| **`gcc (SARIF)`** | Opcional | Soporte de `-fdiagnostics-format=sarif-stderr` (GCC 13+) para parseo estructurado de diagnósticos. |
 
 #### Matriz de Resolución de Problemas:
 
 | Síntoma / Alerta de `doctor` | Causa Raíz | Acción Correctiva |
 | :--- | :--- | :--- |
-| `❌ gcc / clang no encontrado` | Toolchain C faltante | Instalá `build-essential` o `base-devel`. |
-| `❌ bwrap permisos insuficientes` | User namespaces desactivados | Habilitá `sysctl kernel.unprivileged_userns_clone=1`. |
-| `❌ typst no disponible` | Motor de PDF faltante | Descargá Typst vía `cargo install typst-cli` o gestor de paquetes. |
-| `❌ gdb no responde` | GDB sin interfaz MI/Python | Reinstalá `gdb` completo desde el repositorio oficial. |
+| `❌ gcc no encontrado` | Toolchain C faltante | Instalá `build-essential` (Debian/Ubuntu), `base-devel` (Arch) o `mingw-w64-ucrt-x86_64-gcc` (MSYS2 UCRT64). |
+| `❌ make no encontrado` | GNU Make faltante | Instalá `make` desde el gestor de paquetes del sistema. |
+| `❌ ld no encontrado` | Binutils faltante | Instalá `binutils` o el metapaquete `build-essential` / `base-devel`. |
+| `⚠️ gcc (SARIF) no disponible` | GCC anterior a versión 13 | Opcional: `daedalus` cae automáticamente al motor de texto (`"texto"`). Actualizá a GCC 13+ para usar el motor `"sarif"`. |
 
 (manual-daedalus-comandos)=
 ## 3. Referencia Detallada de Uso y Sintaxis CLI
@@ -280,6 +236,9 @@ Al compilar mediante `daedalus compile`, la herramienta inyecta automáticamente
 | Variable | Valores Permitidos | Efecto Técnico |
 | :--- | :--- | :--- |
 | `P1_PISTA` | `1`, `true`, `si`, `sí`, `yes` | Activa globalmente el **Modo Pista** para evaluaciones y parciales. Oculta la línea exacta, la columna, el fragmento de código y la sugerencia de corrección; informa únicamente la función afectada y la naturaleza conceptual del error. |
+| `DAEDALUS_TELEMETRIA` | `1` (por defecto) / `0`, `false`, `no`, `off` | Controla el registro local opcional de estadísticas de errores para `daedalus stats`. Con `0`/`off` desactiva la escritura del historial local. |
+| `DAEDALUS_HISTORIAL` | Ruta de archivo | Define una ruta personalizada para el archivo local de historial de diagnósticos. |
+| `DAEDALUS_COHORTE` | Identificador de texto | Etiqueta los registros locales con una cohorte (ej. `2027-A`) para filtrar luego con `daedalus stats --cohorte`. |
 
 ---
 
@@ -291,8 +250,8 @@ La herramienta cumple rigurosamente el estándar POSIX para scripts y Makefiles:
 | :---: | :--- | :--- |
 | `0` | **Éxito (OK)** | Compilación limpia sin errores ni advertencias; o comando de auditoría/diagnóstico sin anomalías. |
 | `1` | **Fallo de Compilación / Verificación** | El compilador detectó errores o advertencias bajo flags estrictos, se detectaron ciclos en `#include`, faltan flags obligatorios, o `doctor` encontró dependencias ausentes. |
-| `2` | **Error de Argumentos / CLI** | Parámetros inválidos, archivo fuente inexistente, o ausencia de texto en `stdin` al invocar `translate`. |
-| `124` | **Timeout** | El proceso de compilación excedió el tiempo límite estipulado (por defecto 10 segundos). |
+| `2` | **Error de Argumentos / CLI** | Parámetros inválidos, archivo fuente o archivo de log inexistente (incluso en `translate`), o ausencia de texto en `stdin` al invocar `translate`. |
+| `124` | **Tiempo límite** | El proceso de compilación excedió el tiempo límite estipulado (por defecto 10 segundos). |
 
 ---
 
@@ -332,36 +291,37 @@ daedalus compile FUENTES... [OPCIONES]
 - **`-o, --output RUTA`** (`Path`): Ruta del binario de salida ejecutable. Si se omite, se genera un binario temporal.
 - **`--flags TEXTO`** (`str`): Banderas adicionales para el compilador separadas por espacio (ej. `--flags "-Iinclude -DDEBUG"`).
 - **`--compiler, --cc [gcc|clang]`** (`str`, default: `gcc`): Compilador backend a utilizar.
-- **`--json`** (`bool`, default: `False`): Emite el reporte en formato estructurado JSON.
+- **`--sanitize`** (`bool`, default: `False`): Agrega instrumentación de sanitizadores (`-fsanitize=address,undefined -fno-omit-frame-pointer -g -O0`) para detectar desbordamientos, fugas y comportamiento indefinido al ejecutar el binario (pensado para encadenar con `tetsuo`).
+- **`--json`** (`bool`, default: `False`): Emite el reporte en formato estructurado JSON con `schema_version: "1.0.0"`, la lista `diagnosticos` y los `hallazgos` normalizados de la taxonomía común `yutani`.
 - **`--md, --output-md RUTA`** (`Path`): Genera la sección Markdown estructurada para Dredd.
 - **`--guide`** (`bool`, default: `False`): Genera una guía detallada de resolución paso a paso en Markdown.
 - **`--dedup`** (`bool`, default: `False`): Suprime advertencias repetitivas o errores en cascada.
 - **`--pista`** (`bool`, default: `False`): Activa el modo pista para exámenes (conserva el tipo de error y función; oculta línea, columna y sugerencia).
-- **`--primer-error`** (`bool`, default: `False`): Muestra únicamente el primer error encontrado con su causa.
+- **`--primer-error, --explain-first`** (`bool`, default: `False`): Muestra únicamente el primer error encontrado con su causa raíz.
 
 ---
 
 (subcmd-daedalus-translate)=
 ### 3.5 `daedalus translate`
 
-Traduce un log de error de compilación previo sin volver a compilar los fuentes.
+Traduce un log de error de compilación previo sin volver a compilar los fuentes. Si se indica un archivo que no existe, termina con código de salida `2`.
 
 ```bash
 daedalus translate [ARCHIVO_LOG] [OPCIONES]
 ```
 
 - **`stderr_file`** (`Optional[Path]`): Archivo con la salida de error de GCC/Clang. Si no se pasa ningún archivo, lee desde `stdin`.
-- **`--json`**: Emite el sobre estándar en JSON.
+- **`--json`**: Emite el sobre estándar en JSON (`schema_version: "1.0.0"`, `diagnosticos` y `hallazgos` de `yutani`).
 - **`--dedup`**: Suprime advertencias redundantes.
 - **`--pista`**: Filtra en modo pista.
-- **`--primer-error`**: Muestra solo el primer error.
+- **`--primer-error, --explain-first`**: Muestra solo el primer error con su causa raíz.
 
 ```bash
 # Vía tubería estándar:
 gcc -Wall src/main.c 2>&1 | daedalus translate
 
 # Desde archivo guardado:
-daedalus translate build_error.log --primer-error
+daedalus translate build_error.log --explain-first
 ```
 
 ---
@@ -369,17 +329,17 @@ daedalus translate build_error.log --primer-error
 (subcmd-daedalus-check-flags)=
 ### 3.6 `daedalus check-flags` y `daedalus suggest-flags`
 
-Auditan los flags configurados en el proyecto o sugieren bibliotecas faltantes a partir del código o del error de enlazado.
+Auditan los flags configurados en el proyecto o sugieren bibliotecas faltantes a partir del código o del error de enlazado. Ambos admiten `--json` (`schema_version: "1.0.0"`).
 
 ```bash
 # Auditar un Makefile:
-daedalus check-flags -m Makefile
+daedalus check-flags -m Makefile --json
 
 # Evaluar flags arbitrarios:
 daedalus check-flags -f "-Wall -O2"
 
 # Analizar un fuente para deducir dependencias faltantes (como -lm):
-daedalus suggest-flags src/calculos.c
+daedalus suggest-flags src/calculos.c --json
 ```
 
 ---
@@ -387,7 +347,7 @@ daedalus suggest-flags src/calculos.c
 (subcmd-daedalus-check-deps)=
 ### 3.7 `daedalus check-deps`
 
-Construye el grafo de directivas `#include` y verifica la ausencia de dependencias circulares en las cabeceras del proyecto.
+Construye el grafo de directivas `#include` y verifica la ausencia de dependencias circulares en las cabeceras del proyecto. Admite `--json` (`schema_version: "1.0.0"`).
 
 ```bash
 daedalus check-deps src/ include/
@@ -400,7 +360,7 @@ daedalus check-deps src/ include/
 (subcmd-daedalus-check-standards)=
 ### 3.8 `daedalus check-standards`
 
-Evalúa la compatibilidad de un archivo fuente simultáneamente contra C99, C11, C17 y C23.
+Evalúa la compatibilidad de un archivo fuente simultáneamente contra C99, C11, C17 y C23. Admite `--json` (`schema_version: "1.0.0"`).
 
 ```bash
 daedalus check-standards src/algoritmo.c
@@ -411,7 +371,7 @@ daedalus check-standards src/algoritmo.c
 (subcmd-daedalus-check-arch)=
 ### 3.9 `daedalus check-arch`
 
-Analiza advertencias de compilación para detectar riesgos de portabilidad al compilar entre 32 y 64 bits (discrepancias entre `sizeof(int)`, `sizeof(long)` y tamaños de punteros).
+Analiza advertencias de compilación para detectar riesgos de portabilidad al compilar entre 32 y 64 bits (discrepancias entre `sizeof(int)`, `sizeof(long)` y tamaños de punteros). Admite `--json` (`schema_version: "1.0.0"`).
 
 ```bash
 daedalus check-arch build_stderr.log
@@ -460,10 +420,11 @@ daedalus compile-commands src/*.c -o compile_commands.json
 (subcmd-daedalus-stats)=
 ### 3.13 `daedalus stats` / `daedalus history`
 
-Muestra estadísticas históricas de los errores de compilación más frecuentes en el entorno local del estudiante:
+Muestra estadísticas históricas de los errores de compilación más frecuentes en el entorno local del estudiante. La telemetría es estrictamente local y opcional (se desactiva con `DAEDALUS_TELEMETRIA=0` y su ruta se personaliza con `DAEDALUS_HISTORIAL`). Admite filtrado por cohorte (`--cohorte` o `DAEDALUS_COHORTE`) y salida `--json` (`schema_version: "1.0.0"`):
 
 ```bash
 daedalus stats
+daedalus stats --cohorte 2027-A --json
 ```
 
 ---
@@ -471,10 +432,11 @@ daedalus stats
 (subcmd-daedalus-catalog)=
 ### 3.14 `daedalus catalog` / `daedalus list-warnings`
 
-Lista el catálogo institucional de advertencias documentadas con su correspondiente cita normativa ISO C:
+Lista el catálogo institucional de advertencias documentadas con su correspondiente cita normativa ISO C. Admite `--json` (`schema_version: "1.0.0"`):
 
 ```bash
 daedalus catalog
+daedalus catalog --json
 ```
 
 ---
@@ -624,13 +586,13 @@ Compilar con símbolos DWARF completos para depurar con GDB.
 
 **Instrucción de ejecución:**
 ```bash
-daedalus compile src/main.c -g3 -o bin/debug_app
+daedalus compile src/main.c --flags "-g3" -o bin/debug_app
 ```
 ::::
 
 ::::{solution} daedalus-desafio-3
 ```bash
-daedalus compile src/main.c -g3 -o bin/debug_app
+daedalus compile src/main.c --flags "-g3" -o bin/debug_app
 # Comprobá que la salida confirme la ausencia de advertencias o errores pendientes.
 ```
 ::::
@@ -704,16 +666,12 @@ A continuación se detallan las causas conceptuales y soluciones inmediatas de l
 (manual-daedalus-arquitectura)=
 ## 8. Arquitectura Interna y Mecanismo Técnico
 
-La herramienta **`daedalus`** implementa un motor de alta precisión basado en:
+La herramienta **`daedalus`** (`2027-A.0`) implementa un motor de traducción determinista basado en:
 
-- **Tecnología Núcleo:** `GCC 13/14 + Clang 18 + Regex Pedagogical Diagnostics
-  Matcher + Cátedra Flags Engine`.
-- **Aislamiento y Determinismo:** Diseñada para operar sin efectos colaterales
-  en entornos de integración continua (CI), terminales de estudiantes y
-  servidores docentes headless.
-- **Manejo de Errores Pedagógico:** Todo fallo de sintaxis, memoria o lógica se
-  traduce en una acción prescriptiva concreta con su respectiva justificación
-  técnica.
+- **Motor Dual SARIF / Texto (`yutani.sarif`):** Con GCC 13 o superior, invoca el compilador con `-fdiagnostics-format=sarif-stderr` y parsea la salida estructurada mediante `yutani.sarif` (motor `"sarif"`). En compiladores anteriores o al traducir logs de texto con `translate`, utiliza el parser de expresiones regulares (motor `"texto"`).
+- **Determinismo de Locale (`LC_ALL=C`):** Fuerza `LC_ALL=C` en el subproceso del compilador para garantizar que los mensajes crudos de GCC/Clang salgan siempre en inglés estable, evitando fallas de coincidencia por idioma del sistema operativo.
+- **Esquema JSON Unificado (`schema_version: "1.0.0"`):** Los subcomandos con `--json` (`compile`, `translate`, `doctor`, `stats`/`history`, `check-flags`, `suggest-flags`, `catalog`/`list-warnings`, `check-arch`, `check-standards`, `check-deps`) emiten sobres versionados; en `compile` y `translate` incluyen tanto `diagnosticos` como los `hallazgos` normalizados de `yutani`.
+- **Aislamiento y Determinismo:** Diseñada para operar sin efectos colaterales en entornos de integración continua (CI), terminales de estudiantes y servidores docentes headless.
 
 ---
 
@@ -748,7 +706,7 @@ graph TD
 | :--- | :--- | :--- |
 | **Entradas (Inputs)** | - `Código fuente de estudiantes y starter kits` | Código fuente, AST, binarios, testcases, contratos |
 | **Salidas (Outputs)** | - `tetsuo (sanitizers)`
-- `hal (diagnósticos de crash)`
+- `hal (diagnósticos de falla)`
 - `nostromo (ejecución)` | Informes Markdown, diagnósticos Rich, JSON, actas |
 | **Sincronización** | `esper`, `ripley`, `hal`, `tetsuo` | Validación cruzada, flags compartidos y autofix |
 
@@ -769,8 +727,25 @@ daedalus compile src/*.c -o bin/app && nostromo run --binary ./bin/app
 (manual-daedalus-seccion-plugins)=
 ## 10. Extensión, Desarrollo de Plugins y API Python
 
-Para crear tus propias reglas, conectores de evaluación o integrar `daedalus`
-programáticamente en pipelines de CI/CD:
+Podés invocar `daedalus` programáticamente desde scripts de corrección o pipelines Python mediante su API pública:
+
+```{code-block} python
+from pathlib import Path
+from daedalus import compilar_archivos, traducir
+
+# Compilar fuentes con flags de cátedra y sanitizadores
+resultado = compilar_archivos(
+    [Path("src/main.c")],
+    salida=Path("bin/app"),
+    sanitize=True,
+)
+print(resultado.exito, len(resultado.diagnosticos))
+
+# Traducir un log de stderr sin invocar al compilador
+diagnosticos = traducir("src/main.c:4:5: error: expected ';' before 'return'\n")
+```
+
+Para crear tus propias reglas o conectores de evaluación en el ecosistema:
 
 - 👉 **Consultá la guía completa:** [Guía de Extensión y Creación de
   Plugins](ripley.md)
