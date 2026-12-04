@@ -23,8 +23,10 @@ Herramientas de uso cotidiano durante la resolución de ejercicios y trabajos pr
 * **[Bishop](2_desarrollo/bishop.md)**: Trazador y visualizador de memoria (Stack y Heap) paso a paso.
 * **[Kaneda](2_desarrollo/kaneda.md)**: Auditor estático de seguridad y funciones prohibidas.
 * **[Nostromo](2_desarrollo/nostromo.md)**: Sandbox de ejecución aislada y acotada con Bubblewrap.
-* **[Entorno](2_desarrollo/entorno.md)**: Suite portátil y configuración de terminal (WezTerm/WSL).
-* **[Librerías C](2_desarrollo/librerias_c.md)**: Implementaciones canónicas de Tipos de Datos Abstractos (TDAs).
+* **[Entorno](2_desarrollo/entorno.md)**: Suite portátil y configuración de terminal (WezTerm/MSYS2/WSL/Linux).
+* **[Jonesy](2_desarrollo/jonesy.md)**: IDE de terminal en Rust con compilación, depuración y memoria en vivo.
+* **[Construct](2_desarrollo/construct.md)**: IDE pedagógico y VM Debian acelerada con el perfil completo de estudiante.
+* **[Librerías C](2_desarrollo/librerias_c.md)**: Bibliotecas C de la cátedra (`treadstone`, `mini_valgrind`, `bitmaps` y `sonido`).
 
 ### 2. Diagnóstico y Depuración
 

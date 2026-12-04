@@ -1,437 +1,251 @@
 ---
 title: "Manual de Referencia: librerias-c"
-subtitle: "Bibliotecas Canónicas de Cátedra de Tipos Abstractos de Datos"
+subtitle: "Bibliotecas Oficiales de la Cátedra para Pruebas, Memoria, Imágenes y Audio"
 author: "Cátedra de Algoritmos y Programación"
-date: "2026-10-29"
+date: "2026-12-04"
 ---
 
 (manual-librerias-c)=
-# librerias-c — Bibliotecas Canónicas de Cátedra de TDAs
+# librerias-c — Bibliotecas Oficiales de Cátedra en C11
 
-:::{note} Resumen Técnico del Satélite
+:::{note} Resumen Técnico (Release `2027-A.0`)
 
-**Rol en el ecosistema:** Colección de implementaciones de referencia de Tipos
-de Datos Abstractos (TDA) en C11. Cada estructura cuenta con encapsulamiento
-opaco estricto, contratos formales en tiempo de ejecución (`tda/contracts.h`),
-políticas explícitas de propiedad de memoria (*ownership*) y baterías de
-pruebas unitarias automatizadas.
+**Rol en el ecosistema:** Conjunto de las cuatro bibliotecas C11 oficiales mantenidas por la cátedra para la release `2027-A.0`: pruebas unitarias y contratos (`treadstone`), detección didáctica de fugas de memoria en Windows/MinGW (`mini_valgrind`), manipulación de imágenes BMP (`bitmaps`) y generación/lectura de audio WAV (`sonido`).
 
 :::
-<!-- {note} Resumen Técnico del Satélite -->
+<!-- {note} Resumen Técnico -->
+
+| Biblioteca | Artefacto | Cabecera principal | Propósito |
+| :--- | :--- | :--- | :--- |
+| **`treadstone`** | `libp1_test.a` | `p1_test.h` | Pruebas unitarias C11, rescate de señales, tiempo límite y contratos TDA. |
+| **`mini_valgrind`** | `libmini_valgrind.a` o *header-only* | `mini_valgrind.h` | Rastreador didáctico de fugas, *double free* y liberaciones inválidas (Windows/MSYS2). |
+| **`bitmaps`** | `libbitmap.a` | `bitmap/libreria.h` | Creación, lectura y escritura de imágenes `.bmp` de 24 bits sin compresión. |
+| **`sonido`** | `libreria/liblibreria.a` | `libreria/libreria.h` | Creación, lectura y escritura de audio `.wav` PCM de 16 bits sin compresión. |
 
 ---
 
-(manual-librerias-c-principios)=
-## 1. Principios de Diseño y Arquitectura de TDAs
+(manual-librerias-c-treadstone)=
+## 1. `treadstone` (`libp1_test.a`) — Pruebas Unitarias y Contratos
 
-Las bibliotecas canónicas de la cátedra siguen estándares rigurosos de ingeniería de software en C:
+Framework de pruebas unitarias para C11 con soporte POSIX, distribuido como biblioteca estática `libp1_test.a` (disponible en `build/` y en la raíz del repositorio) y administrable con `manage.sh`, `library.spec` y `library.json`.
 
-1. **Encapsulamiento Opaco Absoluto**:
-   Los archivos de cabecera (`.h`) exponen únicamente tipos incompletos (`typedef struct vector vector_t;`). La definición real de los campos del struct reside de forma exclusiva en el archivo fuente (`.c`). Si el código cliente intenta acceder a miembros internos directamente (`vector->datos`), el compilador aborta inmediatamente con un error de tipo incompleto.
-2. **Genericidad Basada en Punteros Universales (`void *`)**:
-   Los TDAs no restringen los elementos a tipos primitivos; almacenan punteros a cualquier dato asignado en heap por el usuario.
-3. **Gestión Explícita de Propiedad de Memoria (*Ownership*)**:
-   El TDA es dueño de sus nodos y bloques dinámicos de gestión interna. Los datos almacenados son propiedad del cliente. Para liberar datos sin introducir fugas ni violar el encapsulamiento, las primitivas de destrucción reciben punteros a funciones callback (`void (*destructor)(void *)`).
-4. **Contratos Formales e Invariantes en Runtime**:
-   Cada primitiva valida sus precondiciones, postcondiciones e invariantes estructurales antes y después de cada mutación.
+### 1.1 Cabeceras Incluidas
 
----
+- `p1_test.h`: motor de ejecución, orquestador CLI, rescate de señales, tiempo límite, hooks y aserciones generales.
+- `p1_arrays.h`: aserciones sobre arreglos numéricos, ordenamiento y contención.
+- `p1_files.h`: comprobaciones sobre existencia y contenido de archivos de texto o binarios.
+- `p1_stdio.h`: captura y simulación de `stdin`, `stdout` y `stderr`.
+- `tda/contracts.h`: macros de diseño por contrato e invariantes estructurales para TDAs.
 
-(manual-librerias-c-catalogo)=
-## 2. Catálogo Canónico de Tipos de Datos Abstractos
+### 1.2 Persistencia, Señales y Tiempo Límite
 
-A continuación se detalla la especificación de interfaces, complejidades y contratos de las seis estructuras canónicas de la materia.
+- **Persistencia bajo `-DNDEBUG`:** a diferencia de `assert()` de `<assert.h>`, las aserciones de `p1_test` permanecen activas tanto con `-DNDEBUG` como con `-DDEBUG`.
+- **Aislamiento de fallas (`setjmp`/`longjmp`):** una aserción que falla detiene únicamente el test en curso y permite continuar con el resto de la suite.
+- **Rescate de señales de hardware:** captura `SIGSEGV`, `SIGFPE`, `SIGILL` y `SIGBUS` para reportar accesos inválidos o divisiones por cero como pruebas fallidas sin abortar el runner.
+- **Tiempo límite POSIX:** utiliza `alarm()` y `SIGALRM` para interrumpir pruebas colgadas en lazos infinitos.
 
-### 2.1 Vector Dinámico (`vector_t`)
+### 1.3 Opciones de Línea de Comandos (CLI)
 
-Estructura de almacenamiento contiguo con capacidad auto-redimensionable mediante factor geométrico ($2 \times$ al llenarse, $1/2$ al descender a un cuarto de ocupación).
+| Opción | Efecto |
+| :--- | :--- |
+| `-k`, `--filter <texto>` | Ejecuta únicamente las pruebas cuyo nombre contiene `<texto>`. |
+| `-f`, `--fail-fast` | Detiene la suite tras la primera falla. |
+| `-q`, `--quiet` | Salida compacta en una línea (`.` acierto, `F` falla, `S` omitido). Emite en `stderr` líneas estructuradas `P1_FALLO<TAB>test<TAB>archivo:línea<TAB>aserción` o `P1_CRASH<TAB>test<TAB>señal` (usadas por `vassili`). |
+| `-t`, `--timeout <seg>` | Configura el tiempo límite en segundos por prueba. |
+| `--tap` | Emite salida en formato Test Anything Protocol v13. |
+| `--md-report <ruta>` | Genera un reporte consolidado en Markdown (GFM). |
+| `--no-color` | Desactiva las secuencias ANSI de color. |
 
-- **Complejidad Temporal:**
-  - Acceso por índice: $O(1)$
-  - Inserción al final: $O(1)$ amortizado
-  - Inserción o eliminación en posición intermedia: $O(n)$
+### 1.4 Catálogo de Aserciones, Heap y Hooks
 
-#### Interfaz Formal (`vector.h`)
+- **Valores y memoria:** `ASSERT_TRUE`/`FALSE`, `ASSERT_INT_EQ`/`NE`/`LT`/`LE`/`GT`/`GE`/`BETWEEN`, `ASSERT_UINT_EQ`/`NE`, `ASSERT_DOUBLE_EQ`/`NE`/`NEAR_REL`, `ASSERT_PTR_NULL`/`NOT_NULL`/`EQ`/`NE`, `ASSERT_MEM_EQ` (volcado hexadecimal), variantes con pista pedagógica `ASSERT_*_HINT(..., "pista")`.
+- **Cadenas con diff posicional:** `ASSERT_STR_EQ`, `ASSERT_STR_NE`, `ASSERT_STR_CASE_EQ`, `ASSERT_STR_CONTAINS`. Cuando `ASSERT_STR_EQ` falla, informa la primera posición distinta con línea y columna, muestra fragmentos con `\n`, `\t` y `\r` visibles, señala el punto con `^` e indica cuántos caracteres faltan o sobran si una cadena es prefijo de la otra.
+- **Arreglos y flujos estándar:** `ASSERT_ARRAY_INT_EQ`, `ASSERT_ARRAY_INT_SORTED_ASC`/`DESC`, `ASSERT_ARRAY_DOUBLE_EQ`, `ASSERT_STR_ARRAY_EQ`, `ASSERT_ARRAY_INT_CONTAINS`/`NOT_CONTAINS`, `ASSERT_STDOUT_EQ`/`CONTAINS`, `ASSERT_STDERR_EQ`/`CONTAINS`, `ASSERT_STDIO_EQ`, `ASSERT_STDIN_CONSUMED`.
+- **Tracking de heap en tiempo de ejecución:** `ASSERT_NO_LEAKS`, `ASSERT_ALLOC_COUNT` y `ASSERT_FREE_COUNT` verifican asignaciones y liberaciones dentro de la prueba.
+- **Ciclo de vida y determinismo:** `BEFORE_EACH` y `AFTER_EACH` (preparación y limpieza por prueba), `SUBCASE` (subcasos dentro de un test), `SKIP_TEST` / `TEST_SKIP` (omisión explícita) y `RUN_TEST_SEEDED` (ejecución determinista con semilla fija para `rand()`).
 
-```{code-block} c
-:linenos:
-#ifndef VECTOR_H
-#define VECTOR_H
+### 1.5 Inyección de Fallas con `holden` (`P1_FALLAR_EN`)
 
-#include <stdbool.h>
-#include <stddef.h>
-
-typedef struct vector vector_t;
-
-// Constructor y destructor
-vector_t *vector_crear(size_t capacidad_inicial);
-void vector_destruir(vector_t *vector, void (*destructor)(void *));
-
-// Primitivas de mutación
-bool vector_agregar(vector_t *vector, void *dato);
-bool vector_insertar(vector_t *vector, size_t pos, void *dato);
-void *vector_eliminar(vector_t *vector, size_t pos);
-bool vector_redimensionar(vector_t *vector, size_t nueva_capacidad);
-
-// Consultores y selectores
-void *vector_obtener(const vector_t *vector, size_t pos);
-bool vector_guardar(vector_t *vector, size_t pos, void *dato);
-size_t vector_cantidad(const vector_t *vector);
-size_t vector_capacidad(const vector_t *vector);
-bool vector_esta_vacio(const vector_t *vector);
-
-#endif /* VECTOR_H */
-```
-<!-- {code-block} c -->
-
----
-
-### 2.2 Lista Simplemente Enlazada (`lista_t`)
-
-Colección secuencial basada en nodos dinámicos conectados en un único sentido, con punteros auxiliares a primer y último elemento.
-
-- **Complejidad Temporal:**
-  - Inserción y eliminación en extremos: $O(1)$
-  - Acceso o búsqueda por valor: $O(n)$
-  - Inserción o eliminación arbitraria con iterador externo: $O(1)$
-
-#### Interfaz Formal (`lista.h`)
-
-```{code-block} c
-:linenos:
-#ifndef LISTA_H
-#define LISTA_H
-
-#include <stdbool.h>
-#include <stddef.h>
-
-typedef struct lista lista_t;
-typedef struct lista_iter lista_iter_t;
-
-// Primitivas de la lista
-lista_t *lista_crear(void);
-bool lista_esta_vacia(const lista_t *lista);
-bool lista_insertar_primero(lista_t *lista, void *dato);
-bool lista_insertar_ultimo(lista_t *lista, void *dato);
-void *lista_borrar_primero(lista_t *lista);
-void *lista_ver_primero(const lista_t *lista);
-void *lista_ver_ultimo(const lista_t *lista);
-size_t lista_largo(const lista_t *lista);
-void lista_destruir(lista_t *lista, void (*destructor)(void *));
-
-// Iterador interno con callback
-void lista_iterar(lista_t *lista, bool (*visitar)(void *dato, void *extra), void *extra);
-
-// Primitivas del iterador externo
-lista_iter_t *lista_iter_crear(lista_t *lista);
-bool lista_iter_avanzar(lista_iter_t *iter);
-void *lista_iter_ver_actual(const lista_iter_t *iter);
-bool lista_iter_al_final(const lista_iter_t *iter);
-void lista_iter_destruir(lista_iter_t *iter);
-bool lista_iter_insertar(lista_iter_t *iter, void *dato);
-void *lista_iter_borrar(lista_iter_t *iter);
-
-#endif /* LISTA_H */
-```
-<!-- {code-block} c -->
-
----
-
-### 2.3 Pila (`pila_t`)
-
-Estructura lineal de acceso restringido bajo la disciplina **LIFO** (*Last In, First Out*). El último dato apilado es el primero en desapilarse.
-
-- **Complejidad Temporal:** $O(1)$ en todas las operaciones.
-
-#### Interfaz Formal (`pila.h`)
-
-```{code-block} c
-:linenos:
-#ifndef PILA_H
-#define PILA_H
-
-#include <stdbool.h>
-#include <stddef.h>
-
-typedef struct pila pila_t;
-
-pila_t *pila_crear(void);
-void pila_destruir(pila_t *pila, void (*destructor)(void *));
-bool pila_esta_vacia(const pila_t *pila);
-bool pila_apilar(pila_t *pila, void *valor);
-void *pila_ver_tope(const pila_t *pila);
-void *pila_desapilar(pila_t *pila);
-size_t pila_cantidad(const pila_t *pila);
-
-#endif /* PILA_H */
-```
-<!-- {code-block} c -->
-
----
-
-### 2.4 Cola (`cola_t`)
-
-Estructura lineal de acceso restringido bajo la disciplina **FIFO** (*First In, First Out*). El primer dato encolado es el primero en ser atendido.
-
-- **Complejidad Temporal:** $O(1)$ en todas las operaciones.
-
-#### Interfaz Formal (`cola.h`)
-
-```{code-block} c
-:linenos:
-#ifndef COLA_H
-#define COLA_H
-
-#include <stdbool.h>
-#include <stddef.h>
-
-typedef struct cola cola_t;
-
-cola_t *cola_crear(void);
-void cola_destruir(cola_t *cola, void (*destructor)(void *));
-bool cola_esta_vacia(const cola_t *cola);
-bool cola_encolar(cola_t *cola, void *valor);
-void *cola_ver_primero(const cola_t *cola);
-void *cola_desencolar(cola_t *cola);
-size_t cola_cantidad(const cola_t *cola);
-
-#endif /* COLA_H */
-```
-<!-- {code-block} c -->
-
----
-
-### 2.5 Tabla de Hash (`hash_t`)
-
-Diccionario asociativo de pares clave-valor (`const char *` $\to$ `void *`) con dispersión abierta o cerrada (encadenamiento separado) y rehasheo automático.
-
-- **Complejidad Temporal:**
-  - Búsqueda, inserción y borrado promedio: $O(1)$
-  - Rehasheo dinámico: $O(n)$
-
-#### Interfaz Formal (`hash.h`)
-
-```{code-block} c
-:linenos:
-#ifndef HASH_H
-#define HASH_H
-
-#include <stdbool.h>
-#include <stddef.h>
-
-typedef struct hash hash_t;
-typedef struct hash_iter hash_iter_t;
-typedef void (*hash_destruir_dato_t)(void *);
-
-// Primitivas de la tabla hash
-hash_t *hash_crear(hash_destruir_dato_t destruir_dato);
-bool hash_guardar(hash_t *hash, const char *clave, void *dato);
-void *hash_borrar(hash_t *hash, const char *clave);
-void *hash_obtener(const hash_t *hash, const char *clave);
-bool hash_pertenece(const hash_t *hash, const char *clave);
-size_t hash_cantidad(const hash_t *hash);
-void hash_destruir(hash_t *hash);
-
-// Iterador externo
-hash_iter_t *hash_iter_crear(const hash_t *hash);
-bool hash_iter_avanzar(hash_iter_t *iter);
-const char *hash_iter_ver_actual(const hash_iter_t *iter);
-bool hash_iter_al_final(const hash_iter_t *iter);
-void hash_iter_destruir(hash_iter_t *iter);
-
-#endif /* HASH_H */
-```
-<!-- {code-block} c -->
-
----
-
-### 2.6 Árbol Binario de Búsqueda (`abb_t`)
-
-Estructura jerárquica no lineal donde para cada nodo, todas las claves del subárbol izquierdo son menores y las del derecho son mayores según una función de comparación total.
-
-- **Complejidad Temporal:**
-  - Búsqueda, inserción y borrado promedio: $O(\log n)$
-  - Peor caso degenerado: $O(n)$
-
-#### Interfaz Formal (`abb.h`)
-
-```{code-block} c
-:linenos:
-#ifndef ABB_H
-#define ABB_H
-
-#include <stdbool.h>
-#include <stddef.h>
-
-typedef struct abb abb_t;
-typedef struct abb_iter abb_iter_t;
-
-typedef int (*abb_comparar_clave_t)(const char *, const char *);
-typedef void (*abb_destruir_dato_t)(void *);
-
-// Primitivas del árbol
-abb_t *abb_crear(abb_comparar_clave_t cmp, abb_destruir_dato_t destruir_dato);
-bool abb_guardar(abb_t *arbol, const char *clave, void *dato);
-void *abb_borrar(abb_t *arbol, const char *clave);
-void *abb_obtener(const abb_t *arbol, const char *clave);
-bool abb_pertenece(const abb_t *arbol, const char *clave);
-size_t abb_cantidad(const abb_t *arbol);
-void abb_destruir(abb_t *arbol);
-
-// Iterador interno In-Order con callback
-void abb_in_order(abb_t *arbol, bool (*visitar)(const char *, void *, void *), void *extra);
-
-// Iterador externo In-Order
-abb_iter_t *abb_iter_in_crear(const abb_t *arbol);
-bool abb_iter_in_avanzar(abb_iter_t *iter);
-const char *abb_iter_in_ver_actual(const abb_iter_t *iter);
-bool abb_iter_in_al_final(const abb_iter_t *iter);
-void abb_iter_in_destruir(abb_iter_t *iter);
-
-#endif /* ABB_H */
-```
-<!-- {code-block} c -->
-
----
-
-(manual-librerias-c-contratos)=
-## 3. Contratos Formale e Invariantes (`tda/contracts.h`)
-
-Para evitar estados inconsistentes y diagnosticar errores lógicos durante la ejecución de pruebas, las bibliotecas emplean el framework canónico de contratos provisto por `treadstone` (`tda/contracts.h`).
-
-### Macros Fundamentales de Contrato
-
-| Macro | Momento de Evaluación | Diagnóstico ante Fallo |
-| :--- | :--- | :--- |
-| `TDA_REQUIERE(condicion)` | En la entrada de la primitiva (Precondición). | Imprime archivo, línea, expresión rota y aborta inmediatamente la ejecución (`abort()`). |
-| `TDA_GARANTIZA(condicion)` | Antes del `return` (Postcondición). | Valida que la primitiva cumpla con su promesa operacional (ej. tamaño actualizado). |
-| `TDA_INVARIANTE(instancia, funcion_validadora)` | Al entrar y salir de mutaciones. | Verifica la validez estructural global del TDA (ej. detección de ciclos en listas). |
-
-#### Ejemplo de Implementación con Contratos
-
-```{code-block} c
-:linenos:
-#include "tda/contracts.h"
-#include "lista.h"
-
-static bool lista_es_valida(const lista_t *l) {
-    if (l == NULL) return false;
-    if (l->largo == 0) return (l->primero == NULL && l->ultimo == NULL);
-    // Valida que no existan ciclos infinitos en los punteros siguientes
-    return !tda_tiene_ciclo(l->primero, offsetof(struct nodo, siguiente), 100000);
-}
-
-bool lista_insertar_primero(lista_t *lista, void *dato) {
-    TDA_REQUIERE(lista != NULL);
-    TDA_INVARIANTE(lista, lista_es_valida);
-
-    struct nodo *nuevo = malloc(sizeof(*nuevo));
-    if (nuevo == NULL) return false;
-
-    nuevo->dato = dato;
-    nuevo->siguiente = lista->primero;
-    lista->primero = nuevo;
-    if (lista->ultimo == NULL) lista->ultimo = nuevo;
-    lista->largo++;
-
-    TDA_GARANTIZA(lista->largo > 0);
-    TDA_INVARIANTE(lista, lista_es_valida);
-    return true;
-}
-```
-<!-- {code-block} c -->
-
-:::{note}
-En modo desarrollo y pruebas unitarias, los contratos se compilan activos. Al compilar para producción con la bandera `-DNDEBUG`, todas las comprobaciones de contrato se expanden a `((void)0)`, resultando en cero sobrecosto de CPU en runtime.
-:::
-<!-- {note} -->
-
----
-
-(manual-librerias-c-compilacion)=
-## 4. Compilación e Inclusión en Trabajos Prácticos
-
-Para incorporar las bibliotecas canónicas en la resolución de tus entregas universitarias, seguí la convención estándar de disposición de directorios y reglas de construcción.
-
-### Estructura de Directorios del Proyecto
-
-```text
-mi_proyecto/
-├── include/              # Cabeceras públicas (.h)
-│   ├── tda/
-│   │   ├── contracts.h
-│   │   ├── vector.h
-│   │   ├── lista.h
-│   │   ├── pila.h
-│   │   ├── cola.h
-│   │   ├── hash.h
-│   │   └── abb.h
-│   └── solucion.h
-├── libs/                 # Directorio donde se compilan las bibliotecas estáticas (.a)
-│   └── libtda.a
-├── src/                  # Código fuente de la entrega del alumno
-│   ├── main.c
-│   └── solucion.c
-└── Makefile
-```
-
----
-
-### Configuración del `Makefile` de Cátedra
-
-Utilizá las banderas canónicas del preprocesador y enlazador de GCC:
-- **`-Iinclude`**: Informa al preprocesador dónde ubicar los encabezados (`#include "tda/vector.h"`).
-- **`-Llibs`**: Informa al linker en qué directorio buscar archivos de biblioteca (`.a`).
-- **`-ltda`**: Enlaza estáticamente la biblioteca empaquetada `libtda.a`.
-
-````{code-block} makefile
-:linenos:
-CC = gcc
-CFLAGS = -std=c11 -Wall -Wextra -Werror -pedantic -g -Iinclude
-LDFLAGS = -Llibs -ltda
-
-TARGET = tp_programa
-TDA_OBJS = libs/vector.o libs/lista.o libs/pila.o libs/cola.o libs/hash.o libs/abb.o
-LIB_TDA = libs/libtda.a
-
-.PHONY: all clean librerias check
-
-all: $(TARGET)
-
-# 1. Regla para compilar objetos individuales de la biblioteca
-libs/%.o: libs/src/%.c
-	@mkdir -p libs
-	$(CC) $(CFLAGS) -c $< -o $@
-
-# 2. Empaquetado de la biblioteca estática con el archivador ar
-$(LIB_TDA): $(TDA_OBJS)
-	ar rcs $@ $^
-
-librerias: $(LIB_TDA)
-
-# 3. Compilación y enlazado del ejecutable principal del TP
-$(TARGET): src/main.c src/solucion.c $(LIB_TDA)
-	$(CC) $(CFLAGS) src/main.c src/solucion.c -o $@ $(LDFLAGS)
-
-# 4. Verificación de calidad y ausencia de fugas de memoria
-check: all
-	ripley check . --strict
-	valgrind --leak-check=full --track-origins=yes ./$(TARGET)
-
-clean:
-	rm -rf libs/*.o libs/*.a $(TARGET)
-````
-<!-- {code-block} makefile -->
-
-### Comandos de Terminal para Construir y Probar
+`P1_FALLAR_EN(funcion, n)` fuerza la falla a partir de la invocación `n` de `malloc`, `fopen`, `fread`, `fwrite` o `fclose`, y se desarma automáticamente al terminar cada prueba. `treadstone` no implementa mocks propios: delega la generación en `holden` y se compila con `-DP1_HOLDEN` y el envolvimiento del enlazador (`-Wl,--wrap=...`):
 
 ```{code-block} bash
-# 1. Compilar únicamente las bibliotecas estáticas de TDAs
-make librerias
-
-# 2. Compilar el programa completo enlazado
-make all
-
-# 3. Ejecutar la solución bajo verificación estricta de memoria
-make check
+holden generate malloc fopen fread fwrite fclose -n 0 -o build/holden_mocks.c
+gcc -std=c11 -Wall -Wextra -Werror -pedantic -Iinclude -DP1_HOLDEN \
+    tests/test_p1_holden.c build/holden_mocks.c -Lbuild -lp1_test \
+    -Wl,--wrap=malloc -Wl,--wrap=fopen -Wl,--wrap=fread -Wl,--wrap=fwrite -Wl,--wrap=fclose \
+    -o build/test_p1_holden_mocks
 ```
+<!-- {code-block} bash -->
+
+Si `holden` no está instalado, las pruebas con `P1_FALLAR_EN` se omiten indicando el motivo.
+
+### 1.6 Contratos para TDAs (`tda/contracts.h`)
+
+Cabecera orientada al diseño por contrato en implementaciones de TDAs con encapsulamiento opaco. Bajo `-DNDEBUG` todas las macros se expanden a `((void)0)` con costo cero en tiempo de ejecución.
+
+| Símbolo | Función |
+| :--- | :--- |
+| `TDA_REQUIERE(cond)` | Verifica una precondición; ante una falla imprime archivo, línea y expresión y llama a `abort()`. |
+| `TDA_GARANTIZA(cond)` | Verifica una postcondición antes de retornar. |
+| `TDA_INVARIANTE(inst, fn)` | Evalúa el invariante de representación mediante `fn(inst)` e incrementa el contador de contratos evaluados. |
+| `tda_contratos_evaluados()` | Devuelve la cantidad de invariantes evaluados en la unidad de traducción (`0` bajo `-DNDEBUG`). |
+| `tda_siguiente(nodo, offset_sig)` | Helper genérico que lee el puntero al nodo siguiente a partir del `offsetof` del campo de enlace. |
+| `tda_tiene_ciclo(primero, offset_sig, max_nodos)` | Recorre de forma acotada una estructura enlazada y devuelve `1` si detecta un ciclo o `0` en caso contrario. |
+
+### 1.7 Objetivos de `Makefile` de `treadstone`
+
+```{code-block} bash
+make all              # Compila libp1_test.a (en build/ y raíz) y todos los binarios de prueba
+make test             # Ejecuta toda la suite de autoverificación
+make test-silencioso  # Verifica las líneas P1_FALLO y P1_CRASH en stderr con -q
+make test-ndebug      # Verifica persistencia de aserciones bajo -DNDEBUG
+make test-debug       # Verifica ejecución bajo -DDEBUG
+make test-holden      # Ejecuta pruebas de P1_FALLAR_EN con mocks de holden
+make test-ejemplo     # Compila y prueba el proyecto de ejemplo basado en plantilla-TP
+make run-ejemplo      # Ejecuta el binario del proyecto de ejemplo
+make memcheck         # Audita la suite con Valgrind
+make clean            # Limpia artefactos generados
+./manage.sh info      # Inspecciona metadatos de library.spec / library.json
+```
+<!-- {code-block} bash -->
+
+---
+
+(manual-librerias-c-mini-valgrind)=
+## 2. `mini_valgrind` (`libmini_valgrind.a`) — Rastreador de Fugas en C11
+
+Biblioteca liviana en C11 para detectar **fugas de memoria**, ***double free*** y **liberaciones de punteros inválidos** mediante macros que interceptan `malloc`, `calloc`, `realloc` y `free`, registrando archivo y línea de cada asignación. Está pensada especialmente para **Windows (MSYS2/MinGW)**, donde Valgrind no existe de forma nativa y el soporte de sanitizers es incompleto.
+
+### 2.1 Modos de Uso
+
+1. **Modo *header-only*** (programas de un único archivo): copiá `mini_valgrind.h`, incluilo **como último `#include`** y compilá normalmente sin banderas extra.
+2. **Modo biblioteca estática** (proyectos multifuente, registro global compartido entre todos los `.c`):
+
+```{code-block} bash
+make librerias
+gcc -std=c11 -Wall -Wextra -pedantic -DMINI_VALGRIND_LIB -Iinclude \
+    main.c modulo.c -Lbuild -lmini_valgrind -o mi_programa
+```
+<!-- {code-block} bash -->
+
+### 2.2 API Pública
+
+| Función | Descripción |
+| :--- | :--- |
+| `mv_report_leaks()` | Imprime el reporte detallado de bloques fugados, estadísticas y liberaciones inválidas; devuelve la cantidad de fugas (`size_t`). |
+| `mv_get_leak_count()` | Devuelve la cantidad de bloques activos sin liberar. |
+| `mv_get_leaked_bytes()` | Devuelve el total de bytes actualmente sin liberar. |
+| `mv_get_stats()` | Devuelve un `mv_stats_t` con asignaciones totales, liberaciones totales y pico de memoria viva. |
+| `mv_enable_auto_report()` | Registra `mv_report_leaks()` vía `atexit()` para imprimir el reporte automáticamente al salir de `main()`. |
+| `mv_reset()` | Limpia el registro interno y reinicia contadores (útil entre casos de prueba unitarios). |
+
+### 2.3 Objetivos de `Makefile` de `mini_valgrind`
+
+```{code-block} bash
+make                  # Compila libmini_valgrind.a, ejemplos y suites de prueba
+make librerias        # Compila únicamente la biblioteca estática build/libmini_valgrind.a
+make test             # Ejecuta ambas suites (nativa y Treadstone)
+make test-treadstone  # Ejecuta solo la suite integrada con p1_test
+make test-nativo      # Ejecuta solo la suite autónoma en C11
+make run              # Ejecuta los ejemplos demostrativos (correcto y con fugas)
+make clean            # Limpia binarios y objetos intermedios
+```
+<!-- {code-block} bash -->
+
+---
+
+(manual-librerias-c-bitmaps)=
+## 3. `bitmaps` (`libbitmap.a`) — Imágenes BMP de 24 Bits
+
+Biblioteca para crear, abrir, modificar y guardar imágenes `.bmp` de 24 bits por píxel **sin compresión**.
+
+:::{warning} Tamaño de Archivos sin Compresión
+Al no comprimir, una imagen de 1920×1080 píxeles ocupa aproximadamente 6,2 MB en disco. Usá resoluciones acotadas en pruebas y ejercicios.
+:::
+<!-- {warning} Tamaño de Archivos sin Compresión -->
+
+### 3.1 Compilación y Enlazado
+
+Incluí `#include "bitmap/libreria.h"` y enlazá con `-L./bitmap -lbitmap`:
+
+```{code-block} bash
+make -C bitmap
+gcc -std=c11 -Wall -Wextra -o mi_programa mi_programa.c -L./bitmap -lbitmap
+```
+<!-- {code-block} bash -->
+
+### 3.2 Tipos y API
+
+- **`bmp_t`**: estructura opaca que representa la imagen en memoria. Toda imagen devuelta por `bmp_crear` o `bmp_abrir` debe liberarse con `bmp_destruir`.
+- **`coordenada_t`**: `struct { int x; int y; }`.
+- **`color_t`**: `struct { unsigned char r; unsigned char g; unsigned char b; }` (componentes entre `0` y `255`).
+
+| Función | Firma |
+| :--- | :--- |
+| Creación / apertura | `bmp_t *bmp_crear(int ancho, int alto);` · `bmp_t *bmp_abrir(const char *ruta);` |
+| Guardado / liberación | `bool bmp_guardar(const bmp_t *bmp, const char *ruta);` · `void bmp_destruir(bmp_t *bmp);` |
+| Píxeles | `bool bmp_get_pixel(const bmp_t *bmp, coordenada_t coor, color_t *color);` · `bool bmp_set_pixel(bmp_t *bmp, coordenada_t coor, color_t color);` |
+| Dimensiones | `int bmp_get_ancho(const bmp_t *bmp);` · `int bmp_get_alto(const bmp_t *bmp);` |
+| Colores | `color_t bmp_crear_color(unsigned char r, unsigned char g, unsigned char b);` · `bool bmp_colores_iguales(color_t color1, color_t color2);` |
+
+**Paleta de 16 constantes `BMP_COLOR_*`:** `BMP_COLOR_NEGRO`, `BMP_COLOR_BLANCO`, `BMP_COLOR_ROJO`, `BMP_COLOR_VERDE`, `BMP_COLOR_AZUL`, `BMP_COLOR_AMARILLO`, `BMP_COLOR_MAGENTA`, `BMP_COLOR_CIAN`, `BMP_COLOR_GRIS_CLARO`, `BMP_COLOR_GRIS_OSCURO`, `BMP_COLOR_NARANJA`, `BMP_COLOR_PURPURA`, `BMP_COLOR_MARRON`, `BMP_COLOR_ROSA`, `BMP_COLOR_LIMA` y `BMP_COLOR_TURQUESA`.
+
+### 3.3 Objetivos de `Makefile` de `bitmaps`
+
+```{code-block} bash
+make            # Compila la biblioteca, main.c y prueba.c
+make librerias  # Compila únicamente libbitmap.a
+make ejercicio  # Compila el código principal del ejercicio
+make run        # Ejecuta el ejemplo principal
+make test       # Ejecuta las pruebas básicas y avanzadas
+make clean      # Elimina binarios (.exe) e intermedios (.o, .a)
+```
+<!-- {code-block} bash -->
+
+---
+
+(manual-librerias-c-sonido)=
+## 4. `sonido` (`libreria/liblibreria.a`) — Audio WAV PCM de 16 Bits
+
+Biblioteca para crear, generar tonos, leer y guardar archivos `.wav` PCM sin compresión (cabecera fija de 44 bytes seguida de muestras `int16_t`).
+
+:::{warning} Tamaño y Limitaciones Documentadas
+- **Sin compresión:** 1 segundo mono a 44.100 Hz y 16 bits ocupa ~86 KB; 1 minuto en estéreo ocupa ~10 MB.
+- **Formato único de 16 bits:** las muestras se almacenan siempre como `int16_t`; aunque la cabecera acepta otros valores, el único formato soportado de punta a punta es **16 bits por muestra**.
+- **Cabecera estricta en `wav_leer`:** lee los 44 bytes tal cual, no valida que el archivo sea un WAV PCM y **no soporta bloques extra** (como `LIST` o metadatos) entre `"fmt "` y `"data"`.
+:::
+<!-- {warning} Tamaño y Limitaciones Documentadas -->
+
+### 4.1 Compilación y Enlazado
+
+La biblioteca utiliza `sin()` de `<math.h>`, por lo que `-lm` debe incluirse al final del enlazado (`LDLIBS = -lm` en el `Makefile`):
+
+```{code-block} bash
+make -C libreria
+gcc -std=c11 -Wall -Wextra -o mi_programa mi_programa.c -L./libreria -llibreria -lm
+```
+<!-- {code-block} bash -->
+
+### 4.2 Tipos y API (`libreria/libreria.h`)
+
+- **`wav_header_t`**: cabecera RIFF/WAVE campo por campo (`"RIFF"`, `"WAVE"`, bloque `"fmt "` y bloque `"data"`).
+- **`wav_t`**: estructura en memoria con su `header` y el arreglo dinámico `samples` de `int16_t` (en estéreo, muestras intercaladas izquierda/derecha). Todo `wav_t` creado con `wav_crear` o `wav_leer` se libera con `wav_destruir`.
+
+| Función | Comportamiento y retorno |
+| :--- | :--- |
+| `wav_t *wav_crear(uint32_t sample_rate, uint16_t num_channels, uint16_t bits_per_sample, uint32_t num_samples)` | Reserva cabecera y `num_samples` muestras por canal sin inicializar; devuelve `NULL` ante parámetro `0` o falta de memoria. |
+| `void wav_destruir(wav_t *wav)` | Libera el arreglo de muestras y la estructura `wav_t`. |
+| `int wav_guardar(const wav_t *wav, const char *path)` | Escribe cabecera y muestras en `path`; devuelve `0` o `-1` si falla. |
+| `wav_t *wav_leer(const char *path)` | Carga un `.wav` desde disco; devuelve `NULL` si no existe o falla la lectura. |
+| `int wav_generar_tono(wav_t *wav, float frecuencia, float duracion, float amplitud)` | Genera una onda senoidal (`amplitud` en `[0.0, 1.0]`); devuelve `0` o `-1` si algún parámetro es inválido. |
+
+### 4.3 Objetivos de `Makefile` de `sonido`
+
+```{code-block} bash
+make            # Compila libreria/liblibreria.a y el ejercicio
+make librerias  # Compila únicamente la biblioteca estática
+make run        # Ejecuta ejercicio/main.c y genera tono.wav
+make test       # Compila y ejecuta las pruebas de librería y ejercicio
+make clean      # Elimina ejecutables e intermedios (.o, .a)
+```
+<!-- {code-block} bash -->

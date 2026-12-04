@@ -326,6 +326,8 @@ project:
           children:
             - file: manual/2_desarrollo/entorno.md
             - file: manual/2_desarrollo/index.md
+            - file: manual/2_desarrollo/jonesy.md
+            - file: manual/2_desarrollo/construct.md
             - file: manual/2_desarrollo/daedalus.md
             - file: manual/2_desarrollo/gaff.md
             - file: manual/2_desarrollo/spunkmeyer.md
