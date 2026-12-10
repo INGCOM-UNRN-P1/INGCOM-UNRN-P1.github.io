@@ -20,6 +20,9 @@ project:
     - plugins/plantuml-myst.mjs
     # Oculta comentarios HTML/MyST que marcan el cierre de fences
     - plugins/comentarios-fence-myst.mjs
+    # deckard: integra ejercicios y temas del banco de enunciados (catalogo.json)
+    # https://github.com/INGCOM-UNRN/deckard-myst
+    - plugins/deckard-myst.mjs
   title: "Programación estructurada y gestión de recursos en lenguaje C: De los fundamentos algorítmicos al modelo de ejecución"
   short_title: Programación estructurada en C
   subtitle: Cátedra de Programación Estructurada
