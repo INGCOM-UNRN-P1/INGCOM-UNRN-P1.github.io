@@ -2071,22 +2071,5 @@ de memoria.
     explicaciones prácticas sobre el modelo mental de almacenamiento y
     desreferencia de variables.
 
-% deckard export apunte: inicio (generado: no editar a mano)
-:::{seealso} Ejercicios para practicar
-- **[Punteros y Direccionamiento](https://ingcom-unrn-p1.github.io/enunciados/consignas/punteros/tema-punteros.html)**: 34 ejercicios en el banco de enunciados.
-  - [Distancia entre Punteros](https://ingcom-unrn-p1.github.io/enunciados/consignas/punteros/ej-8-14-distancia-entre-punteros.html) · B1 · ~10 min
-  - [Función con Parámetros Constantes](https://ingcom-unrn-p1.github.io/enunciados/consignas/punteros/ej-8-16-funcion-con-parametros-constan.html) · B1 · ~10 min
-  - [Intercambiar valores](https://ingcom-unrn-p1.github.io/enunciados/consignas/punteros/ej-9-2-b1-intercambiar-valores.html) · B1 · ~10 min
-  - [Encontrar máximo](https://ingcom-unrn-p1.github.io/enunciados/consignas/punteros/ej-9-3-b2-encontrar-maximo.html) · B1 · ~10 min
-  - [Copiar cadena](https://ingcom-unrn-p1.github.io/enunciados/consignas/punteros/ej-9-4-b3-copiar-cadena.html) · B1 · ~10 min
-- **[Argumentos de Línea de Comandos](https://ingcom-unrn-p1.github.io/enunciados/consignas/argumentos_linea_comandos/tema-argumentos_linea_comandos.html)**: 20 ejercicios en el banco de enunciados.
-  - [Conteo y Muestra de Argumentos con argc y argv](https://ingcom-unrn-p1.github.io/enunciados/consignas/argumentos_linea_comandos/cli-args-01.html) · B1 · ~10 min
-  - [Parser de Flags Booleanas de Opción Corta y Larga](https://ingcom-unrn-p1.github.io/enunciados/consignas/argumentos_linea_comandos/cli-args-02.html) · B1 · ~10 min
-  - [Extracción de Parámetros Posicionales Obligatorios](https://ingcom-unrn-p1.github.io/enunciados/consignas/argumentos_linea_comandos/cli-args-03.html) · B1 · ~10 min
-  - [Validación de Tipos Numéricos en Argumentos CLI](https://ingcom-unrn-p1.github.io/enunciados/consignas/argumentos_linea_comandos/cli-args-04.html) · B1 · ~10 min
-  - [Parser de Pares Clave-Valor en Opciones de Comando](https://ingcom-unrn-p1.github.io/enunciados/consignas/argumentos_linea_comandos/cli-args-05.html) · B1 · ~10 min
-
-Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
-ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::{deckard}
 :::
-% deckard export apunte: fin

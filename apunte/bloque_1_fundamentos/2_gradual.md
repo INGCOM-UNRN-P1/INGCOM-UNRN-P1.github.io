@@ -1186,21 +1186,5 @@ consultá {ref}`capitulo-control-flujo`.
 - GCC, GNU Compiler Collection - Command Options
   (https://gcc.gnu.org/onlinedocs/).
 
-% deckard export apunte: inicio (generado: no editar a mano)
-:::{seealso} Ejercicios para practicar
-- **[Sintaxis Básica de C](https://ingcom-unrn-p1.github.io/enunciados/consignas/sintaxis/tema-sintaxis.html)**: 60 ejercicios en el banco de enunciados.
-  - [Precedencia y Asociatividad de Operadores Aritméticos](https://ingcom-unrn-p1.github.io/enunciados/consignas/sintaxis/b1-rec-concepto-c-01.html) · B1 · ~10 min
-  - [Conversión Explícita de Tipos con Type Casting](https://ingcom-unrn-p1.github.io/enunciados/consignas/sintaxis/b1-rec-concepto-c-02.html) · B1 · ~10 min
-  - [Tipos de Datos Enteros de Ancho Fijo en stdint](https://ingcom-unrn-p1.github.io/enunciados/consignas/sintaxis/b1-rec-concepto-c-03.html) · B1 · ~10 min
-  - [Rango de Representación de Enteros con Signo en limits](https://ingcom-unrn-p1.github.io/enunciados/consignas/sintaxis/b1-rec-concepto-c-04.html) · B1 · ~10 min
-  - [Modificador Const en Punteros y Valores Inmutables](https://ingcom-unrn-p1.github.io/enunciados/consignas/sintaxis/b1-rec-concepto-c-05.html) · B1 · ~10 min
-- **[Tipos de Datos Primitivos](https://ingcom-unrn-p1.github.io/enunciados/consignas/tipos_datos/tema-tipos_datos.html)**: 1 ejercicios en el banco de enunciados.
-  - [Días de la semana](https://ingcom-unrn-p1.github.io/enunciados/consignas/tipos_datos/ej-19-1-dias-de-la-semana.html) · B1 · ~10 min
-- **[Entrada y Salida Formateada (I/O)](https://ingcom-unrn-p1.github.io/enunciados/consignas/io_formato/tema-io_formato.html)**: 2 ejercicios en el banco de enunciados.
-  - [Mostrando valores](https://ingcom-unrn-p1.github.io/enunciados/consignas/io_formato/ej-2-1-mostrando-valores.html) · B1 · ~10 min
-  - [Especificadores de Formato de printf](https://ingcom-unrn-p1.github.io/enunciados/consignas/io_formato/especificadores-formato-printf.html) · B1 · ~10 min
-
-Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
-ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::{deckard}
 :::
-% deckard export apunte: fin

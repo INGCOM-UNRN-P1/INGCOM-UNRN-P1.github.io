@@ -328,16 +328,5 @@ aplicación en la verificación de algoritmos:
 - Gries, D. (1981). *The Science of Programming*. Springer-Verlag. (Sobre
   correctitud de programas e invariantes).
 
-% deckard export apunte: inicio (generado: no editar a mano)
-:::{seealso} Ejercicios para practicar
-- **[Análisis y Trazado de Código](https://ingcom-unrn-p1.github.io/enunciados/consignas/analisis_codigo/tema-analisis_codigo.html)**: 6 ejercicios en el banco de enunciados.
-  - [Análisis de promedio](https://ingcom-unrn-p1.github.io/enunciados/consignas/analisis_codigo/ej-31-1-analisis-de-promedio.html) · B1 · ~10 min
-  - [Análisis de Función de Búsqueda](https://ingcom-unrn-p1.github.io/enunciados/consignas/analisis_codigo/ej-31-2-analisis-de-funcion-de-busqued.html) · B1 · ~10 min
-  - [Análisis de Función con Múltiples Roles](https://ingcom-unrn-p1.github.io/enunciados/consignas/analisis_codigo/ej-31-3-analisis-de-funcion-con-multip.html) · B1 · ~10 min
-  - [Fotografía de la Memoria](https://ingcom-unrn-p1.github.io/enunciados/consignas/analisis_codigo/ej-31-4-fotografia-de-la-memoria.html) · B1 · ~10 min
-  - [Análisis de Memoria con Estructuras](https://ingcom-unrn-p1.github.io/enunciados/consignas/analisis_codigo/ej-31-5-analisis-de-memoria-con-estruc.html) · B1 · ~10 min
-
-Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
-ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::{deckard}
 :::
-% deckard export apunte: fin

@@ -385,16 +385,5 @@ definido con `typedef` debe utilizar obligatoriamente el sufijo `_t`.
   Structures (sección `typedef`).
 - {cite:t}`king_c_2008`. Capítulo 14: The Preprocessor (secciones de tipos).
 
-% deckard export apunte: inicio (generado: no editar a mano)
-:::{seealso} Ejercicios para practicar
-- **[Estructuras de Datos Compuestas (struct)](https://ingcom-unrn-p1.github.io/enunciados/consignas/estructuras/tema-estructuras.html)**: 6 ejercicios en el banco de enunciados.
-  - [Operaciones Aritméticas](https://ingcom-unrn-p1.github.io/enunciados/consignas/estructuras/ej-18-1-operaciones-aritmeticas.html) · B3 · ~25 min
-  - [Simplificación](https://ingcom-unrn-p1.github.io/enunciados/consignas/estructuras/ej-18-2-simplificacion.html) · B3 · ~25 min
-  - [Estructura de división](https://ingcom-unrn-p1.github.io/enunciados/consignas/estructuras/ej-18-3-estructura-de-division.html) · B3 · ~25 min
-  - [Suma de Tiempos](https://ingcom-unrn-p1.github.io/enunciados/consignas/estructuras/ej-18-4-suma-de-tiempos.html) · B3 · ~25 min
-  - [Comparación de Tiempos](https://ingcom-unrn-p1.github.io/enunciados/consignas/estructuras/ej-18-5-comparacion-de-tiempos.html) · B3 · ~25 min
-
-Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
-ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::{deckard}
 :::
-% deckard export apunte: fin

@@ -2014,40 +2014,5 @@ Subdesbordamiento (*Underflow*)
 
 Las pilas y colas ejemplifican la separación entre contrato abstracto e implementación concreta. Mientras que la interfaz pública provee operaciones atómicas de costo amortizado $O(1)$, la representación interna puede resolverse mediante arreglos dinámicos contiguos con realocación geométrica o nodos enlazados dispersos, seleccionando la estrategia idónea según la frecuencia de acceso, el consumo de memoria y la localidad temporal.
 
-% deckard export apunte: inicio (generado: no editar a mano)
-:::{seealso} Ejercicios para practicar
-- **[Estructuras de Datos Dinámicas](https://ingcom-unrn-p1.github.io/enunciados/consignas/estructuras_datos/tema-estructuras_datos.html)**: 6 ejercicios en el banco de enunciados.
-  - [Crear y Destruir](https://ingcom-unrn-p1.github.io/enunciados/consignas/estructuras_datos/ej-23-1-crear-y-destruir.html) · B3 · ~25 min
-  - [Inserción](https://ingcom-unrn-p1.github.io/enunciados/consignas/estructuras_datos/ej-23-2-insercion.html) · B3 · ~25 min
-  - [Eliminación y Búsqueda](https://ingcom-unrn-p1.github.io/enunciados/consignas/estructuras_datos/ej-23-3-eliminacion-y-busqueda.html) · B3 · ~25 min
-  - [Implementación con Lista Enlazada](https://ingcom-unrn-p1.github.io/enunciados/consignas/estructuras_datos/ej-23-4-implementacion-con-lista-enlaz.html) · B3 · ~25 min
-  - [Implementación con Lista Enlazada](https://ingcom-unrn-p1.github.io/enunciados/consignas/estructuras_datos/ej-23-5-implementacion-con-lista-enlaz.html) · B3 · ~25 min
-- **[Colas (TAD)](https://ingcom-unrn-p1.github.io/enunciados/consignas/colas_queue/tema-colas_queue.html)**: 20 ejercicios en el banco de enunciados.
-  - [TAD Cola Circular Ring Buffer: Enqueue y Dequeue FIFO](https://ingcom-unrn-p1.github.io/enunciados/consignas/colas_queue/cola-queue-01.html) · B1 · ~10 min
-  - [Cola de Doble Extremo Deque: Operaciones en Ambos Extremos](https://ingcom-unrn-p1.github.io/enunciados/consignas/colas_queue/cola-queue-02.html) · B1 · ~10 min
-  - [Cola Implementada sobre Lista Simplemente Enlazada](https://ingcom-unrn-p1.github.io/enunciados/consignas/colas_queue/cola-queue-03.html) · B1 · ~10 min
-  - [Implementación de Cola usando Dos Pilas](https://ingcom-unrn-p1.github.io/enunciados/consignas/colas_queue/cola-queue-04.html) · B1 · ~10 min
-  - [Implementación de Pila usando Dos Colas](https://ingcom-unrn-p1.github.io/enunciados/consignas/colas_queue/cola-queue-05.html) · B1 · ~10 min
-- **[Pilas (TAD)](https://ingcom-unrn-p1.github.io/enunciados/consignas/pilas_stack/tema-pilas_stack.html)**: 20 ejercicios en el banco de enunciados.
-  - [TAD Pila con Arreglo Dinámico: Push, Pop y Top](https://ingcom-unrn-p1.github.io/enunciados/consignas/pilas_stack/pila-stack-01.html) · B1 · ~10 min
-  - [Balanceo de Paréntesis y Corchetes con Pila](https://ingcom-unrn-p1.github.io/enunciados/consignas/pilas_stack/pila-stack-02.html) · B1 · ~10 min
-  - [Inversión de Cadena de Caracteres usando Pila](https://ingcom-unrn-p1.github.io/enunciados/consignas/pilas_stack/pila-stack-03.html) · B1 · ~10 min
-  - [Conversión de Expresión Infija a Postfija RPN con Algoritmo Shunting-Yard](https://ingcom-unrn-p1.github.io/enunciados/consignas/pilas_stack/pila-stack-04.html) · B1 · ~10 min
-  - [Evaluación de Expresiones Postfijas RPN con Pila](https://ingcom-unrn-p1.github.io/enunciados/consignas/pilas_stack/pila-stack-05.html) · B1 · ~10 min
-- **[Colas de Prioridad y Montículos](https://ingcom-unrn-p1.github.io/enunciados/consignas/colas_prioridad_heaps/tema-colas_prioridad_heaps.html)**: 20 ejercicios en el banco de enunciados.
-  - [Montículo Binario Min-Heap: Inserción y Extracción del Mínimo](https://ingcom-unrn-p1.github.io/enunciados/consignas/colas_prioridad_heaps/heap-prio-01.html) · B1 · ~10 min
-  - [Montículo Binario Max-Heap: Inserción y Extracción del Máximo](https://ingcom-unrn-p1.github.io/enunciados/consignas/colas_prioridad_heaps/heap-prio-02.html) · B1 · ~10 min
-  - [Algoritmo de Heapsort In-Place sobre Arreglos](https://ingcom-unrn-p1.github.io/enunciados/consignas/colas_prioridad_heaps/heap-prio-03.html) · B1 · ~10 min
-  - [Operación de Heapify Lineal sobre Arreglo Desordenado](https://ingcom-unrn-p1.github.io/enunciados/consignas/colas_prioridad_heaps/heap-prio-04.html) · B1 · ~10 min
-  - [Actualización de Prioridad Decrease-Key en Min-Heap](https://ingcom-unrn-p1.github.io/enunciados/consignas/colas_prioridad_heaps/heap-prio-05.html) · B1 · ~10 min
-- **[Simulación de Eventos Discretos](https://ingcom-unrn-p1.github.io/enunciados/consignas/simulacion_eventos_discretos/tema-simulacion_eventos_discretos.html)**: 20 ejercicios en el banco de enunciados.
-  - [Cola de Espera y Tiempo Promedio de Servicio](https://ingcom-unrn-p1.github.io/enunciados/consignas/simulacion_eventos_discretos/sim-event-01.html) · B1 · ~10 min
-  - [Generador de Eventos Temporizados con Cola de Prioridad](https://ingcom-unrn-p1.github.io/enunciados/consignas/simulacion_eventos_discretos/sim-event-02.html) · B1 · ~10 min
-  - [Simulación de Sistema de Colas M-M-1 con Llegadas Poisson](https://ingcom-unrn-p1.github.io/enunciados/consignas/simulacion_eventos_discretos/sim-event-03.html) · B1 · ~10 min
-  - [Simulación de Sistema de Múltiples Servidores M-M-C](https://ingcom-unrn-p1.github.io/enunciados/consignas/simulacion_eventos_discretos/sim-event-04.html) · B1 · ~10 min
-  - [Planificador de Procesos Round-Robin con Cuanto de Tiempo](https://ingcom-unrn-p1.github.io/enunciados/consignas/simulacion_eventos_discretos/sim-event-05.html) · B1 · ~10 min
-
-Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
-ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::{deckard}
 :::
-% deckard export apunte: fin

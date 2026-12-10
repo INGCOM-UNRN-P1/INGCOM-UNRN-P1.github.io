@@ -751,16 +751,5 @@ En este apunte se han presentado los conceptos fundamentales del tema.
 
 No se especifican lecturas complementarias para este tema.
 
-% deckard export apunte: inicio (generado: no editar a mano)
-:::{seealso} Ejercicios para practicar
-- **[Recursividad](https://ingcom-unrn-p1.github.io/enunciados/consignas/recursividad/tema-recursividad.html)**: 11 ejercicios en el banco de enunciados.
-  - [Sucesión de Fibonacci](https://ingcom-unrn-p1.github.io/enunciados/consignas/recursividad/e4-sucesion-fibonacci.html) · B3 · ~15 min
-  - [Factorial](https://ingcom-unrn-p1.github.io/enunciados/consignas/recursividad/ej-25-1-factorial.html) · B3 · ~25 min
-  - [Suma](https://ingcom-unrn-p1.github.io/enunciados/consignas/recursividad/ej-25-2-suma.html) · B3 · ~25 min
-  - [Coeficiente Binomial](https://ingcom-unrn-p1.github.io/enunciados/consignas/recursividad/ej-25-31-coeficiente-binomial.html) · B3 · ~25 min
-  - [Fibonacci](https://ingcom-unrn-p1.github.io/enunciados/consignas/recursividad/ej-25-5-fibonacci.html) · B3 · ~25 min
-
-Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
-ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::{deckard}
 :::
-% deckard export apunte: fin

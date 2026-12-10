@@ -2508,22 +2508,5 @@ Para profundizar en la gestión de memoria, consultá:
 Para las reglas de estilo, consultá el documento {ref}`0x0001h` donde se
 detallan todas las convenciones utilizadas en este curso.
 
-% deckard export apunte: inicio (generado: no editar a mano)
-:::{seealso} Ejercicios para practicar
-- **[Gestión de Memoria Dinámica (Heap)](https://ingcom-unrn-p1.github.io/enunciados/consignas/memoria_dinamica/tema-memoria_dinamica.html)**: 16 ejercicios en el banco de enunciados.
-  - [Ciclo de vida](https://ingcom-unrn-p1.github.io/enunciados/consignas/memoria_dinamica/ej-14-1-ciclo-de-vida.html) · B1 · ~10 min
-  - [Vector de Crecimiento Dinámico](https://ingcom-unrn-p1.github.io/enunciados/consignas/memoria_dinamica/ej-14-12-vector-de-crecimiento-dinamico.html) · B3 · ~25 min
-  - [strdup Propio](https://ingcom-unrn-p1.github.io/enunciados/consignas/memoria_dinamica/ej-14-15-strdup-propio.html) · B3 · ~25 min
-  - [Clonación Profunda de Struct](https://ingcom-unrn-p1.github.io/enunciados/consignas/memoria_dinamica/ej-14-18-clonacion-profunda-de-struct.html) · B3 · ~25 min
-  - [Particionar Arreglo Dinámicamente](https://ingcom-unrn-p1.github.io/enunciados/consignas/memoria_dinamica/ej-14-19-particionar-arreglo-dinamicame.html) · B3 · ~25 min
-- **[Listas Enlazadas](https://ingcom-unrn-p1.github.io/enunciados/consignas/listas_enlazadas/tema-listas_enlazadas.html)**: 20 ejercicios en el banco de enunciados.
-  - [Inserción al Inicio y Recorrido de Lista Simplemente Enlazada](https://ingcom-unrn-p1.github.io/enunciados/consignas/listas_enlazadas/lista-enl-01.html) · B1 · ~10 min
-  - [Inversión In-Place de Lista Enlazada Simple](https://ingcom-unrn-p1.github.io/enunciados/consignas/listas_enlazadas/lista-enl-02.html) · B1 · ~10 min
-  - [Inserción al Final con Puntero de Cola Tail](https://ingcom-unrn-p1.github.io/enunciados/consignas/listas_enlazadas/lista-enl-03.html) · B1 · ~10 min
-  - [Inserción Ordenada en Lista Simplemente Enlazada](https://ingcom-unrn-p1.github.io/enunciados/consignas/listas_enlazadas/lista-enl-04.html) · B1 · ~10 min
-  - [Búsqueda y Eliminación de Nodo por Valor en Lista Simple](https://ingcom-unrn-p1.github.io/enunciados/consignas/listas_enlazadas/lista-enl-05.html) · B1 · ~10 min
-
-Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
-ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::{deckard}
 :::
-% deckard export apunte: fin

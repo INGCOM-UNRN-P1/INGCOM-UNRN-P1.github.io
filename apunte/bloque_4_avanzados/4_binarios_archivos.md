@@ -525,16 +525,5 @@ Al volver a abrir el archivo en otra ejecución o en otra máquina, esa direcci�
 
 La persistencia binaria permite el almacenamiento compacto y el acceso aleatorio de alto rendimiento mediante `fseek` y `ftell`. No obstante, el volcado crudo de memoria impone riesgos críticos de compatibilidad vinculados al alineamiento de estructuras (*padding*), el *endianness* de la CPU y la invalidez de punteros virtuales fuera del proceso emisor. Los formatos binarios de ingeniería deben desacoplar la representación interna en C del protocolo de almacenamiento en disco.
 
-% deckard export apunte: inicio (generado: no editar a mano)
-:::{seealso} Ejercicios para practicar
-- **[Compresión de Datos](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/tema-compresion_datos.html)**: 20 ejercicios en el banco de enunciados.
-  - [Compresión Run-Length Encoding RLE Básica](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/comp-datos-01.html) · B1 · ~10 min
-  - [Descompresión y Restauración de Cadenas RLE](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/comp-datos-02.html) · B1 · ~10 min
-  - [Codificación Delta de Secuencias Numéricas Monótonas](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/comp-datos-03.html) · B1 · ~10 min
-  - [Decodificación Delta para Reconstrucción de Series](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/comp-datos-04.html) · B1 · ~10 min
-  - [Empaquetado de Enteros de 4 Bits en Bytes Compactos](https://ingcom-unrn-p1.github.io/enunciados/consignas/compresion_datos/comp-datos-05.html) · B1 · ~10 min
-
-Cada ejercicio trae su paquete `.ripkg` con los casos de prueba: descargalo desde la página del
-ejercicio y verificá tu solución con `ripley run <ejercicio>.ripkg`.
+:::{deckard}
 :::
-% deckard export apunte: fin
