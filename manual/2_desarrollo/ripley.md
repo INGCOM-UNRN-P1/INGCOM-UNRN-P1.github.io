@@ -704,10 +704,8 @@ graph TD
 
 | Canal | Herramientas Conectadas | Tipo de Datos Transferidos |
 | :--- | :--- | :--- |
-| **Entradas (Inputs)** | - `Código C de entregas de estudiantes` | Código fuente, AST, binarios, testcases, contratos |
-| **Salidas (Outputs)** | - `dredd (orquestación masiva)`
-- `Estudiante (diagnósticos en terminal)` | Informes Markdown, diagnósticos
-  Rich, JSON, actas |
+| **Entradas (Inputs)** | `Código C de entregas de estudiantes` | Código fuente, AST, binarios, testcases, contratos |
+| **Salidas (Outputs)** | `dredd (orquestación masiva)`, `Estudiante (diagnósticos en terminal)` | Informes Markdown, diagnósticos Rich, JSON, actas |
 | **Sincronización** | `daedalus`, `nostromo`, `gaff`, `spunkmeyer`, `kaneda`, `zhora`, `motoko`, `wierzbowski`, `tetsuo`, `dredd` | Compilación/sandbox, validación cruzada, flags compartidos y autofix |
 
 ### Pipeline de Integración Recomendado

@@ -48,4 +48,4 @@ Tras la remediación:
 | **Media** | `2_punteros_funciones.md` | Insertar par contrastado entre invocación directa de función estática acoplada frente a inyección de dependencia mediante puntero a función. | S |
 | **Media** | `9_api_diseno.md` y `10_api_ingenieria.md` | Redactar bloques de glosario formal canónico al pie de ambos capítulos. | S |
 | **Baja** | `11_hilos.md` y `12_sockets.md` | Redactar glosarios técnicos (Mutex, Condvar, Data Race; Socket, Bind, Listen, Accept) y par ❌ / ✅ de carrera de datos. | S |
-| **Baja** | `5_binarios_bitwise.md` | Incorporar par contrastado entre banderas dispersas con booleanos frente a máscara de bits compacta con operadores `&`, `|` y `^`. | S |
+| **Baja** | `5_binarios_bitwise.md` | Incorporar par contrastado entre banderas dispersas con booleanos frente a máscara de bits compacta con operadores `&`, `\|` y `^`. | S |

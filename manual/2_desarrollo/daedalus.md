@@ -704,10 +704,8 @@ graph TD
 
 | Canal | Herramientas Conectadas | Tipo de Datos Transferidos |
 | :--- | :--- | :--- |
-| **Entradas (Inputs)** | - `Código fuente de estudiantes y starter kits` | Código fuente, AST, binarios, testcases, contratos |
-| **Salidas (Outputs)** | - `tetsuo (sanitizers)`
-- `hal (diagnósticos de falla)`
-- `nostromo (ejecución)` | Informes Markdown, diagnósticos Rich, JSON, actas |
+| **Entradas (Inputs)** | `Código fuente de estudiantes y starter kits` | Código fuente, AST, binarios, testcases, contratos |
+| **Salidas (Outputs)** | `tetsuo (sanitizers)`, `hal (diagnósticos de falla)`, `nostromo (ejecución)` | Informes Markdown, diagnósticos Rich, JSON, actas |
 | **Sincronización** | `esper`, `ripley`, `hal`, `tetsuo` | Validación cruzada, flags compartidos y autofix |
 
 ### Pipeline de Integración Recomendado

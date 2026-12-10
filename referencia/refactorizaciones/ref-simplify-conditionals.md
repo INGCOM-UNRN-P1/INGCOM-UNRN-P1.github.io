@@ -36,7 +36,7 @@ técnica de esta guía que lo resuelve.
 | Regla | Problema que modela | Cómo lo resuelve esta refactorización |
 | --- | --- | --- |
 | {ref}`0x1004h` | Condiciones que combinan varios operadores lógicos sin descomponerse | Se extraen a variables booleanas y funciones predicado con nombre significativo |
-| {ref}`0x1013h` | Expresiones que mezclan `&&` y `||` y dejan la agrupación librada a la precedencia | Se agregan paréntesis aclaratorios en cada combinación lógica |
+| {ref}`0x1013h` | Expresiones que mezclan `&&` y `\|\|` y dejan la agrupación librada a la precedencia | Se agregan paréntesis aclaratorios en cada combinación lógica |
 | {ref}`0x1005h` | Condiciones que dependen de la "veracidad" implícita de enteros, punteros o `char` | Se comparan de forma explícita contra `NULL`, `0`, `'\0'` o `true`/`false` |
 | {ref}`0x100Bh` | Comparaciones en estilo Yoda (`CONST == variable`) | Se escribe siempre `variable == CONSTANTE`, con la variable a la izquierda |
 | {ref}`0x1012h` | Asignaciones embebidas dentro de una estructura de control | La asignación se separa en su propia sentencia antes del `if`, `while` o `for` |
@@ -1549,8 +1549,8 @@ guía rápida de diagnóstico.
 
 | Regla | Síntoma en el código | Técnica de esta guía |
 | --- | --- | --- |
-| {ref}`0x1004h` | Condición larga con varios `&&` y `||` sin partir | Extracción de condiciones a variables booleanas y funciones predicado |
-| {ref}`0x1013h` | Mezcla de `&&` y `||` sin paréntesis que marquen la agrupación | Paréntesis aclaratorios en cada combinación lógica |
+| {ref}`0x1004h` | Condición larga con varios `&&` y `\|\|` sin partir | Extracción de condiciones a variables booleanas y funciones predicado |
+| {ref}`0x1013h` | Mezcla de `&&` y `\|\|` sin paréntesis que marquen la agrupación | Paréntesis aclaratorios en cada combinación lógica |
 | {ref}`0x1005h` | `if (puntero)`, `if (entero)` o `if (es_valido() == true)` | Comparación explícita contra `NULL`, `0` o `true`/`false` |
 | {ref}`0x100Bh` | `if (NULL == puntero)`, `while (0 == i)` | Reordenar a `variable == CONSTANTE` |
 | {ref}`0x1012h` | `if ((x = f()) != 0)` | Extraer la asignación a una sentencia propia |

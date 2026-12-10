@@ -777,10 +777,8 @@ graph TD
 
 | Canal | Herramientas Conectadas | Tipo de Datos Transferidos |
 | :--- | :--- | :--- |
-| **Entradas (Inputs)** | - `Código fuente C (.c y .h)` | Código fuente, AST, binarios, testcases, contratos |
-| **Salidas (Outputs)** | - `ripley (reglas de formato 0x0001h-0x00FFh)`
-- `dredd (calificación de estilo)` | Informes Markdown, diagnósticos Rich, JSON,
-  actas |
+| **Entradas (Inputs)** | `Código fuente C (.c y .h)` | Código fuente, AST, binarios, testcases, contratos |
+| **Salidas (Outputs)** | `ripley (reglas de formato 0x0001h-0x00FFh)`, `dredd (calificación de estilo)` | Informes Markdown, diagnósticos Rich, JSON, actas |
 | **Sincronización** | `ripley`, `spunkmeyer`, `dredd` | Validación cruzada, flags compartidos y autofix |
 
 ### Pipeline de Integración Recomendado
