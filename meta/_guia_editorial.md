@@ -42,7 +42,7 @@ Reglas de oro:
 (2-plantilla-canonica-de-una-regla-de-estilo)=
 ## 2. Plantilla canónica de una regla de estilo
 
-```{code-block} markdown
+````{code-block} markdown
 :linenos:
 ---
 title: "Regla 0xXXXXh: <título canónico>"
@@ -151,7 +151,7 @@ Discusión de bordes: valores extremos, tipos, plataformas, refactorizaciones.
 
 * {ref}`0xYYYYh` — relación (complementa / refuerza / puede entrar en tensión).
 
-```
+````
 <!-- {code-block} markdown -->
 
 (3-plantilla-canonica-de-un-antipatron-didactico)=
@@ -160,7 +160,7 @@ Discusión de bordes: valores extremos, tipos, plataformas, refactorizaciones.
 Los antipatrones documentan el **defecto observado**, no la norma. Su código
 siempre es `AP-0xXXXXh` y debe declarar la regla que lo norma.
 
-```{code-block} markdown
+````{code-block} markdown
 :linenos:
 ---
 title: "Antipatrón AP-0xXXXXh: <título>"
@@ -244,7 +244,7 @@ Mensaje de error, fallo en runtime, resultado incorrecto.
 
 * {ref}`0xYYYYh` — ...
 
-```
+````
 <!-- {code-block} markdown -->
 
 (4-convenciones-myst-obligatorias)=
