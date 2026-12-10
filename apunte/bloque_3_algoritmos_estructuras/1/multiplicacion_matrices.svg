@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet href="../resources/svg.css" type="text/css"?>
+<?xml-stylesheet href="../../../resources/svg.css" type="text/css"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450">
   <defs>
     <style>
@@ -15,6 +15,7 @@
       .operator { font-family: Arial, sans-serif; font-size: 24px; fill: #212121; font-weight: bold; }
     </style>
   </defs>
+  <rect x="0" y="0" width="900" height="450" fill="#ffffff" rx="8"/>
   
   <!-- Título -->
   <text x="450" y="30" text-anchor="middle" class="title">Multiplicación de Matrices: C[i][j] = Σ(A[i][k] × B[k][j])</text>

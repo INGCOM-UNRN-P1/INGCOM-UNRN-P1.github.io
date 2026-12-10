@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 280">
-<?xml-stylesheet href="../resources/svg.css" type="text/css"?>
+<?xml-stylesheet href="../../../resources/svg.css" type="text/css"?>
   <defs>
     <style>
       .block { stroke: #424242; stroke-width: 2; }
@@ -15,6 +15,7 @@
       <polygon points="0 0, 10 3, 0 6" fill="#d32f2f" />
     </marker>
   </defs>
+  <rect x="0" y="0" width="500" height="280" fill="#ffffff" rx="8"/>
   
   <!-- Title -->
   <text x="250" y="25" text-anchor="middle" class="title">Estructura de un Bloque de Memoria en el Heap</text>

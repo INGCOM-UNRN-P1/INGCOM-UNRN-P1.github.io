@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet href="../../../resources/svg.css" type="text/css"?>
 <svg
    viewBox="0 0 800 500"
    version="1.1"
@@ -79,6 +80,7 @@
          id="polygon3" />
     </marker>
   </defs>
+  <rect x="0" y="0" width="800" height="500" fill="#ffffff" rx="8"/>
   <!-- Title -->
   <text
      x="400"

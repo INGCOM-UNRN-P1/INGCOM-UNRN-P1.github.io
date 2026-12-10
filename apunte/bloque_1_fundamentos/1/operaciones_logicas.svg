@@ -1,4 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="../../../resources/svg.css" type="text/css"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 550">
+  <rect x="0" y="0" width="800" height="550" fill="#ffffff" rx="8"/>
   <!-- Título -->
   <text x="400" y="30" font-size="22" font-weight="bold" text-anchor="middle" fill="#333">Operaciones Lógicas (Booleanas)</text>
   

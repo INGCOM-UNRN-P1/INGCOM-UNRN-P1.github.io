@@ -1,3 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="../../../resources/svg.css" type="text/css"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
   <!-- Definiciones -->
   <defs>
@@ -15,6 +17,7 @@
       <polygon points="0 0, 10 3, 0 6" fill="#424242" />
     </marker>
   </defs>
+  <rect x="0" y="0" width="800" height="400" fill="#ffffff" rx="8"/>
   
   <!-- Título -->
   <text x="400" y="30" text-anchor="middle" class="title">Estructura de argc y argv[]</text>

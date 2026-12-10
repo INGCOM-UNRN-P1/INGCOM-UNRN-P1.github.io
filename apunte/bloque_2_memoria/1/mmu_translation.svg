@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 120">
-<?xml-stylesheet href="../resources/svg.css" type="text/css"?>
+<?xml-stylesheet href="../../../resources/svg.css" type="text/css"?>
   <defs>
     <style>
       .box { fill: #e3f2fd; stroke: #1976d2; stroke-width: 2; rx: 5; }
@@ -12,6 +12,7 @@
       <polygon points="0 0, 10 3, 0 6" fill="#1976d2" />
     </marker>
   </defs>
+  <rect x="0" y="0" width="700" height="120" fill="#ffffff" rx="8"/>
   
   <!-- Virtual Address -->
   <rect x="20" y="30" width="150" height="60" class="box"/>

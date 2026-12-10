@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet href="../resources/svg.css" type="text/css"?>
+<?xml-stylesheet href="../../../resources/svg.css" type="text/css"?>
 <svg
    viewBox="0 0 582.59857 553.63556"
    version="1.1"
@@ -87,6 +87,7 @@
       .arrow-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; fill: #666; font-style: italic; }
     </style>
   </defs>
+  <rect x="0" y="0" width="582.59857" height="553.63556" fill="#ffffff" rx="8"/>
   <!-- Title -->
   <text
      x="291.52066"

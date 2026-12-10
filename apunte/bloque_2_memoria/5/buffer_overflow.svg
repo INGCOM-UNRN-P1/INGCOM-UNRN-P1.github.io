@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
-<?xml-stylesheet href="../resources/svg.css" type="text/css"?>
+<?xml-stylesheet href="../../../resources/svg.css" type="text/css"?>
   <defs>
     <style>
       .stack-box { fill: #e3f2fd; stroke: #1976d2; stroke-width: 2; }
@@ -12,6 +12,7 @@
       .warning { font-size: 16px; }
     </style>
   </defs>
+  <rect x="0" y="0" width="600" height="400" fill="#ffffff" rx="8"/>
   
   <!-- Stack ANTES -->
   <text x="130" y="20" class="title">Stack antes:</text>

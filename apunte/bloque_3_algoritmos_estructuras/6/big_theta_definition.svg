@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet href="../../../resources/svg.css" type="text/css"?>
 <svg width="700" height="450" viewBox="0 0 700 450" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <style>
@@ -13,6 +14,7 @@
       .formula { font-family: "Times New Roman", serif; font-size: 16px; font-style: italic; }
     </style>
   </defs>
+  <rect x="0" y="0" width="700" height="450" fill="#ffffff" rx="8"/>
   
   <text x="350" y="25" class="title" text-anchor="middle">Definición de Big-Theta: f(n) ∈ Θ(g(n))</text>
   

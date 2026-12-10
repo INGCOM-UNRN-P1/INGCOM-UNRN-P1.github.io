@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet href="../../../resources/svg.css" type="text/css"?>
 <svg width="700" height="450" viewBox="0 0 700 450" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <style>
@@ -16,6 +17,7 @@
       <polygon points="0 0, 10 3, 0 6" fill="#999"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="700" height="450" fill="#ffffff" rx="8"/>
   
   <text x="350" y="25" class="title">Trade-off Tiempo-Espacio: Fibonacci</text>
   
@@ -25,7 +27,7 @@
     <text x="175" y="85" class="label" font-weight="bold" font-size="15">Fibonacci Recursivo</text>
     
     <text x="70" y="110" class="code" text-anchor="start">int fib(int n) {</text>
-    <text x="70" y="125" class="code" text-anchor="start">  if (n <= 1) return n;</text>
+    <text x="70" y="125" class="code" text-anchor="start">  if (n &lt;= 1) return n;</text>
     <text x="70" y="140" class="code" text-anchor="start">  return fib(n-1) +</text>
     <text x="70" y="155" class="code" text-anchor="start">         fib(n-2);</text>
     <text x="70" y="170" class="code" text-anchor="start">}</text>
@@ -45,7 +47,7 @@
     <text x="520" y="85" class="label" font-weight="bold" font-size="15">Fibonacci Memoizado</text>
     
     <text x="410" y="110" class="code" text-anchor="start">int fib_memo(int n, int m[]) {</text>
-    <text x="410" y="125" class="code" text-anchor="start">  if (n <= 1) return n;</text>
+    <text x="410" y="125" class="code" text-anchor="start">  if (n &lt;= 1) return n;</text>
     <text x="410" y="140" class="code" text-anchor="start">  if (m[n] != -1) return m[n];</text>
     <text x="410" y="155" class="code" text-anchor="start">  m[n] = fib_memo(n-1, m) +</text>
     <text x="410" y="170" class="code" text-anchor="start">         fib_memo(n-2, m);</text>

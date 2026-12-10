@@ -1,7 +1,32 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?xml-stylesheet href="../resources/svg.css" type="text/css"?>
+<?xml-stylesheet href="../../../resources/svg.css" type="text/css"?>
 <svg width="650" height="300" viewBox="0 0 650 300" xmlns="http://www.w3.org/2000/svg">
   <defs>
+    <style>
+      :root {
+        --unrn-red: #eb2141;
+        --unrn-dark-blue: #192437;
+        --blue-light: #2d3a50;
+        --blue-lightest: #e8ebf0;
+        --gray-100: #f5f5f5;
+        --gray-300: #d4d4d4;
+        --gray-400: #a3a3a3;
+        --gray-600: #525252;
+        --gray-700: #404040;
+      }
+      .title { font-family: 'Fabrikat', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: var(--unrn-dark-blue); text-anchor: middle; }
+      .subtitle { font-family: 'Fabrikat', Arial, sans-serif; font-size: 14px; font-weight: 500; fill: var(--blue-light); text-anchor: middle; }
+      .label-bold { font-family: 'Lato', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: var(--unrn-dark-blue); }
+      .label-small { font-family: 'Lato', Arial, sans-serif; font-size: 10px; font-weight: 400; fill: var(--gray-600); }
+      .code { font-family: 'Share Tech Mono', 'Courier New', monospace; font-size: 11px; font-weight: 400; fill: var(--gray-700); }
+      .node { fill: #ffffff; stroke: var(--gray-700); stroke-width: 2; }
+      .node-data { fill: var(--blue-lightest); stroke: var(--gray-400); stroke-width: 1.5; }
+      .node-highlight { fill: #fff3e0; stroke: var(--unrn-red); stroke-width: 2.5; }
+      .code-block { fill: var(--gray-100); stroke: var(--gray-300); stroke-width: 1; rx: 3; }
+      .info-box { fill: var(--blue-lightest); stroke: var(--blue-light); stroke-width: 1; rx: 3; }
+      .divider { stroke: var(--gray-300); stroke-width: 1; }
+      .divider-bold { stroke: var(--gray-600); stroke-width: 2; }
+    </style>
     <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
       <polygon points="0 0, 10 3, 0 6" fill="var(--unrn-red)"/>
     </marker>
@@ -9,6 +34,8 @@
       <polygon points="0 0, 10 3, 0 6" fill="var(--unrn-dark-blue)"/>
     </marker>
   </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff" rx="8"/>
 
   <text x="325" y="25" class="title">Visualización de la Opacidad en Memoria</text>
   <text x="325" y="45" class="subtitle">Ocultamiento físico de la estructura de datos interna</text>

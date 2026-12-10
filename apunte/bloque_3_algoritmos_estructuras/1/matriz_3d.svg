@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet href="../resources/svg.css" type="text/css"?>
+<?xml-stylesheet href="../../../resources/svg.css" type="text/css"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
   <defs>
     <style>
@@ -12,6 +12,7 @@
       .subtitle { font-family: Arial, sans-serif; font-size: 12px; fill: #424242; }
     </style>
   </defs>
+  <rect x="0" y="0" width="800" height="500" fill="#ffffff" rx="8"/>
   
   <!-- Título -->
   <text x="400" y="25" text-anchor="middle" class="title">Arreglos Tridimensionales (Cubo de Datos)</text>

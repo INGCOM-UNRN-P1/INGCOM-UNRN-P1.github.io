@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 180">
-<?xml-stylesheet href="../resources/svg.css" type="text/css"?>
+<?xml-stylesheet href="../../../resources/svg.css" type="text/css"?>
   <defs>
     <style>
       .block-used { fill: #ffcdd2; stroke: #c62828; stroke-width: 2; }
@@ -10,6 +10,7 @@
       .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #666; text-anchor: start; }
     </style>
   </defs>
+  <rect x="0" y="0" width="700" height="180" fill="#ffffff" rx="8"/>
   
   <!-- Title Antes -->
   <text x="20" y="25" class="label">Antes:</text>

@@ -1,3 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="../../../resources/svg.css" type="text/css"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 550">
   <defs>
     <style>
@@ -18,6 +20,7 @@
       <polygon points="0 0, 10 3, 0 6" fill="#9c27b0" />
     </marker>
   </defs>
+  <rect x="0" y="0" width="800" height="550" fill="#ffffff" rx="8"/>
   
   <!-- Título -->
   <text x="400" y="30" text-anchor="middle" class="title">Códigos de Salida (Exit Codes)</text>
