@@ -1353,7 +1353,7 @@ la ejecución con un estado de error.
 :::{solution} fopen-lectura-segura
 :class: dropdown
 El siguiente código abre el archivo y realiza la verificación obligatoria del
-puntero devuelto (`{ref}0x4001h`):
+puntero devuelto ({ref}`0x4001h`):
 
 ```{code-block} c
 :linenos:

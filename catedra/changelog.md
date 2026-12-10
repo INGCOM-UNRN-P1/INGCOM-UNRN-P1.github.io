@@ -11,7 +11,7 @@ la cátedra, agrupando el historial por **ciclo académico** con corte el **1 de
 agosto** (inicio de cuatrimestre).
 
 Para el detalle commit a commit a partir de la versión `2027-A.0`, consultá
-[CHANGELOG.md](https://github.com/INGCOM-UNRN/apunte/blob/main/CHANGELOG.md).
+[CHANGELOG.md](https://github.com/INGCOM-UNRN/apunte/blob/2027-A.0/CHANGELOG.md).
 
 ## Resumen por ciclo
 
