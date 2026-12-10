@@ -112,7 +112,7 @@ Identifica una aplicación específica en un dispositivo:
 - **Puertos registrados (1024-49151):** Asignados por IANA
 - **Puertos dinámicos (49152-65535):** Uso temporal
 
-```
+```text
 Conexión = (IP origen, puerto origen, IP destino, puerto destino)
 ```
 
@@ -1501,7 +1501,7 @@ Un ejemplo de protocolo personalizado para un chat.
 
 ### Formato de Mensaje
 
-```
+```text
 [longitud:4 bytes][tipo:1 byte][datos:N bytes]
 ```
 

@@ -1052,7 +1052,7 @@ gcc main_args.c -o mi_programa
 
 **Salida de la segunda ejecución:**
 
-```
+```text
 $> ./mi_programa hola "mundo con espacios" 42
 El programa se ejecutó con el nombre: ./mi_programa
 Número total de argumentos: 4

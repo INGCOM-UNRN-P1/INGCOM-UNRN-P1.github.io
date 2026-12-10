@@ -155,7 +155,7 @@ int main(void)
 <!-- {code-block} c -->
 
 **Salida posible:**
-```
+```text
 Hola desde el hilo 1
 Hola desde el hilo 2
 Ambos hilos terminaron
@@ -354,7 +354,7 @@ int main(void)
 <!-- {code-block} c -->
 
 **Salida típica:**
-```
+```text
 Contador: 137842 (esperado: 200000)
 ```
 
@@ -487,7 +487,7 @@ int main(void)
 <!-- {code-block} c -->
 
 **Salida garantizada:**
-```
+```text
 Contador: 200000 (esperado: 200000)
 ```
 
@@ -968,7 +968,7 @@ int main(void)
 <!-- {code-block} c -->
 
 **Salida:**
-```
+```text
 Hilo 1: contador_local = 10
 Hilo 2: contador_local = 10
 Hilo 3: contador_local = 10
@@ -1600,7 +1600,7 @@ int suma_paralela(int *array, int n, int num_hilos)
 
 Dividir procesamiento en etapas, cada una manejada por un hilo:
 
-```
+```text
 [Hilo 1: Leer datos] → [Hilo 2: Procesar] → [Hilo 3: Escribir resultados]
 ```
 

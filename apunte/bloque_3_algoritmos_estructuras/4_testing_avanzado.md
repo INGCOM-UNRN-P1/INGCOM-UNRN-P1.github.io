@@ -33,7 +33,7 @@ necesario.
 
 #### Estructura de Directorios Estándar
 
-```
+```text
 proyecto/
 ├── src/
 │   ├── calculadora.h

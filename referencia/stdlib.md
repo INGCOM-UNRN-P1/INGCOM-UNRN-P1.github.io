@@ -87,7 +87,7 @@ int main(void)
 <!-- {code-block} c -->
 
 **Mensaje de error típico:**
-```
+```text
 Assertion failed: (b != 0), function dividir, file programa.c, line 5.
 Abort trap: 6
 ```
@@ -498,7 +498,7 @@ int main(void)
 <!-- {code-block} c -->
 
 **Salida típica:**
-```
+```text
 Límites de float:
   Precisión: 6 dígitos decimales
   Mínimo: 1.175494e-38
@@ -931,7 +931,7 @@ int main(void)
 <!-- {code-block} c -->
 
 **Salida típica (puede variar por padding):**
-```
+```text
 Desplazamiento de 'c': 0 bytes
 Desplazamiento de 'i': 4 bytes
 Desplazamiento de 'd': 8 bytes

@@ -582,7 +582,7 @@ int main(void)
 <!-- {code-block} c -->
 
 Salida del programa:
-```
+```text
 Contador Normal: 1
 Contador Static: 1
 ---
@@ -707,7 +707,7 @@ int main()
 
 Y la salida, queda como:
 
-```
+```text
 En main, 'i' es: 10
 Dentro del for, 'i' es: 5
 Dentro del for, 'i' es: 4
@@ -1313,7 +1313,7 @@ int main()
 :::{solution} ej-scope-shadowing-val
 :class: dropdown
 Se imprimirá:
-```
+```text
 Bloque interno: 100
 Bloque externo: 50
 ```

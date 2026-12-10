@@ -955,7 +955,7 @@ Cuando el CPU necesita leer memoria, primero busca en el caché L1. Si no está
 dato, también trae a caché los bytes circundantes (una "línea de caché",
 típicamente 64 bytes).
 
-```
+```text
 Acceso a memoria:
 CPU → L1? (hit) → Usar dato (rápido)
     ↓ (miss)

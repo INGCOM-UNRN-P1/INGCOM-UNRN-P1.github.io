@@ -1496,7 +1496,7 @@ int main(void)
 ```
 <!-- {code-block} c -->
 La salida será:
-```
+```text
 Capacidad física: 100 bytes
 Longitud lógica: 10 caracteres
 ```

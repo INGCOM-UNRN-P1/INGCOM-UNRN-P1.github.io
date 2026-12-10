@@ -233,7 +233,7 @@ int main()
 
 La salida de este código podría ser:
 
-```
+```text
 Desplazamiento de 'id': 0 bytes
 Desplazamiento de 'inicial': 4 bytes
 Desplazamiento de 'salario': 8 bytes
@@ -317,7 +317,7 @@ gcc -Wextra -Wall -g layout_inspect.c -o layout_inspect
 
 **Salida Esperada:**
 
-```
+```text
 sizeof(char) = 1, sizeof(int) = 4
 sizeof(ejemplo_padding_t) = 12
 
