@@ -389,14 +389,23 @@ spunkmeyer check src/ --rules reglas_tp.yaml
 
 El estudiante de Programación 1 debe incorporar `spunkmeyer` como filtro previo a la compilación:
 
-```mermaid
-flowchart LR
-    SRC[Escribir Código C] --> SPK[spunkmeyer check src/]
-    SPK -->|¿Hay advertencias?| EXP[spunkmeyer explain APxxx --quiz]
-    EXP --> FIX[Refactorizar vicio de diseño]
-    FIX --> SPK
-    SPK -->|Código Limpio (Exit 0)| DAE[daedalus compile]
-```
+:::{dibu}
+:label: fig-spunkmeyer-flujo
+:caption: Flujo cotidiano del estudiante con `spunkmeyer` como filtro previo a la compilación.
+
+type: flowchart
+title: "Flujo cotidiano con spunkmeyer"
+start: "Escribir Código C"
+end: "daedalus compile"
+steps:
+  - "spunkmeyer check src/"
+  - while: "¿Hay advertencias?"
+    do:
+      - "spunkmeyer explain APxxx --quiz"
+      - "Refactorizar vicio de diseño"
+      - "spunkmeyer check src/"
+:::
+<!-- {dibu} fig-spunkmeyer-flujo -->
 
 ---
 
