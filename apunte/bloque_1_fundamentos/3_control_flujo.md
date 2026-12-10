@@ -390,16 +390,20 @@ do
 :::
 <!-- {code-block} c -->
 
-:::{mermaid}
+:::{dibu}
+:label: fig-do-while-flow
+:caption: Diagrama de flujo del lazo `do...while`: ejecuta el bloque primero, luego evalúa la condición y repite mientras sea verdadera.
 
-flowchart TD
-    Inicio --> Ejecutar[Ejecutar bloque de código]
-    Ejecutar --> Cond{¿Se cumple la condición?}
-    Cond -- Sí --> Ejecutar
-    Cond -- No --> Fin
-
+type: flowchart
+title: "Flujo del lazo do...while"
+start: "Inicio"
+end: "Fin"
+steps:
+  - doWhile: "¿Se cumple la condición?"
+    do:
+      - "Ejecutar bloque de código"
 :::
-<!-- {mermaid} -->
+<!-- {dibu} fig-do-while-flow -->
 
 (rol-bandera-o-flag)=
 ### Rol Bandera (o Flag)

@@ -359,21 +359,27 @@ condicionales:
 ```
 <!-- {code-block} text -->
 
-```{code-block} mermaid
-:linenos:
-flowchart TD
-    Start([Inicio]) --> CheckWater{¿Depósito vacío?}
-    CheckWater -- Sí --> FillWater[Llenar depósito con agua] --> CheckFilter
-    CheckWater -- No --> CheckFilter{¿Filtro sucio o ausente?}
-    CheckFilter -- Sí --> PlaceFilter[Limpiar y colocar filtro nuevo] --> AddCoffee
-    CheckFilter -- No --> AddCoffee[Agregar café molido al filtro]
-    AddCoffee --> TurnOn[Encender cafetera]
-    TurnOn --> Wait[Esperar filtrado]
-    Wait --> Serve[Servir en taza]
-    Serve --> End([Fin])
+:::{dibu}
+:label: fig-flujo-cafe
+:caption: Diagrama de flujo del algoritmo para hacer café.
 
-```
-<!-- {code-block} mermaid -->
+type: flowchart
+title: "Algoritmo: Hacer café"
+start: "Inicio"
+end: "Fin"
+steps:
+  - if: "¿Depósito vacío?"
+    then:
+      - "Llenar depósito con agua"
+  - if: "¿Filtro sucio o ausente?"
+    then:
+      - "Limpiar y colocar filtro nuevo"
+  - "Agregar café molido al filtro"
+  - "Encender cafetera"
+  - "Esperar filtrado"
+  - "Servir en taza"
+:::
+<!-- {dibu} fig-flujo-cafe -->
 
 (ejemplo-2-verificar-si-n-es-par)=
 #### Ejemplo 2: Verificar si N es par
@@ -403,19 +409,24 @@ Este algoritmo calcula si un número entero es par utilizando el operador módul
 ```
 <!-- {code-block} text -->
 
-```{code-block} mermaid
-:linenos:
-flowchart TD
-    Start([Inicio]) --> ReadN[/Leer N/]
-    ReadN --> CalcResto[resto = N % 2]
-    CalcResto --> CondPar{¿resto == 0?}
-    CondPar -- Sí --> PrintPar[/Escribir 'El número es par'/]
-    CondPar -- No --> PrintImpar[/Escribir 'El número es impar'/]
-    PrintPar --> End([Fin])
-    PrintImpar --> End
+:::{dibu}
+:label: fig-flujo-par
+:caption: Diagrama de flujo del algoritmo para verificar si un número N es par.
 
-```
-<!-- {code-block} mermaid -->
+type: flowchart
+title: "Algoritmo: Verificar si N es par"
+start: "Inicio"
+end: "Fin"
+steps:
+  - io: "Leer N"
+  - "resto = N % 2"
+  - if: "¿resto == 0?"
+    then:
+      - io: "Escribir 'El número es par'"
+    else:
+      - io: "Escribir 'El número es impar'"
+:::
+<!-- {dibu} fig-flujo-par -->
 
 (representacion-de-datos-y-memoria)=
 ### Representación de datos y memoria
@@ -667,26 +678,44 @@ Sino
 ```
 <!-- {code-block} text -->
 
-```{code-block} mermaid
-:linenos:
-flowchart TD
-    Start([Inicio]) --> ReadNums[/Leer numero1, numero2/]
-    ReadNums --> ReadOp[/Leer operacion/]
-    ReadOp --> CondSum{¿operacion == '+'?}
-    CondSum -- Sí --> CalcSum[resultado = numero1 + numero2] --> Print[/Escribir resultado/]
-    CondSum -- No --> CondRes{¿operacion == '-'?}
-    CondRes -- Sí --> CalcRes[resultado = numero1 - numero2] --> Print
-    CondRes -- No --> CondMul{¿operacion == '*'?}
-    CondMul -- Sí --> CalcMul[resultado = numero1 * numero2] --> Print
-    CondMul -- No --> CondDiv{¿operacion == '/'?}
-    CondDiv -- Sí --> CondZero{¿numero2 != 0?}
-    CondZero -- Sí --> CalcDiv[resultado = numero1 / numero2] --> Print
-    CondZero -- No --> ErrorZero[/Escribir error división por cero/] --> End([Fin])
-    CondDiv -- No --> ErrorOp[/Escribir error operación inválida/] --> End
-    Print --> End
+:::{dibu}
+:label: fig-flujo-calculadora
+:caption: Diagrama de flujo de la calculadora simple con selección múltiple.
 
-```
-<!-- {code-block} mermaid -->
+type: flowchart
+title: "Algoritmo: Calculadora simple"
+start: "Inicio"
+end: "Fin"
+steps:
+  - io: "Leer numero1, numero2"
+  - io: "Leer operacion"
+  - if: "¿operacion == '+'?"
+    then:
+      - "resultado = numero1 + numero2"
+      - io: "Escribir resultado"
+    else:
+      - if: "¿operacion == '-'?"
+        then:
+          - "resultado = numero1 - numero2"
+          - io: "Escribir resultado"
+        else:
+          - if: "¿operacion == '*'?"
+            then:
+              - "resultado = numero1 * numero2"
+              - io: "Escribir resultado"
+            else:
+              - if: "¿operacion == '/'?"
+                then:
+                  - if: "¿numero2 != 0?"
+                    then:
+                      - "resultado = numero1 / numero2"
+                      - io: "Escribir resultado"
+                    else:
+                      - io: "Escribir error división por cero"
+                else:
+                  - io: "Escribir error operación inválida"
+:::
+<!-- {dibu} fig-flujo-calculadora -->
 
 (ejemplo-2-tabla-de-multiplicar)=
 #### Ejemplo 2: Tabla de multiplicar
@@ -718,19 +747,24 @@ Para (contador = 1; contador <= 10; contador = contador + 1)
 ```
 <!-- {code-block} text -->
 
-```{code-block} mermaid
-:linenos:
-flowchart TD
-    Start([Inicio]) --> ReadNum[/Leer numero/]
-    ReadNum --> Init[contador = 1]
-    Init --> LoopCond{¿contador <= 10?}
-    LoopCond -- Sí --> Calc[resultado = numero * contador]
-    Calc --> Print[/Escribir numero x contador = resultado/]
-    Print --> Inc[contador = contador + 1] --> LoopCond
-    LoopCond -- No --> End([Fin])
+:::{dibu}
+:label: fig-flujo-tabla-multiplicar
+:caption: Diagrama de flujo del algoritmo de tabla de multiplicar con lazo controlado por contador.
 
-```
-<!-- {code-block} mermaid -->
+type: flowchart
+title: "Algoritmo: Tabla de multiplicar"
+start: "Inicio"
+end: "Fin"
+steps:
+  - io: "Leer numero"
+  - "contador = 1"
+  - while: "¿contador <= 10?"
+    do:
+      - "resultado = numero * contador"
+      - io: "Escribir numero x contador = resultado"
+      - "contador = contador + 1"
+:::
+<!-- {dibu} fig-flujo-tabla-multiplicar -->
 
 (ejemplo-3-adivinar-numero)=
 #### Ejemplo 3: Adivinar número
@@ -779,23 +813,34 @@ Si (adivinado == false)
 ```
 <!-- {code-block} text -->
 
-```{code-block} mermaid
-:linenos:
-flowchart TD
-    Start([Inicio]) --> CondLoop{¿intentos < max e adivinado == false?}
-    CondLoop -- Sí --> Inc[intentos = intentos + 1]
-    Inc --> Read[/Leer intento/]
-    Read --> CondEq{¿intento == secreto?}
-    CondEq -- Sí --> SetTrue[adivinado = true] --> CondLoop
-    CondEq -- No --> CondLt{¿intento < secreto?}
-    CondLt -- Sí --> PrintMayor[/Escribir 'MAYOR'/] --> CondLoop
-    CondLt -- No --> PrintMenor[/Escribir 'MENOR'/] --> CondLoop
-    CondLoop -- No --> CondWon{¿adivinado == false?}
-    CondWon -- Sí --> PrintLose[/Escribir 'Game Over'/] --> End([Fin])
-    CondWon -- No --> End
+:::{dibu}
+:label: fig-flujo-adivinar
+:caption: Diagrama de flujo del algoritmo para adivinar un número con cantidad limitada de intentos.
 
-```
-<!-- {code-block} mermaid -->
+type: flowchart
+title: "Algoritmo: Adivinar número"
+start: "Inicio"
+end: "Fin"
+steps:
+  - while: "¿intentos < max y adivinado == false?"
+    do:
+      - "intentos = intentos + 1"
+      - io: "Leer intento"
+      - if: "¿intento == secreto?"
+        then:
+          - "adivinado = true"
+          - io: "Escribir '¡Adivinaste!'"
+        else:
+          - if: "¿intento < secreto?"
+            then:
+              - io: "Escribir 'MAYOR'"
+            else:
+              - io: "Escribir 'MENOR'"
+  - if: "¿adivinado == false?"
+    then:
+      - io: "Escribir 'Game Over'"
+:::
+<!-- {dibu} fig-flujo-adivinar -->
 
 ---
 
