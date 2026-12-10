@@ -52,6 +52,7 @@ project:
         - file: catedra/2_pacto.md
         - file: catedra/3_programa.md
         - file: catedra/4_finales.md
+        - file: catedra/changelog.md
     - title: Apunte
       children:
         - file: apunte/indice.md
