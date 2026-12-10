@@ -700,7 +700,7 @@ A continuación se resumen las violaciones más frecuentes reportadas por `gaff`
 | **`0x3001h`** | Validación Inmediata de `malloc` | Se reservó memoria dinámica sin comprobar inmediatamente si el puntero es `NULL`. | Agregá la verificación: `if (ptr == NULL) { ... }`. | Manual |
 | **`0x0004h`** | Indentación de 4 Espacios y Prohibición de Tabuladores | El archivo contiene caracteres `\t` o indentación distinta de 4 espacios. | Reemplazá cada tabulador por 4 espacios de indentación. | ✓ Sí |
 
-#### Refactorización de Retornos Múltiples (`0x200Ch`):
+### Refactorización de Retornos Múltiples (`0x200Ch`):
 En Programación 1 se enseña a evitar los retornos anticipados porque provocan fugas de memoria accidentales si se omite un `free()` previo.
 
 ```{code-block} c

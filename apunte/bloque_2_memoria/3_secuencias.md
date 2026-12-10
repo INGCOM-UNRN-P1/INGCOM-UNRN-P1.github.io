@@ -88,6 +88,7 @@ estáticos:
 Formas de inicialización explícita:
 
 :::{figure} 3/array_initialization.svg
+:alt: Inicialización de arreglos en C. Si se omiten elementos, el compilador los rellena con ceros.
 :label: fig-array-initialization
 :align: center
 
@@ -391,7 +392,7 @@ una **simulación de pasaje por referencia mediante indirección**.
 
 Este mecanismo requiere comprender cómo se organizan las direcciones de memoria
 físicas y el operador de indirección `*`. Para profundizar en estos conceptos,
-consultá el capítulo de {ref}`capitulo-punteros` en [](2_punteros.md).
+consultá el capítulo de {ref}`capitulo-punteros` en [Punteros](2_punteros.md).
 
 :::
 <!-- {note} El concepto subyacente: Aritmética de Punteros -->
@@ -820,6 +821,7 @@ Es muy importante tener en cuenta que las cadenas tienen dos "tamaños"
 diferentes.
 
 :::{figure} 3/string_length_vs_capacity.svg
+:alt: Diferencia entre largo y capacidad: el largo (strlen) cuenta los caracteres hasta '\0' (sin incluirlo), mientras que la capacidad (sizeof) es el tamaño...
 :name: fig-string-length-vs-capacity
 :width: 100%
 
@@ -1678,7 +1680,7 @@ especial para texto.
 - El estudio de las direcciones de memoria y la aritmética de punteros (por
   ejemplo, comprender que la expresión `arr[i]` equivale técnicamente a una
   operación de indirección sobre la dirección de memoria) se explican de forma
-  detallada en el capítulo {ref}`capitulo-punteros` en [](2_punteros.md).
+  detallada en el capítulo {ref}`capitulo-punteros` en [Punteros](2_punteros.md).
 
 :::
 <!-- {important} Ideas Centrales -->

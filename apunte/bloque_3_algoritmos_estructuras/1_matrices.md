@@ -148,6 +148,7 @@ Podemos inicializar nuestras matrices, esencialmente, de dos formas diferentes,
 con un inicializador como con los arreglos, o con código.
 
 :::{figure} 1/inicializacion_matriz.svg
+:alt: Inicialización por filas de una matriz bidimensional.
 :label: fig-inicializacion-matriz
 :align: center
 :width: 85%
@@ -351,6 +352,7 @@ for (size_t j = 0; j < COLUMNAS; j++)
 <!-- {dibu} fig-recorrido-filas-columnas -->
 
 :::{figure} 1/cache_localidad.svg
+:alt: Acceso a memoria y fallos de caché según el orden del lazo.
 :label: fig-cache-localidad
 :align: center
 :width: 85%
@@ -531,6 +533,7 @@ posible declarar arreglos multidimensionales. Un arreglo tridimensional, por
 ejemplo, puede conceptualizarse como un cubo de datos.
 
 :::{figure} 1/matriz_3d.svg
+:alt: Representación lógica y orden de almacenamiento de una matriz tridimensional.
 :label: fig-matriz-3d
 :align: center
 :width: 80%
@@ -571,6 +574,7 @@ de matrices es fundamental. A continuación, se presentan los algoritmos y las
 expresiones matemáticas para las operaciones básicas entre matrices.
 
 :::{figure} 1/operaciones_basicas.svg
+:alt: Suma y transposición lógica de matrices.
 :label: fig-operaciones-basicas
 :align: center
 :width: 85%
@@ -704,6 +708,7 @@ dimensión $p \times n$ guarda el resultado en una matriz C de dimensión $m
 número de columnas de A sea igual al número de filas de B.
 
 :::{figure} 1/multiplicacion_matrices.svg
+:alt: Proceso físico de multiplicación de matrices (fila por columna).
 :label: fig-multiplicacion-matrices
 :align: center
 :width: 90%
@@ -832,6 +837,7 @@ accesos fuera de límites y operaciones inválidas. Esto es especialmente críti
 en C, donde no existe verificación automática de límites ({ref}`0x300Ch`).
 
 :::{figure} 1/validacion_dimensiones.svg
+:alt: Validación de dimensiones y coherencia en operaciones con matrices.
 :label: fig-validacion-dimensiones
 :align: center
 :width: 80%

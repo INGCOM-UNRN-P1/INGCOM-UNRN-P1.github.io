@@ -143,6 +143,7 @@ printf("Resultado: %d\n", resultado);
 <!-- {code-block} c -->
 
 :::{figure} 4/function_call_flow.svg
+:alt: Flujo de llamada y retorno de una función. Los parámetros son copias, por lo que cambios internos no afectan las variables originales.
 :name: fig-function-call-flow
 :width: 100%
 
@@ -187,6 +188,7 @@ coincidan con su definición. Un prototipo no contiene el cuerpo de la función,
 sino únicamente su firma, y suele colocarse al inicio del archivo fuente.
 
 :::{figure} 4/function_prototype_flow.svg
+:alt: Comparación entre código sin prototipo y código con prototipo. El compilador lee el código de arriba hacia abajo en una sola pasada.
 :name: fig-function-prototype-flow
 :width: 100%
 
@@ -272,7 +274,7 @@ int funcion_dos()
 *(Para una introducción teórica y conceptual sobre la asignación de roles
 semánticos a las variables, consultá la sección {ref}`roles-de-las-variables`
 del
-capítulo [](2_gradual))*.
+capítulo [Sintaxis base](2_gradual))*.
 
 Al estructurar modularmente un programa mediante funciones, las variables
 locales y, de forma sumamente relevante, los **parámetros** (variables locales
@@ -320,7 +322,7 @@ suma.
 
 *(Este rol es una especialización aplicada del **Rol de variable Auxiliar o
 Temporal** descripto en {ref}`roles-de-las-variables` del capítulo
-[](2_gradual))*.
+[Sintaxis base](2_gradual))*.
 
 En el cuerpo de una función, las variables locales adoptan a menudo el rol de
 almacenamiento temporal. Su tiempo de vida y ámbito quedan limitados

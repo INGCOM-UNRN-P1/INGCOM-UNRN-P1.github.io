@@ -17,6 +17,7 @@
 # Universidad Nacional de Río Negro - Sede Andina
 
 :::{image} ./images/footer_logo_unrn.svg
+:alt: Logo de la Universidad Nacional de Río Negro
 :width: 200px
 :align: left
 

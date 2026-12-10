@@ -1052,6 +1052,7 @@ de liberación y técnicas avanzadas, consultá {ref}`capitulo-memoria-dinamica`
 <!-- {important} Gestión de Memoria en TADs -->
 
 :::{figure} 2/lista_operaciones.svg
+:alt: Operaciones lógicas de inserción y remoción de nodos en una Lista Enlazada.
 :label: fig-lista-operaciones
 :align: center
 :width: 90%

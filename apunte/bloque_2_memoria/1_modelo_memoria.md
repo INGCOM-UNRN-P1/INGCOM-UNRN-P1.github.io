@@ -63,6 +63,7 @@ recursos y aislar las distintas necesidades de almacenamiento.
 Introducción: El Mapa de Memoria de un Programa
 
 :::{figure} 1/mapa_memoria.svg
+:alt: Organización típica de la memoria virtual para un proceso en C.
 :label: fig-mapa-memoria
 :align: center
 :width: 90%
@@ -400,6 +401,7 @@ el sistema operativo asigna páginas completas, aunque solo uses una porción de
 ellas.
 
 :::{figure} 1/mmu_translation.svg
+:alt: Proceso de traducción de direcciones virtuales a físicas mediante la MMU (Memory Management Unit) y la tabla de páginas.
 :name: fig-mmu-translation
 :width: 90%
 
@@ -533,6 +535,7 @@ a funciones. Crece desde direcciones altas hacia direcciones bajas. Su gestión
 es automática.
 
 :::{figure} 1/mapa.png
+:alt: Organización típica de la memoria de un proceso en sistemas Unix/Linux.
 :name: fig-memory-layout
 :width: 60%
 
@@ -930,6 +933,7 @@ tamaños.
 **La jerarquía típica (de más rápido a más lento):**
 
 :::{figure} 1/cache_hierarchy.svg
+:alt: Jerarquía de memoria desde los registros CPU (más rápidos) hasta los discos duros (más lentos), mostrando la relación inversa entre velocidad y capacidad.
 :label: fig-cache-hierarchy
 :width: 70%
 

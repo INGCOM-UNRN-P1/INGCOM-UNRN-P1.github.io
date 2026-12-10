@@ -303,6 +303,7 @@ El trabajo con punteros se basa principalmente en dos operadores fundamentales:
     pidiendo el valor contenido dentro del casillero al que apunta `ptr`.
 
 :::{figure} 2/operadores_punteros.svg
+:alt: Funcionamiento de los operadores & (dirección de) y * (desreferencia).
 :label: fig-operadores-punteros
 :align: center
 
@@ -395,6 +396,7 @@ elemento a otro
 en un arreglo de forma eficiente.
 
 :::{figure} 2/aritmetica_punteros.svg
+:alt: Aritmética de punteros: el incremento de un puntero depende del tamaño en bytes del tipo de dato apuntado.
 :label: fig-aritmetica-punteros
 :align: center
 
@@ -718,6 +720,7 @@ permite "bloquear" o bien el dato apuntado, el puntero en sí, o ambos.
 limitando los efectos secundarios productos de pasar el puntero a la función.
 
 :::{figure} 2/const_punteros.svg
+:alt: Modificador const aplicado a punteros: diferencia entre puntero constante y datos apuntados constantes.
 :label: fig-const-punteros
 :align: center
 

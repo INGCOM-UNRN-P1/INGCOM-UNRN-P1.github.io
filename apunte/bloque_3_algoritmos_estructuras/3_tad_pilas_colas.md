@@ -29,6 +29,7 @@ análogo a una pila de platos donde solo podés agregar o quitar platos desde la
 parte superior.
 
 :::{figure} 3/pila_stack.svg
+:alt: Operaciones de apilado (push) and desapilado (pop) en una Pila.
 :label: fig-pila-stack
 :align: center
 

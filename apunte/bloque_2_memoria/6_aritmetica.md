@@ -65,6 +65,7 @@ para una solicitud.
 ##### Escenario Ilustrativo
 
 :::{figure} 6/fragmentacion_heap.svg
+:alt: Proceso de fragmentación del heap: bloques libres no contiguos impiden asignaciones grandes.
 :label: fig-fragmentacion-heap
 :align: center
 :width: 90%

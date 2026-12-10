@@ -378,6 +378,7 @@ analizar el proceso de **compilación separada**:
      asignado dinámicamente en el heap.
 
 :::{figure} 3/opacidad_memoria.svg
+:alt: Representación física en memoria de un puntero opaco. El cliente (main.c) solo almacena la dirección del puntero, mientras que la estructura interna reside...
 :label: fig-opacidad-memoria
 :align: center
 :width: 85%
@@ -1077,6 +1078,7 @@ enfoque transforma el desarrollo de software de una actividad artesanal a una
 disciplina ingenieril rigurosa.
 
 :::{figure} ../bloque_1_fundamentos/7/contract_metaphor.svg
+:alt: Metáfora del contrato: cliente y proveedor tienen obligaciones y derechos mutuos, formalizados mediante precondiciones y postcondiciones.
 :label: fig-metaphor
 :align: center
 :width: 90%

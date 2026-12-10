@@ -27,7 +27,7 @@ problemas.
 
 Este capítulo asume que ya comprendés los conceptos fundamentales de algoritmos,
 variables, tipos de datos, estructuras de control (`if`, `while`, `for`) y
-funciones que se presentaron en el [](1_base). Si necesitás repasar estos
+funciones que se presentaron en el [Fundamentos](1_base). Si necesitás repasar estos
 conceptos, consultá ese capítulo primero para entender la lógica antes de
 enfocarte en la sintaxis de C.
 
@@ -286,7 +286,7 @@ que es un bloqueante para todos los temas siguientes.
 (de-la-idea-al-codigo-en-c)=
 ### De la Idea al Código en C
 
-En el capítulo [](1_base.md) se estudiaron los fundamentos lógicos y el diseño
+En el capítulo [Fundamentos](1_base.md) se estudiaron los fundamentos lógicos y el diseño
 de algoritmos en pseudocódigo. Ahora daremos el paso crucial: **traducir ese
 diseño abstracto a un programa real en C**.
 

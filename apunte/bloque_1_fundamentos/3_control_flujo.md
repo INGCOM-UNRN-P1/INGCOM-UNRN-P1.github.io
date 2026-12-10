@@ -409,7 +409,7 @@ steps:
 ### Rol Bandera (o Flag)
 
 *(Para más información sobre la asignación semántica de roles, consultá
-{ref}`roles-de-las-variables` en [](2_gradual))*.
+{ref}`roles-de-las-variables` en [Sintaxis base](2_gradual))*.
 
 Una **bandera** (o _flag_) es una variable booleana (o un tipo entero que simula
 un valor booleano) que se utiliza para **registrar y señalizar un estado o la
@@ -1295,7 +1295,7 @@ Cuando encuentres dificultades al depurar o diseñar un programa:
 ### Próximos Pasos
 En los siguientes capítulos avanzaremos en la construcción de software modular
 en C:
-- [](4_funciones.md) — Modularización y diseño de subprogramas mediante
+- [Funciones](4_funciones.md) — Modularización y diseño de subprogramas mediante
   funciones con contratos y parámetros.
 - [Compilación separada](5_compilacion.md) — Proceso de compilación
   multi-etapa y Makefile.

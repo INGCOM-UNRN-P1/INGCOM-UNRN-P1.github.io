@@ -294,7 +294,7 @@ del toolchain y del ecosistema:
 | `LSAN_OPTIONS` | `suppressions=lsan.supp` | Configura el motor de LeakSanitizer (supresión de fugas de bibliotecas externas). |
 | `P1_PISTA` | `1` | Activa automáticamente el modo pista en `tetsuo run`, `check` y `translate`. |
 
-#### Opciones Clave de `ASAN_OPTIONS` para Estudiantes:
+### Opciones Clave de `ASAN_OPTIONS` para Estudiantes:
 - `detect_leaks=1`: Fuerza la ejecución de LeakSanitizer al finalizar el programa (en Linux viene activo por defecto).
 - `halt_on_error=1`: Detiene la ejecución en la primera violación detectada, evitando cascadas de errores.
 - `detect_stack_use_after_return=1`: Habilita la detección de punteros a variables de pila locales que se usan tras retornar de la función.

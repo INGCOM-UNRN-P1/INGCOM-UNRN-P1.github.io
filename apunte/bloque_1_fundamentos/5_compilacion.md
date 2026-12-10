@@ -981,6 +981,7 @@ momento de su ejecución.
 <!-- {list-table} Descripción de los parámetros -->
 
 :::{figure} 5/argc_argv_estructura.svg
+:alt: Estructura en memoria de argc y argv[]. El arreglo argv contiene punteros a cadenas de caracteres (strings), cada una representando un argumento pasado al...
 :label: fig-argc-argv-estructura
 :align: center
 
@@ -1337,6 +1338,7 @@ Variables comunes incluyen `PATH` (rutas de búsqueda de ejecutables), `HOME`
 de idioma).
 
 :::{figure} 5/codigos_salida.svg
+:alt: Códigos de salida en programas C. El shell usa estos códigos para determinar si la ejecución fue exitosa (0) o falló (distinto de 0).
 :label: fig-codigos-salida
 :align: center
 
@@ -1367,6 +1369,7 @@ automáticamente:
   mensajes de error
 
 :::{figure} 5/flujos_estandar.svg
+:alt: Los tres flujos de datos estándar en un programa C: stdin, stdout y stderr. Por defecto, stdin lee del teclado mientras que stdout y stderr escriben a la...
 :label: fig-flujos-estandar
 :align: center
 
@@ -1435,6 +1438,7 @@ operador `>`:
 <!-- {code-block} bash -->
 
 :::{figure} 5/redirecciones.svg
+:alt: Distintas formas de redirección en el shell. El programa no necesita modificarse, el shell conecta automáticamente los flujos a archivos.
 :label: fig-redirecciones
 :align: center
 
@@ -1606,6 +1610,7 @@ seq 1 100 | ./filtro_pares | wc -l  # Cuenta cuántos pares hay
 <!-- {code-block} bash -->
 
 :::{figure} 5/ejemplo_filtro.svg
+:alt: Flujo de datos en una canalización que genera números, filtra solo los pares y toma los primeros 5 resultados.
 :label: fig-ejemplo-filtro
 :align: center
 

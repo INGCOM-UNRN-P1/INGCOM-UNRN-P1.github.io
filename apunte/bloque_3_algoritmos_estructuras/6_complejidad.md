@@ -135,6 +135,7 @@ algoritmo: nunca será peor que esta cota.
 - **Uso Práctico**: Representa el **peor caso** de ejecución de un algoritmo.
 
 :::{figure} 6/big_o_definition.svg
+:alt: Representación gráfica de la cota superior asintótica $f(n) \in O(g(n))$. A partir de $n_0$, la función $c \cdot g(n)$ es siempre mayor o igual a $f(n)$.
 :label: fig-big-o-definition
 :align: center
 :width: 85%
@@ -211,6 +212,7 @@ de un algoritmo, acotándolo tanto por arriba como por abajo.
   peor caso coinciden.
 
 :::{figure} 6/big_theta_definition.svg
+:alt: Representación gráfica de la cota ajustada asintótica $f(n) \in \Theta(g(n))$. La función $f(n)$ queda atrapada entre las cotas $c_1 \cdot g(n)$ y $c_2...
 :label: fig-big-theta-definition
 :align: center
 :width: 85%
@@ -747,6 +749,7 @@ distribuye el trabajo en un algoritmo recursivo de tipo divide y vencerás. El
   determina el costo total del algoritmo.
 
 :::{figure} 6/master_theorem.svg
+:alt: Árbol de recursión ilustrando el Teorema Maestro y cómo se distribuye el trabajo en cada nivel del árbol.
 :label: fig-master
 :align: center
 
@@ -1072,6 +1075,7 @@ int fibonacci_memo(int n, int memo[])
 - **Complejidad espacial**: $O(n)$ (arreglo de memoización + pila)
 
 :::{figure} 6/time_space_tradeoff.svg
+:alt: Ilustración del trade-off entre tiempo y espacio en el problema de Fibonacci.
 :label: fig-tradeoff
 :align: center
 

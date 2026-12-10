@@ -1177,7 +1177,7 @@ antes de codificar en C:
 
 Ahora que comprendés estos conceptos fundamentales mediante pseudocódigo
 estructurado, estás mucho mejor preparado para abordar el lenguaje C. En el
-próximo apunte, [](2_gradual.md), comenzaremos a traducir estos conceptos al
+próximo apunte, [Sintaxis base](2_gradual.md), comenzaremos a traducir estos conceptos al
 lenguaje C y escribiremos nuestros primeros programas:
 
 - Cómo escribir estos mismos algoritmos en el lenguaje C.
@@ -1236,6 +1236,7 @@ forma más explícita.
 - **xkcd - Algorithms** - https://xkcd.com/1667/
 
 :::{figure} 1/xkcd-algorithms.png
+:alt: Diagrama de flujo humorístico de un algoritmo según xkcd.
 :name: fig-xkcd-algorithms
 :align: center
 :width: 60%

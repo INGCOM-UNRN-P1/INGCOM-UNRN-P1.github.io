@@ -701,6 +701,7 @@ indefinido** (ver {ref}`dangling-pointer-puntero-colgante`). Esto resulta en un
 **memory leak** porque la memoria de `nombre` queda asignada pero inaccesible.
 
 :::{figure} 6/destruccion_orden.svg
+:alt: Orden correcto vs incorrecto de liberación de memoria en estructuras anidadas.
 :label: fig-destruccion-orden
 :align: center
 :width: 85%

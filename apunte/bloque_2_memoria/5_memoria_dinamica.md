@@ -454,6 +454,7 @@ implementación, pero todas deben resolver dos problemas fundamentales:
 **Estructura típica de un bloque de memoria:**
 
 :::{figure} 5/heap_allocator.svg
+:alt: Estructura de un bloque de memoria en el heap, mostrando el header con metadata, el área de datos del usuario, y el footer opcional.
 :name: fig-heap-allocator
 :width: 80%
 
@@ -526,6 +527,7 @@ bloques libres adyacentes para crear bloques más grandes. Esto ayuda a combatir
 la fragmentación externa.
 
 :::{figure} 5/coalescing.svg
+:alt: Proceso de coalescing (fusión) donde bloques libres adyacentes (LIBRE-B y LIBRE-C) se combinan en un único bloque más grande (LIBRE-BC fusionado).
 :name: fig-coalescing
 :width: 100%
 
@@ -1045,6 +1047,7 @@ En el stack, un atacante puede sobrescribir la dirección de retorno para
 ejecutar código arbitrario:
 
 :::{figure} 5/buffer_overflow.svg
+:alt: Visualización de buffer overflow en el stack: antes del overflow el buffer tiene su espacio asignado y la dirección de retorno está protegida; después del...
 :name: fig-buffer-overflow
 :width: 100%
 
