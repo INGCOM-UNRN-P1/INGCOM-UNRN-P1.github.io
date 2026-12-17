@@ -208,6 +208,20 @@ Los datos de los píxeles se escriben en el archivo de una manera muy específic
     de la fila superior. Al escribir, se debe calcular y rellenar con ceros para
     cumplir con la especificación.
 
+:::{dibu}
+:label: fig-bmp-padding-filas
+:caption: Disposición de píxeles BGR y relleno (*padding*) al final de cada fila para alinear a múltiplos de 4 bytes en un BMP de 24 bits y 3 píxeles de ancho (9 bytes de datos + 3 bytes de relleno por fila).
+:align: center
+
+type: byte_layout
+variant: bmp_rows
+title: "Filas BMP de 24 bpp con padding a 4 bytes (ancho = 3 px)"
+width: 3
+height: 2
+bitsPerPixel: 24
+:::
+<!-- {dibu} fig-bmp-padding-filas -->
+
 ### Código de Ejemplo
 
 La siguiente función crea una imagen BMP de 24 bits con un degradado de azul a

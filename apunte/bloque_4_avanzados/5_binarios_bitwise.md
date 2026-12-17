@@ -40,6 +40,22 @@ typedef struct
 
 El compilador empaquetará estos 8 bits en un solo byte (si es posible).
 
+:::{dibu}
+:label: fig-bitfields-config
+:caption: Empaquetado sub-byte de la estructura `config_t` con campos de bits de 1, 3 y 4 bits ocupando un único byte.
+:align: center
+
+type: struct
+variant: bitfield
+title: "Campos de bits empaquetados: config_t (8 bits)"
+name: "config_t"
+fields:
+  - { name: "activo", bits: 1 }
+  - { name: "modo_op", bits: 3 }
+  - { name: "prioridad", bits: 4 }
+:::
+<!-- {dibu} fig-bitfields-config -->
+
 (acceso-y-type-punning-seguro)=
 ### Acceso y Type Punning Seguro
 
@@ -690,6 +706,37 @@ un solo valor entero.
 
 :::
 <!-- {important} Errores Compuestos -->
+
+:::{dibu}
+:label: fig-bitmask-or-errores
+:caption: Acumulación de códigos de error mediante una máscara de bits (`|`) y desplazamiento izquierdo (`1 << k`): cada posición de bit representa una causa independiente.
+:align: center
+
+- type: bitwise_op
+  variant: shift
+  title: "Construcción de máscara: 1 << 4 (ERR_PERM)"
+  bits: 8
+  op: "<<"
+  shift: 4
+  operands:
+    - { label: "1U", value: "0b00000001" }
+  result:
+    label: "1U << 4"
+    value: "0b00010000"
+- type: bitwise_op
+  variant: binary_op
+  title: "Activación de flags de error con OR bit a bit"
+  bits: 8
+  op: "|"
+  operands:
+    - { label: "estado", value: "0b00000101", note: "ERR_IO | ERR_EOF" }
+    - { label: "máscara", value: "0b00010000", highlight: [4], note: "ERR_PERM" }
+  result:
+    label: "nuevo"
+    value: "0b00010101"
+    hex: "0x15"
+:::
+<!-- {dibu} fig-bitmask-or-errores -->
 
 (problema-un-solo-codigo-de-error)=
 ## Problema: Un Solo Código de Error

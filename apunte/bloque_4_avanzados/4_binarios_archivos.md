@@ -353,6 +353,25 @@ Esto permite calcular con precisión matemática la posición física del regist
 $N$ mediante un offset constante, posibilitando el acceso directo a cualquier
 registro en disco sin necesidad de recorrer secuencialmente los anteriores.
 
+:::{dibu}
+:label: fig-fseek-binario
+:caption: Acceso aleatorio con `fseek` sobre un archivo binario de registros de tamaño fijo: las constantes `SEEK_SET`, `SEEK_CUR` y `SEEK_END` anclan el desplazamiento del cursor.
+:align: center
+
+type: stream_io
+variant: file_cursor
+title: "Posicionamiento aleatorio con fseek en registros binarios"
+file: "productos.bin"
+records: ["reg[0]", "reg[1]", "reg[2]", "reg[3]"]
+recordSize: 78
+cursor: 2
+anchors:
+  - { kind: SEEK_SET, index: 0 }
+  - { kind: SEEK_CUR, index: 2, label: "ftell() = 156" }
+  - { kind: SEEK_END, index: 4 }
+:::
+<!-- {dibu} fig-fseek-binario -->
+
 ```{code-block} c
 :class: dropdown
 :linenos:

@@ -603,6 +603,26 @@ int pthread_cond_wait(pthread_cond_t *cond, pthread_mutex_t *mutex);
 2. Bloquea el hilo hasta recibir señal
 3. Re-adquiere el mutex antes de retornar
 
+:::{dibu}
+:label: fig-condvar-timeline
+:caption: Cronograma de sincronización productor-consumidor usando un `mutex` y una variable de condición (`pthread_cond_wait` / `pthread_cond_signal`).
+:align: center
+
+type: concurrency_timeline
+variant: condvar
+title: "Productor-Consumidor con mutex y variable de condición"
+threads: ["Consumidor", "Productor"]
+events:
+  - { t: 0, thread: "Consumidor", op: "lock(m)" }
+  - { t: 1, thread: "Consumidor", op: "cond_wait(cv, m)", state: blocked, note: "libera m" }
+  - { t: 2, thread: "Productor",  op: "lock(m)" }
+  - { t: 3, thread: "Productor",  op: "push(dato)" }
+  - { t: 4, thread: "Productor",  op: "cond_signal(cv)", target: "Consumidor" }
+  - { t: 5, thread: "Productor",  op: "unlock(m)" }
+  - { t: 6, thread: "Consumidor", op: "read(dato)", state: critical, note: "readquiere m" }
+:::
+<!-- {dibu} fig-condvar-timeline -->
+
 #### Señalizar
 
 ``` c
@@ -924,6 +944,23 @@ int main(void)
 ## Almacenamiento Local del Hilo (Thread-Local Storage)
 
 Permite que cada hilo tenga su propia copia de una variable.
+
+:::{dibu}
+:label: fig-memoria-multihilo-tls
+:caption: Espacio de direcciones de un proceso multihilo: los segmentos `.text`, `.data`, `.bss` y `Heap` se comparten entre todos los hilos, mientras que cada hilo posee su propio `Stack` y área de almacenamiento local (`TLS`).
+:align: center
+
+type: memory_map
+variant: threads
+title: "Memoria compartida vs Stack y TLS por hilo"
+segments:
+  - { name: ".text", perms: "r-x", note: "compartido" }
+  - { name: ".data / .bss", perms: "rw-", note: "globales compartidas" }
+  - { name: "Heap", perms: "rw-", grow: up, note: "compartido" }
+  - { name: "Stack Hilo 1 + TLS", perms: "rw-", grow: down, note: "privado" }
+  - { name: "Stack Hilo 2 + TLS", perms: "rw-", grow: down, note: "privado" }
+:::
+<!-- {dibu} fig-memoria-multihilo-tls -->
 
 ### Declaración con `__thread`
 

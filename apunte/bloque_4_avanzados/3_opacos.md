@@ -377,19 +377,28 @@ analizar el proceso de **compilación separada**:
      las llamadas y las funciones operan sobre el espacio de memoria real
      asignado dinámicamente en el heap.
 
-:::{figure} 3/opacidad_memoria.svg
-:alt: Representación física en memoria de un puntero opaco. El cliente (main.c) solo almacena la dirección del puntero, mientras que la estructura interna reside...
+:::{dibu}
 :label: fig-opacidad-memoria
+:caption: Representación física en memoria de un puntero opaco. El cliente (`main.c`) solo almacena la dirección del puntero, mientras que la estructura interna reside en el heap y solo es visible en el ámbito de la implementación (`usuario.c`).
 :align: center
-:width: 85%
 
-Representación física en memoria de un puntero opaco. El cliente (main.c) solo
-almacena la dirección del puntero, mientras que la estructura interna reside en
-el heap y solo es visible en el ámbito de la implementación (usuario.c).
-
+type: struct
+variant: opaque
+title: "Puntero opaco: interfaz pública (.h) vs implementación oculta (.c)"
+name: "usuario_t"
+header: "usuario.h"
+source: "usuario.c"
+client: "main.c"
+operations:
+  - "usuario_crear(nombre)"
+  - "usuario_edad(const usuario_t *)"
+  - "usuario_destruir(usuario_t *)"
+fields:
+  - { name: "id", type: "uint32_t" }
+  - { name: "nombre", type: "char *" }
+  - { name: "edad", type: "int" }
 :::
-<!-- {figure} 3/opacidad_memoria.svg -->
-<!-- {figure} 2/opacidad_memoria.svg -->
+<!-- {dibu} fig-opacidad-memoria -->
 
 :::{note} El Tamaño del Puntero es Constante
 

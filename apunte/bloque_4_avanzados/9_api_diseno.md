@@ -325,6 +325,23 @@ gran proporción de estos errores.
   memoria. Si una función devuelve un puntero a memoria recién asignada, el
   comentario debe decir que el llamador es responsable de liberarla. Definí un
   modelo de propiedad claro:
+
+:::{dibu}
+:label: fig-api-contrato-ownership
+:caption: Contrato de propiedad (*ownership*) en una API en C: el cliente garantiza el argumento válido y asume la responsabilidad de liberar el recurso devuelto.
+:align: center
+
+type: contract_box
+variant: hoare
+title: "Contrato de propiedad en una API en C"
+pre: "nombre != NULL && strlen(nombre) > 0"
+stmt: "recurso_t *r = recurso_crear(nombre)"
+post: "r == NULL || cliente es dueño de r (debe llamar recurso_destruir)"
+roles:
+  client: "Valida entrada y libera el recurso"
+  provider: "Reserva en heap e inicializa invariantes"
+:::
+<!-- {dibu} fig-api-contrato-ownership -->
     - **Propiedad del Llamador (Caller-owned)**: El llamador aloja y libera la
       memoria. La función solo opera sobre ella. Es común para búferes que la
       función debe llenar.

@@ -56,6 +56,24 @@ tipo_retorno (*nombre_puntero)(tipo_parametro1, tipo_parametro2, ...);
     omite, se declara una función normal que retorna un puntero del tipo
     especificado.
 
+:::{dibu}
+:label: fig-declaracion-puntero-funcion
+:caption: Desglose sintáctico de un puntero a función en C aplicando la regla de la espiral desde el identificador `fp`.
+:align: center
+
+type: code_anatomy
+variant: c_decl
+title: "Lectura de puntero a función (regla de la espiral)"
+lang: c
+code: "int (*fp)(int, int);"
+annotations:
+  - { line: 1, match: "fp", label: "1. identificador fp" }
+  - { line: 1, match: "*fp", label: "2. es un puntero..." }
+  - { line: 1, match: "(int, int)", label: "3. ...a función que recibe (int, int)..." }
+  - { line: 1, match: "int", label: "4. ...y retorna int" }
+:::
+<!-- {dibu} fig-declaracion-puntero-funcion -->
+
 :::{code-block} c
 
 int *funcion(int, int); // Declaración de una función que retorna un puntero a
