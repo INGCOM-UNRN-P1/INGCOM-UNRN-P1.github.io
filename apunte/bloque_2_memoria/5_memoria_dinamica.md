@@ -526,16 +526,25 @@ Cuando liberás un bloque con `free()`, el allocator intenta fusionarlo con
 bloques libres adyacentes para crear bloques más grandes. Esto ayuda a combatir
 la fragmentación externa.
 
-:::{figure} 5/coalescing.svg
-:alt: Proceso de coalescing (fusión) donde bloques libres adyacentes (LIBRE-B y LIBRE-C) se combinan en un único bloque más grande (LIBRE-BC fusionado).
-:name: fig-coalescing
-:width: 100%
+:::{dibu}
+:label: fig-coalescing
+:caption: Proceso de *coalescing* (fusión): al liberar el bloque `B` entre dos bloques libres adyacentes (`A` y `C`), el allocator los combina en un único bloque libre de 128 bytes.
+:align: center
 
-Proceso de coalescing (fusión) donde bloques libres adyacentes (LIBRE-B y
-LIBRE-C) se combinan en un único bloque más grande (LIBRE-BC fusionado).
-
+type: heap_allocator
+variant: coalesce
+title: "Coalescing de bloques libres adyacentes"
+steps:
+  - label: "Antes de free(B)"
+    blocks:
+      - { id: A, size: 32, state: free, header: "32|0" }
+      - { id: B, size: 64, state: allocated, header: "64|1", label: "bloque a liberar" }
+      - { id: C, size: 32, state: free, header: "32|0" }
+  - label: "Después de free(B) + coalescing"
+    blocks:
+      - { id: ABC, size: 128, state: free, header: "128|0", mergedFrom: [A, B, C] }
 :::
-<!-- {figure} 5/coalescing.svg -->
+<!-- {dibu} fig-coalescing -->
 
 :::{tip} Implicaciones para el Programador
 
@@ -1046,20 +1055,25 @@ void vulnerable(const char *entrada)
 En el stack, un atacante puede sobrescribir la dirección de retorno para
 ejecutar código arbitrario:
 
-:::{figure} 5/buffer_overflow.svg
-:alt: Visualización de buffer overflow en el stack: antes del overflow el buffer tiene su espacio asignado y la dirección de retorno está protegida; después del...
-:name: fig-buffer-overflow
-:width: 100%
+:::{dibu}
+:label: fig-buffer-overflow
+:caption: Desbordamiento de búfer (*buffer overflow*): escribir más bytes que los reservados para `buf[16]` invade y corrompe los metadatos y el contenido del bloque adyacente.
+:align: center
 
-Visualización de buffer overflow en el stack: antes del overflow el buffer tiene
-su espacio asignado y la dirección de retorno está protegida; después del
-overflow, datos excesivos (representados como 'A') sobrescriben el buffer, los
-datos intermedios, y finalmente corrompen la dirección de retorno, permitiendo
-potencialmente la ejecución de código malicioso.
-
+type: heap_allocator
+variant: overflow
+title: "Buffer overflow corrompiendo el bloque adyacente"
+steps:
+  - label: "Estado inicial válido"
+    blocks:
+      - { id: A, size: 16, state: allocated, header: "16|1", label: "buf[16]" }
+      - { id: B, size: 32, state: allocated, header: "32|1", label: "datos adyacentes" }
+  - label: "Tras escribir 24 bytes en buf[16]"
+    blocks:
+      - { id: A, size: 16, state: allocated, header: "16|1", label: "buf[16] desbordado" }
+      - { id: B, size: 32, state: corrupted, header: "CORRUPTO", label: "metadatos sobrescritos" }
 :::
-<!-- {figure} 5/buffer_overflow.svg -->
-<!-- {figure} 1/buffer_overflow.svg -->
+<!-- {dibu} fig-buffer-overflow -->
 
 **Use-After-Free (UAF):**
 

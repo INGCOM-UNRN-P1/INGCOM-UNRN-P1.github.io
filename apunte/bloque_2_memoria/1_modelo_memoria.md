@@ -62,16 +62,25 @@ recursos y aislar las distintas necesidades de almacenamiento.
 
 Introducción: El Mapa de Memoria de un Programa
 
-:::{figure} 1/mapa_memoria.svg
-:alt: Organización típica de la memoria virtual para un proceso en C.
+:::{dibu}
 :label: fig-mapa-memoria
+:caption: Organización típica del espacio de direcciones virtuales para un proceso en C, con permisos por segmento y direcciones de crecimiento del Heap y del Stack.
 :align: center
-:width: 90%
 
-Organización típica de la memoria virtual para un proceso en C.
-
+type: memory_map
+title: "Espacio de direcciones virtuales de un proceso C"
+variant: process
+direction: low_to_high
+segments:
+  - { name: ".text",   addr: "0x00400000", perms: "r-x", note: "código máquina" }
+  - { name: ".rodata", addr: "0x00600000", perms: "r--", note: "literales y constantes" }
+  - { name: ".data",   addr: "0x00601000", perms: "rw-", note: "globales inicializadas" }
+  - { name: ".bss",    addr: "0x00602000", perms: "rw-", note: "globales en cero" }
+  - { name: "Heap",    perms: "rw-", grow: up,   note: "malloc / free" }
+  - { name: "Libre",   kind: gap }
+  - { name: "Stack",   addr: "0x7fffffff", perms: "rw-", grow: down, note: "frames locales" }
 :::
-<!-- {figure} 1/mapa_memoria.svg -->
+<!-- {dibu} fig-mapa-memoria -->
 
 (estado-de-un-programa)=
 ### Estado de un Programa
@@ -400,16 +409,18 @@ unidades de páginas, no bytes individuales. Cuando tu programa solicita memoria
 el sistema operativo asigna páginas completas, aunque solo uses una porción de
 ellas.
 
-:::{figure} 1/mmu_translation.svg
-:alt: Proceso de traducción de direcciones virtuales a físicas mediante la MMU (Memory Management Unit) y la tabla de páginas.
-:name: fig-mmu-translation
-:width: 90%
+:::{dibu}
+:label: fig-mmu-translation
+:caption: Proceso de traducción de direcciones virtuales a físicas mediante la MMU (Memory Management Unit) y la tabla de páginas.
+:align: center
 
-Proceso de traducción de direcciones virtuales a físicas mediante la MMU (Memory
-Management Unit) y la tabla de páginas.
-
+type: page_table
+title: "Traducción MMU: dirección virtual a dirección física"
+pageSize: 4096
+table: [5, 2, 9, null]
+addresses: ["0x1024", "0x2008"]
 :::
-<!-- {figure} 1/mmu_translation.svg -->
+<!-- {dibu} fig-mmu-translation -->
 
 :::{note} Implicaciones Prácticas
 

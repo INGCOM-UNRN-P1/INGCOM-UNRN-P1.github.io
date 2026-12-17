@@ -101,6 +101,20 @@ void demo_overflow_unsigned(void)
 :::
 <!-- {code-block} c -->
 
+:::{dibu}
+:label: fig-rango-int8-uint8
+:caption: Comparación de rangos representables en 8 bits: `int8_t` cubre `[-128, 127]` mientras que `uint8_t` cubre `[0, 255]`.
+:align: center
+
+type: number_line
+title: "Rangos en 8 bits: int8_t vs uint8_t"
+range: [-128, 255]
+intervals:
+  - { from: -128, to: 127, label: "int8_t (con signo)" }
+  - { from: 0, to: 255, label: "uint8_t (sin signo)" }
+:::
+<!-- {dibu} fig-rango-int8-uint8 -->
+
 #### Enteros Con Signo: Comportamiento Indefinido (UB)
 
 A diferencia de los tipos sin signo, el desbordamiento de un entero con signo

@@ -41,16 +41,24 @@ biblioteca estándar `<stdio.h>`, actúa como un intermediario que contiene toda
 la información de estado necesaria para gestionar el flujo de datos ( _stream_ )
 hacia y desde el archivo.
 
-:::{figure} 4/file_pointer_concept.svg
-:name: fig-file-pointer-concept
-:alt: Concepto del puntero FILE* como intermediario
+:::{dibu}
+:label: fig-file-pointer-concept
+:caption: El cursor de lectura/escritura (`FILE *`) mantiene la posición actual sobre el flujo físico del archivo en disco.
 :align: center
-:width: 80%
 
-El cursor de lectura/escritura (`FILE *`) apuntando al stream físico en disco.
-
+type: stream_io
+variant: file_cursor
+title: "Cursor FILE * sobre un archivo de texto"
+file: "datos.txt"
+records: ["linea 1\\n", "linea 2\\n", "linea 3\\n", "EOF"]
+recordSize: 8
+cursor: 1
+anchors:
+  - { kind: SEEK_SET, index: 0 }
+  - { kind: SEEK_CUR, index: 1, label: "posición actual" }
+  - { kind: SEEK_END, index: 4 }
 :::
-<!-- {figure} 4/file_pointer_concept.svg -->
+<!-- {dibu} fig-file-pointer-concept -->
 
 Dentro de esta estructura, el sistema operativo y la biblioteca estándar de C
 manejan los detalles como:

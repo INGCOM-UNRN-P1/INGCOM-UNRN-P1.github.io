@@ -395,16 +395,22 @@ desplazamientos bidimensionales en memoria contigua que estudiamos en
 elemento a otro
 en un arreglo de forma eficiente.
 
-:::{figure} 2/aritmetica_punteros.svg
-:alt: Aritmética de punteros: el incremento de un puntero depende del tamaño en bytes del tipo de dato apuntado.
+:::{dibu}
 :label: fig-aritmetica-punteros
+:caption: Aritmética de punteros sobre `int` (4 bytes): incrementar `p + 2` desplaza la dirección en $2 \times \text{sizeof}(\text{int}) = 8$ bytes.
 :align: center
 
-Aritmética de punteros: el incremento de un puntero depende del tamaño en bytes
-del tipo de dato apuntado.
-
+type: array
+variant: pointer_arith
+title: "Aritmética de punteros: p + i avanza i × sizeof(int) bytes"
+values: [10, 20, 30, 40]
+baseAddr: "0x1000"
+typeSize: 4
+pointers:
+  - { name: "p", index: 0 }
+  - { name: "p + 2", index: 2 }
 :::
-<!-- {figure} 2/aritmetica_punteros.svg -->
+<!-- {dibu} fig-aritmetica-punteros -->
 
 (incremento-y-decremento)=
 #### Incremento (`++`) y decremento (`--`)
@@ -719,16 +725,24 @@ permite "bloquear" o bien el dato apuntado, el puntero en sí, o ambos.
 `const` nos permite poner reglas sobre qué se puede modificar, _potencialmente_,
 limitando los efectos secundarios productos de pasar el puntero a la función.
 
-:::{figure} 2/const_punteros.svg
-:alt: Modificador const aplicado a punteros: diferencia entre puntero constante y datos apuntados constantes.
+:::{dibu}
 :label: fig-const-punteros
+:caption: Modificador `const` aplicado a punteros: diferencia entre dato apuntado inmutable (`const int *`), puntero inmutable (`int * const`) y ambos inmutables (`const int * const`).
 :align: center
 
-Modificador const aplicado a punteros: diferencia entre puntero constante y
-datos apuntados constantes.
-
+type: object_heap
+variant: c
+title: "Modificador const en punteros"
+frames:
+  - function: "main"
+    vars:
+      - { name: "const int *p1", ref: x, constTarget: true }
+      - { name: "int * const p2", ref: x, constPointer: true }
+      - { name: "const int * const p3", ref: x, constTarget: true, constPointer: true }
+objects:
+  - { id: x, type: "int", value: 42 }
 :::
-<!-- {figure} 2/const_punteros.svg -->
+<!-- {dibu} fig-const-punteros -->
 
 (1-puntero-a-un-dato-constante-no-podes-cambiar-el-valor)=
 #### 1. Puntero a un Dato Constante (No podés cambiar el VALOR)

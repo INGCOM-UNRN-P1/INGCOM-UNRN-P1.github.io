@@ -51,6 +51,27 @@ Físicamente, `distancia_casa` es un `double`. El compilador simplemente
 reemplazará sintácticamente `metros_t` por `double` durante el análisis
 semántico.
 
+:::{dibu}
+:label: fig-typedef-anatomia
+:caption: Anatomía de declaraciones con `typedef` y convenciones de sufijos `_t` y `_e` de la cátedra.
+:align: center
+
+type: code_anatomy
+title: "Declaraciones con typedef en C"
+lang: c
+code: |
+  typedef double metros_t;
+  typedef struct punto { double x, y; } punto_t;
+  typedef enum estado { OK, ERR } estado_e;
+  typedef int (*comparador_f)(const void *, const void *);
+annotations:
+  - { line: 1, match: "metros_t", label: "Alias simple de tipo escalar (_t)" }
+  - { line: 2, match: "punto_t", label: "Alias de struct (_t)" }
+  - { line: 3, match: "estado_e", label: "Alias de enumeración (_e)" }
+  - { line: 4, match: "(*comparador_f)", label: "Alias de puntero a función" }
+:::
+<!-- {dibu} fig-typedef-anatomia -->
+
 ### Abstracción de Plataforma
 
 Uno de los usos más rigurosos de `typedef` es garantizar la portabilidad e
