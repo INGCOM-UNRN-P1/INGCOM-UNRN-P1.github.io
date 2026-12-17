@@ -168,6 +168,22 @@ lógicamente sobre la correctitud de los algoritmos iterativos. Nos permiten
 verificar de forma inductiva que un lazo de control realmente cumple su objetivo
 paso a paso.
 
+:::{dibu}
+:label: fig-invariante-lazo-suma
+:caption: Esquema de invariante de lazo para `sumar_arreglo`: el invariante se establece antes del lazo, se preserva en cada iteración y junto con la negación de la guarda implica la postcondición.
+:align: center
+
+type: contract_box
+variant: loop_invariant
+title: "Invariante de lazo en sumar_arreglo"
+pre: "arr != NULL && n >= 0"
+invariant: "suma == sum(arr[0..i-1]) && 0 <= i <= n"
+guard: "i < n"
+body: "suma += arr[i]; i++;"
+post: "suma == sum(arr[0..n-1])"
+:::
+<!-- {dibu} fig-invariante-lazo-suma -->
+
 ```{code-block} c
 :linenos:
 // Precondición: arr != NULL y n >= 0

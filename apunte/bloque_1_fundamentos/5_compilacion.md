@@ -980,17 +980,17 @@ momento de su ejecución.
 :::
 <!-- {list-table} Descripción de los parámetros -->
 
-:::{figure} 5/argc_argv_estructura.svg
-:alt: Estructura en memoria de argc y argv[]. El arreglo argv contiene punteros a cadenas de caracteres (strings), cada una representando un argumento pasado al...
+:::{dibu}
 :label: fig-argc-argv-estructura
+:caption: Estructura en memoria de `argc` y `argv[]`. El arreglo `argv` contiene punteros a cadenas de caracteres terminadas en `'\0'`, más un centinela `NULL` al final.
 :align: center
 
-Estructura en memoria de `argc` y `argv[]`. El arreglo `argv` contiene punteros
-a cadenas de caracteres (strings), cada una representando un argumento pasado al
-programa.
-
+type: object_heap
+variant: argv
+title: "Estructura en memoria de argc y argv[]"
+args: ["./programa", "-n", "10"]
 :::
-<!-- {figure} 5/argc_argv_estructura.svg -->
+<!-- {dibu} fig-argc-argv-estructura -->
 
 (ejemplo-basico-imprimir-todos-los-argumentos)=
 ### Ejemplo Básico: Imprimir Todos los Argumentos
@@ -1368,17 +1368,19 @@ automáticamente:
 - **Error estándar** (`stderr`, descriptor 2): Donde el programa escribe
   mensajes de error
 
-:::{figure} 5/flujos_estandar.svg
-:alt: Los tres flujos de datos estándar en un programa C: stdin, stdout y stderr. Por defecto, stdin lee del teclado mientras que stdout y stderr escriben a la...
+:::{dibu}
 :label: fig-flujos-estandar
+:caption: Los tres flujos de datos estándar en un programa C: `stdin` (0), `stdout` (1) y `stderr` (2).
 :align: center
 
-Los tres flujos de datos estándar en un programa C: `stdin`, `stdout` y
-`stderr`. Por defecto, `stdin` lee del teclado mientras que `stdout` y `stderr`
-escriben a la pantalla.
-
+type: stream_io
+variant: std_streams
+title: "Flujos estándar de un proceso C"
+stdin: "teclado (fd 0)"
+stdout: "pantalla (fd 1)"
+stderr: "errores (fd 2)"
 :::
-<!-- {figure} 5/flujos_estandar.svg -->
+<!-- {dibu} fig-flujos-estandar -->
 
 En C, estos flujos están disponibles como:
 

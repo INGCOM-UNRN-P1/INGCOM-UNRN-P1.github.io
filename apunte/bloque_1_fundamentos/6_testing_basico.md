@@ -102,6 +102,25 @@ void test_suma_valores_positivos(void)
 :::
 <!-- {code-block} c -->
 
+:::{dibu}
+:label: fig-aaa-anatomia
+:caption: Anatomía del patrón AAA (*Arrange-Act-Assert*) en una prueba unitaria en C.
+:align: center
+
+type: code_anatomy
+title: "Patrón AAA en una prueba unitaria"
+lang: c
+code: |
+  int a = 5, b = 3, esperado = 8;
+  int resultado = calcular_suma(a, b);
+  assert(resultado == esperado);
+annotations:
+  - { line: 1, match: "int a = 5, b = 3, esperado = 8;", label: "1. Arrange (preparar datos)" }
+  - { line: 2, match: "calcular_suma(a, b)", label: "2. Act (invocar función)" }
+  - { line: 3, match: "assert(resultado == esperado);", label: "3. Assert (verificar contrato)" }
+:::
+<!-- {dibu} fig-aaa-anatomia -->
+
 #### Categorías de Casos de Prueba
 
 Al diseñar una suite de pruebas, se deben contemplar obligatoriamente las
@@ -125,6 +144,25 @@ La herramienta básica para la verificación estática y dinámica en desarrollo
 es la macro `assert`, declarada en el archivo de cabecera `<assert.h>`.
 
 #### Funcionamiento de la macro `assert`
+
+:::{dibu}
+:label: fig-assert-flujo
+:caption: Flujo de ejecución de la macro `assert(condicion)` y su rol en la cobertura de ramas durante pruebas.
+:align: center
+
+type: flowchart
+title: "Evaluación de assert(condicion)"
+start: "Evaluar condicion"
+steps:
+  - if: "condicion != 0"
+    then:
+      - "Continuar ejecución normal"
+    else:
+      - "Imprimir archivo, línea y expresión en stderr"
+      - "abort() — detener programa"
+end: "Fin"
+:::
+<!-- {dibu} fig-assert-flujo -->
 
 La macro evalúa una expresión lógica. Si es verdadera, el programa continúa
 normalmente; si es falsa, la macro aborta inmediatamente la ejecución del

@@ -286,6 +286,29 @@ que es un bloqueante para todos los temas siguientes.
 (de-la-idea-al-codigo-en-c)=
 ### De la Idea al Código en C
 
+:::{dibu}
+:label: fig-anatomia-hola-c
+:caption: Anatomía de un programa mínimo en C: directiva de inclusión, punto de entrada `main`, salida formateada y código de retorno.
+:align: center
+
+type: code_anatomy
+title: "Anatomía de un programa mínimo en C"
+lang: c
+code: |
+  #include <stdio.h>
+
+  int main(void) {
+      printf("Hola mundo\n");
+      return 0;
+  }
+annotations:
+  - { line: 1, match: "#include <stdio.h>", label: "Cabecera estándar de E/S" }
+  - { line: 3, match: "int main(void)", label: "Punto de entrada del programa" }
+  - { line: 4, match: "printf", label: "Escribe en la salida estándar" }
+  - { line: 5, match: "return 0;", label: "Código de salida exitoso al SO" }
+:::
+<!-- {dibu} fig-anatomia-hola-c -->
+
 En el capítulo [Fundamentos](1_base.md) se estudiaron los fundamentos lógicos y el diseño
 de algoritmos en pseudocódigo. Ahora daremos el paso crucial: **traducir ese
 diseño abstracto a un programa real en C**.
@@ -373,6 +396,21 @@ Nuestros identificadores deben respetar las pautas de estilo (ver
 
 (tipos-de-operadores)=
 #### Tipos de operadores
+
+:::{dibu}
+:label: fig-evaluacion-expresion
+:caption: Evaluación paso a paso de la expresión `2 + 3 * 4` respetando la precedencia de operadores en C.
+:align: center
+
+type: expr_eval
+title: "Precedencia y evaluación de expresiones en C"
+expr: "2 + 3 * 4"
+showTypes: true
+steps:
+  - { sub: "3 * 4", result: "12" }
+  - { sub: "2 + 12", result: "14" }
+:::
+<!-- {dibu} fig-evaluacion-expresion -->
 
 Los operadores son símbolos que le indican al compilador realizar manipulaciones
 matemáticas o lógicas específicas sobre las variables. En C se clasifican según
@@ -675,6 +713,19 @@ esto se llama [secuencias de escape](../../referencia/guide-printf.md).
 - `%f` para flotantes (`float`).
 - `%c` para caracteres individuales (`char`).
 - `%s` para cadenas de caracteres (arreglos de caracteres).
+
+:::{dibu}
+:label: fig-printf-format-grid
+:caption: Ancho mínimo de campo y precisión en `printf("%8.2f", 3.14159)`: el valor se alinea a la derecha ocupando exactamente 8 caracteres.
+:align: center
+
+type: format_grid
+title: "Formato de salida: printf(\"%8.2f\", 3.14159)"
+expr: "printf(\"%8.2f\", 3.14159)"
+width: 8
+output: "    3.14"
+:::
+<!-- {dibu} fig-printf-format-grid -->
 
 ##### Rol de variable de Salida
 

@@ -142,16 +142,21 @@ printf("Resultado: %d\n", resultado);
 :::
 <!-- {code-block} c -->
 
-:::{figure} 4/function_call_flow.svg
-:alt: Flujo de llamada y retorno de una función. Los parámetros son copias, por lo que cambios internos no afectan las variables originales.
-:name: fig-function-call-flow
-:width: 100%
+:::{dibu}
+:label: fig-function-call-flow
+:caption: Modelo de caja negra y flujo de llamada de `sumar(5, 3)`: los argumentos se copian en los parámetros `a` y `b`, y la función devuelve el resultado `8` sin alterar variables externas.
+:align: center
 
-Flujo de llamada y retorno de una función. Los parámetros son copias, por lo que
-cambios internos no afectan las variables originales.
-
+type: func_box
+title: "Flujo de llamada y retorno: sumar(5, 3)"
+name: "sumar"
+inputs:
+  - { name: "a", type: "int", value: "5" }
+  - { name: "b", type: "int", value: "3" }
+body: "return a + b;"
+output: { type: "int", value: "8" }
 :::
-<!-- {figure} 4/function_call_flow.svg -->
+<!-- {dibu} fig-function-call-flow -->
 
 Y también un ejemplo de función que no recibe argumentos y simultáneamente no
 devuelve valores:
