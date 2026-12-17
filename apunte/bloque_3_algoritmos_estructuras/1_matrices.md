@@ -351,16 +351,19 @@ for (size_t j = 0; j < COLUMNAS; j++)
 :::
 <!-- {dibu} fig-recorrido-filas-columnas -->
 
-:::{figure} 1/cache_localidad.svg
-:alt: Acceso a memoria y fallos de caché según el orden del lazo.
+:::{dibu}
 :label: fig-cache-localidad
+:caption: Acceso a memoria y aciertos/fallos de caché al recorrer elementos contiguos de 4 bytes en bloques de 16 bytes (recorrido por filas).
 :align: center
-:width: 85%
 
-Acceso a memoria y fallos de caché según el orden del lazo.
-
+type: cache
+title: "Localidad espacial en caché: recorrido por filas (int de 4 B)"
+cacheSize: 64
+blockSize: 16
+associativity: 1
+accesses: [0, 4, 8, 12, 16, 20, 24, 28]
 :::
-<!-- {figure} 1/cache_localidad.svg -->
+<!-- {dibu} fig-cache-localidad -->
 
 :::{important} Impacto en la Práctica
 
@@ -532,16 +535,19 @@ El lenguaje C no impone un límite de dos dimensiones para los arreglos; es
 posible declarar arreglos multidimensionales. Un arreglo tridimensional, por
 ejemplo, puede conceptualizarse como un cubo de datos.
 
-:::{figure} 1/matriz_3d.svg
-:alt: Representación lógica y orden de almacenamiento de una matriz tridimensional.
+:::{dibu}
 :label: fig-matriz-3d
+:caption: Representación lógica por capas de una matriz tridimensional `int cubo[2][2][3]` y su orden de almacenamiento contiguo.
 :align: center
-:width: 80%
 
-Representación lógica y orden de almacenamiento de una matriz tridimensional.
-
+type: matrix
+variant: 3d_slice
+title: "Matriz tridimensional por capas: cubo[2][2][3]"
+layers:
+  - [[1, 2, 3], [4, 5, 6]]
+  - [[7, 8, 9], [10, 11, 12]]
 :::
-<!-- {figure} 1/matriz_3d.svg -->
+<!-- {dibu} fig-matriz-3d -->
 
 :::{code-block} c
 :caption: Declaración y recorrido de un arreglo 3D
@@ -707,16 +713,18 @@ dimensión $p \times n$ guarda el resultado en una matriz C de dimensión $m
 \times n$. Es crucial que el
 número de columnas de A sea igual al número de filas de B.
 
-:::{figure} 1/multiplicacion_matrices.svg
-:alt: Proceso físico de multiplicación de matrices (fila por columna).
+:::{dibu}
 :label: fig-multiplicacion-matrices
+:caption: Multiplicación de matrices $A \times B = C$: cada celda $(i, j)$ de $C$ surge del producto escalar entre la fila $i$ de $A$ y la columna $j$ de $B$.
 :align: center
-:width: 90%
 
-Proceso físico de multiplicación de matrices (fila por columna).
-
+type: matrix
+variant: multiply
+title: "Multiplicación de matrices A × B = C"
+a: [[1, 2], [3, 4]]
+b: [[5, 6], [7, 8]]
 :::
-<!-- {figure} 1/multiplicacion_matrices.svg -->
+<!-- {dibu} fig-multiplicacion-matrices -->
 
 (expresion-matematica-multiplicacion-matrices)=
 #### Expresión de Multiplicación de Matrices

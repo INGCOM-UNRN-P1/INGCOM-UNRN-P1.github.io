@@ -134,17 +134,20 @@ algoritmo: nunca será peor que esta cota.
   $n_0$ tales que $0 \le f(n) \le c \cdot g(n)$ para todo $n \ge n_0$.
 - **Uso Práctico**: Representa el **peor caso** de ejecución de un algoritmo.
 
-:::{figure} 6/big_o_definition.svg
-:alt: Representación gráfica de la cota superior asintótica $f(n) \in O(g(n))$. A partir de $n_0$, la función $c \cdot g(n)$ es siempre mayor o igual a $f(n)$.
+:::{dibu}
 :label: fig-big-o-definition
+:caption: Representación gráfica de la cota superior asintótica $f(n) \in O(g(n))$. A partir de $n_0$, la función $c \cdot g(n)$ acota superiormente a $f(n)$.
 :align: center
-:width: 85%
 
-Representación gráfica de la cota superior asintótica $f(n) \in O(g(n))$. A
-partir de $n_0$, la función $c \cdot g(n)$ es siempre mayor o igual a $f(n)$.
-
+type: complexity
+variant: asymptotic_bound
+title: "Cota superior asintótica: f(n) ∈ O(g(n))"
+n0: 4
+curves:
+  - { label: "f(n)", fn: "n^2 + 3*n + 4" }
+  - { label: "c·g(n)", fn: "2*n^2" }
 :::
-<!-- {figure} 6/big_o_definition.svg -->
+<!-- {dibu} fig-big-o-definition -->
 
 :::{note} Pertenencia vs. Igualdad
 
@@ -211,19 +214,21 @@ de un algoritmo, acotándolo tanto por arriba como por abajo.
   a menudo representando el **caso promedio** o un escenario donde el mejor y el
   peor caso coinciden.
 
-:::{figure} 6/big_theta_definition.svg
-:alt: Representación gráfica de la cota ajustada asintótica $f(n) \in \Theta(g(n))$. La función $f(n)$ queda atrapada entre las cotas $c_1 \cdot g(n)$ y $c_2...
+:::{dibu}
 :label: fig-big-theta-definition
+:caption: Representación gráfica de la cota ajustada asintótica $f(n) \in \Theta(g(n))$. Para todo $n \ge n_0$, $f(n)$ queda contenida entre $c_1 \cdot g(n)$ y $c_2 \cdot g(n)$.
 :align: center
-:width: 85%
 
-Representación gráfica de la cota ajustada asintótica $f(n) \in \Theta(g(n))$.
-La función $f(n)$ queda atrapada entre las cotas $c_1 \cdot g(n)$ y $c_2 \cdot
-g(n)$ para todo $n \ge n_0$.
-
+type: complexity
+variant: asymptotic_bound
+title: "Cota ajustada asintótica: f(n) ∈ Θ(g(n))"
+n0: 4
+curves:
+  - { label: "c1·g(n)", fn: "0.5*n^2" }
+  - { label: "f(n)", fn: "n^2 + 2*n" }
+  - { label: "c2·g(n)", fn: "2*n^2" }
 :::
-<!-- {figure} 6/big_theta_definition.svg -->
-<!-- {figure} 7/big_theta_definition.svg -->
+<!-- {dibu} fig-big-theta-definition -->
 
 (notaciones-menos-comunes)=
 #### Notaciones Menos Comunes
@@ -748,17 +753,42 @@ distribuye el trabajo en un algoritmo recursivo de tipo divide y vencerás. El
 - La suma del trabajo de todos los nodos en todos los niveles del árbol
   determina el costo total del algoritmo.
 
-:::{figure} 6/master_theorem.svg
-:alt: Árbol de recursión ilustrando el Teorema Maestro y cómo se distribuye el trabajo en cada nivel del árbol.
+:::{dibu}
 :label: fig-master
+:caption: Árbol de recursión general del Teorema Maestro ($T(n) = aT(n/b) + f(n)$) con el costo acumulado en cada nivel del árbol.
 :align: center
 
-Árbol de recursión ilustrando el Teorema Maestro y cómo se distribuye el trabajo
-en cada nivel del árbol.
-
+type: call_tree
+title: "Teorema Maestro: distribución de trabajo por nivel"
+root:
+  call: "f(n)"
+  children:
+    - call: "f(n/b)"
+      children:
+        - call: "f(n/b^2)"
+        - call: "f(n/b^2)"
+    - call: "f(n/b)"
+      children:
+        - call: "f(n/b^2)"
+        - call: "f(n/b^2)"
+levelCosts: ["f(n)", "a·f(n/b)", "a^2·f(n/b^2)"]
 :::
-<!-- {figure} 6/master_theorem.svg -->
-<!-- {figure} 7/master_theorem.svg -->
+<!-- {dibu} fig-master -->
+
+:::{dibu}
+:label: fig-tabla-costos-anidado
+:caption: Conteo línea por línea del costo de ejecución de un lazo doblemente anidado para derivar su orden asintótico $O(n^2)$.
+:align: center
+
+type: cost_table
+title: "Conteo de operaciones línea por línea"
+lines:
+  - { code: "for (size_t i = 0; i < n; i++)", cost: "c1", times: "n + 1" }
+  - { code: "  for (size_t j = 0; j < n; j++)", cost: "c2", times: "n(n + 1)" }
+  - { code: "    suma += m[i][j];", cost: "c3", times: "n^2" }
+total: "T(n) = O(n^2)"
+:::
+<!-- {dibu} fig-tabla-costos-anidado -->
 
 **Ejemplo de análisis con árbol**: Consideremos la recurrencia $T(n) = 2T(n/2) +
 n$ (con caso base $T(1) = O(1)$):

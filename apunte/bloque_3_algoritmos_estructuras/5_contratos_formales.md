@@ -88,6 +88,23 @@ Donde:
 *   $Q$ representa la **postcondición** (aserción que se garantiza verdadera
     tras la ejecución exitosa de $S$).
 
+:::{dibu}
+:label: fig-triple-hoare-formal
+:caption: Triple de Hoare `{P} S {Q}` aplicada a una división segura: reparto explícito de obligaciones entre cliente (precondición) y proveedor (postcondición).
+:align: center
+
+type: contract_box
+variant: hoare
+title: "Triple de Hoare: división segura"
+pre: "b != 0 && res != NULL"
+stmt: "dividir(a, b, res)"
+post: "*res == a / b && ret == OK"
+roles:
+  client: "Garantiza precondición {P}"
+  provider: "Garantiza postcondición {Q}"
+:::
+<!-- {dibu} fig-triple-hoare-formal -->
+
 #### Regla de la Asignación
 La regla de asignación calcula analíticamente la precondición mínima requerida
 para asegurar una postcondición $Q$ tras asignar una expresión $E$ a la variable

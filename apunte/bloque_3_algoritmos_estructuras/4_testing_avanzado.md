@@ -111,6 +111,27 @@ void test_suma_elemento_neutro(void)
 
 #### Test-Driven Development (TDD)
 
+:::{dibu}
+:label: fig-ciclo-tdd
+:caption: Ciclo iterativo de Desarrollo Guiado por Pruebas (TDD): Rojo (escribir prueba que falla), Verde (implementación mínima) y Refactorización manteniendo las pruebas en verde.
+:align: center
+
+type: flowchart
+title: "Ciclo TDD: Rojo -> Verde -> Refactor"
+start: "Nuevo requisito"
+steps:
+  - "Rojo: escribir prueba unitaria que falle"
+  - "Verde: implementar código mínimo para pasar"
+  - "Refactor: limpiar diseño sin romper tests"
+  - if: "¿Pasan todas las pruebas?"
+    then:
+      - "Integrar cambio"
+    else:
+      - "Corregir regresión"
+end: "Siguiente requisito"
+:::
+<!-- {dibu} fig-ciclo-tdd -->
+
 El **TDD** es una metodología de diseño de software donde la prueba unitaria se
 escribe antes que el código de producción:
 

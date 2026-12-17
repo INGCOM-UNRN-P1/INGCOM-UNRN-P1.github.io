@@ -28,15 +28,24 @@ Una **pila** es una estructura de datos lineal que sigue el principio **LIFO**
 análogo a una pila de platos donde solo podés agregar o quitar platos desde la
 parte superior.
 
-:::{figure} 3/pila_stack.svg
-:alt: Operaciones de apilado (push) and desapilado (pop) en una Pila.
+:::{dibu}
 :label: fig-pila-stack
+:caption: Pila LIFO y traza de operaciones `push` y `pop`: el último elemento apilado es siempre el primero en salir.
 :align: center
 
-Operaciones de apilado (push) and desapilado (pop) en una Pila.
-
+- type: stack
+  title: "Estado de la pila (LIFO)"
+  values: [10, 20, 30]
+- type: trace_table
+  variant: stack
+  title: "Traza de push / pop"
+  operations:
+    - { op: "push(10)", stack: [10] }
+    - { op: "push(20)", stack: [10, 20] }
+    - { op: "push(30)", stack: [10, 20, 30] }
+    - { op: "pop()", stack: [10, 20], output: "30" }
 :::
-<!-- {figure} 3/pila_stack.svg -->
+<!-- {dibu} fig-pila-stack -->
 
 (operaciones-fundamentales)=
 #### Operaciones Fundamentales
@@ -907,7 +916,7 @@ extraer elementos en ambos extremos.
 
 type: linked_list
 title: "Cola de doble extremo (Deque)"
-doubly: true
+variant: doubly
 values: [10, 20, 30]
 header:
   name: "deque_t"
