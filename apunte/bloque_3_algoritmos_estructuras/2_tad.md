@@ -59,7 +59,9 @@ operations:
   - "secuencia_agregar(Secuencia*, int) -> bool"
   - "secuencia_largo(const Secuencia*) -> size_t"
   - "secuencia_destruir(Secuencia*)"
-state: ["datos[]", "largo"]
+representations:
+  - name: "Arreglo fijo (secuencia.c)"
+    fields: ["datos[16]", "largo"]
 :::
 <!-- {dibu} fig-tad-secuencia-contrato -->
 
@@ -148,7 +150,10 @@ operations:
   - "operacion(TAD*, args)"
   - "consultar(const TAD*) -> valor"
   - "destruir(TAD**)"
-state: ["datos privados", "invariantes"]
+invariant: "invariantes del TAD"
+representations:
+  - name: "Representación oculta (.c)"
+    fields: ["datos privados"]
 :::
 <!-- {dibu} fig-tad-concepto -->
 
@@ -1076,7 +1081,7 @@ bidireccional de la lista.
 
 type: linked_list
 title: "Lista Doblemente Enlazada"
-doubly: true
+variant: doubly
 values: [42, 17, 99]
 :::
 <!-- {dibu} fig-lista-enlazada-doble -->

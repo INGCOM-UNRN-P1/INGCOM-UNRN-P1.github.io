@@ -331,15 +331,15 @@ Las operaciones clásicas sobre conjuntos se reducen a una sola instrucción de 
 - type: venn
   title: "Intersección (A & B)"
   sets: ["A", "B"]
-  highlight: "A & B"
+  shade: "A & B"
 - type: venn
   title: "Unión (A | B)"
   sets: ["A", "B"]
-  highlight: "A | B"
+  shade: "A | B"
 - type: venn
   title: "Diferencia (A & ~B)"
   sets: ["A", "B"]
-  highlight: "A & ~B"
+  shade: "A & ~B"
 :::
 <!-- {dibu} fig-conjuntos-venn -->
 
